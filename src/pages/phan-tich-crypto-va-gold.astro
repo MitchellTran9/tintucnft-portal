@@ -4,9 +4,35 @@ import { getPublishedArticles } from '../lib/notion.js';
 
 const category = 'Phân Tích Crypto và Gold';
 const articles = await getPublishedArticles(category);
+
+const categoryJsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": "https://tintucnft.com/phan-tich-crypto-va-gold/#webpage",
+    "url": "https://tintucnft.com/phan-tich-crypto-va-gold/",
+    "name": "Phân Tích Crypto và Gold (XAUUSD) | Tin Tức NFT",
+    "description": "Phân tích kỹ thuật Vàng XAUUSD, Bitcoin và Crypto theo phương pháp Smart Money Concept (SMC), Order Block và quét thanh khoản.",
+    "inLanguage": "vi-VN",
+    "isPartOf": { "@id": "https://tintucnft.com/#website" }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://tintucnft.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Phân Tích Crypto và Gold", "item": "https://tintucnft.com/phan-tich-crypto-va-gold/" }
+    ]
+  }
+];
 ---
 
-<Layout title="Phân Tích Crypto và Gold | Tin Tức NFT" activeNav="Phân Tích Crypto và Gold" description="Phân tích kỹ thuật Vàng XAUUSD, Bitcoin và Crypto theo phương pháp Smart Money Concept (SMC), Order Block và quét thanh khoản.">
+<Layout
+  title="Phân Tích Crypto & Vàng XAUUSD (SMC) | Tin Tức NFT"
+  activeNav="Phân Tích Crypto và Gold"
+  description="Phân tích kỹ thuật Vàng XAUUSD, Bitcoin và Crypto theo phương pháp Smart Money Concept (SMC), Order Block và quét thanh khoản."
+  jsonLd={categoryJsonLd}
+>
 
   <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
     <!-- Header Chuyên Mục -->
@@ -20,7 +46,7 @@ const articles = await getPublishedArticles(category);
 
     <!-- BANNER QUẢNG CÁO NỔI BẬT: COMBO BOT EA MT5 & TÍN HIỆU SIGNAL VIP -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-12">
-      <!-- THẺ 1: BOT EA MT5 (NO PAIN NO GAIN) -->
+      <!-- THẺ 1: BOT EA MT5 -->
       <div class="banner-card-cyan p-6 sm:p-7 rounded-3xl relative overflow-hidden group flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
         <div class="absolute -right-10 -bottom-10 w-52 h-52 bg-cyan-500/10 rounded-full blur-3xl group-hover:bg-cyan-500/20 transition-all duration-700 pointer-events-none"></div>
 
@@ -30,12 +56,12 @@ const articles = await getPublishedArticles(category);
               <span class="w-2 h-2 rounded-full bg-cyan-500 animate-ping"></span>
               🤖 BOT EA MT5 TỰ ĐỘNG
             </span>
-            <span class="text-xs font-extrabold text-cyan-600 dark:text-cyan-400">Myfxbook +1,114.7%</span>
+            <span class="text-xs font-extrabold text-cyan-600 dark:text-cyan-400">Myfxbook Verified</span>
           </div>
 
-          <h2 class="banner-title text-xl sm:text-2xl font-extrabold mb-2 leading-snug">
+          <p class="banner-title text-xl sm:text-2xl font-extrabold mb-2 leading-snug">
             Bot EA No Pain No Gain: Giao Dịch Vàng XAUUSD 24/5
-          </h2>
+          </p>
           <p class="banner-desc text-xs sm:text-sm leading-relaxed mb-6">
             Thuật toán săn thanh khoản tự động, quản trị vốn chuẩn quỹ định lượng, không gồng lỗ thả nổi. Đã chạy thực chiến trên MT5 sàn PU Prime.
           </p>
@@ -56,17 +82,17 @@ const articles = await getPublishedArticles(category);
           <a
             href="https://t.me/willrichus"
             target="_blank"
+            rel="noopener noreferrer"
             class="banner-cta-primary-cyan w-full py-3.5 px-4 rounded-xl font-extrabold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 transform hover:scale-[1.02] active:scale-[0.98]"
           >
-            <i class="fa-solid fa-robot"></i>
-            <span>NHẬN TEST BOT EA 1 TUẦN MIỄN PHÍ</span>
+            <span>🤖 NHẬN TEST BOT EA 1 TUẦN MIỄN PHÍ</span>
           </a>
 
           <a
-            href="/bot-ea-trading"
+            href="/bot-ea-trading/"
             class="banner-cta-secondary w-full py-2.5 px-4 rounded-xl text-xs text-center transition-all block font-bold"
           >
-            Xem Chi Tiết & Lịch Sử Myfxbook →
+            Xem Chi Tiết Bot EA & Lịch Sử Myfxbook →
           </a>
         </div>
       </div>
@@ -84,9 +110,9 @@ const articles = await getPublishedArticles(category);
             <span class="text-xs font-extrabold text-amber-600 dark:text-amber-400">Winrate 78.5%</span>
           </div>
 
-          <h2 class="banner-title text-xl sm:text-2xl font-extrabold mb-2 leading-snug">
+          <p class="banner-title text-xl sm:text-2xl font-extrabold mb-2 leading-snug">
             Kênh Tín Hiệu VIP Vàng & Crypto SMC
-          </h2>
+          </p>
           <p class="banner-desc text-xs sm:text-sm leading-relaxed mb-6">
             Bắt trọn các nhịp quét thanh khoản (Liquidity Sweep) và khối Order Block tổ chức. R:R trung bình 1:2.8+. Đồng bộ MT5 Webhook tức thời.
           </p>
@@ -94,7 +120,7 @@ const articles = await getPublishedArticles(category);
           <div class="banner-meta-box grid grid-cols-2 gap-3 mb-6 p-3.5 rounded-xl text-xs">
             <div>
               <div class="banner-meta-box-label text-[11px]">Tần suất lệnh</div>
-              <div class="banner-meta-box-val font-bold">3-5 lệnh/ngày chọn lọc</div>
+              <div class="banner-meta-box-val font-bold">3-6 lệnh/ngày chọn lọc</div>
             </div>
             <div>
               <div class="banner-meta-box-label text-[11px]">Chi phí tham gia</div>
@@ -105,16 +131,16 @@ const articles = await getPublishedArticles(category);
 
         <div class="space-y-2.5">
           <a
-            href="/trading-signal-vip#vip-flow"
+            href="/trading-signal-vip/#vip-flow"
             class="banner-cta-primary-amber w-full py-3.5 px-4 rounded-xl font-extrabold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 transform hover:scale-[1.02] active:scale-[0.98]"
           >
-            <i class="fa-solid fa-crown"></i>
-            <span>KÍCH HOẠT VIP QUA SÀN ĐỐI TÁC</span>
+            <span>👑 KÍCH HOẠT VIP QUA SÀN ĐỐI TÁC</span>
           </a>
 
           <a
             href="https://t.me/channelmcg"
             target="_blank"
+            rel="noopener noreferrer"
             class="banner-cta-secondary w-full py-2.5 px-4 rounded-xl text-xs text-center transition-all block font-bold"
           >
             Tham Gia Kênh Telegram Free (@channelmcg) →
@@ -123,44 +149,41 @@ const articles = await getPublishedArticles(category);
       </div>
     </div>
 
-    <!-- DANH SÁCH BÀI VIẾT (CÓ ẢNH THUMBNAIL 16:9 CHUẨN TRANG HOME) -->
+    <!-- DANH SÁCH BÀI VIẾT -->
     {articles.length === 0 ? (
       <div class="text-center py-16 bg-slate-900/50 rounded-2xl border border-slate-800">
-        <p class="text-slate-400">Chưa có bài viết nào trong chuyên mục này. Hãy thêm bài mới trên Notion!</p>
+        <p class="text-slate-400">Chưa có bài viết nào trong chuyên mục này.</p>
       </div>
     ) : (
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {articles.map((art) => (
+        {articles.map((art, idx) => (
           <article class="bg-slate-900/80 border border-slate-800 rounded-2xl overflow-hidden hover:border-amber-500/50 transition-all flex flex-col justify-between group shadow-xl">
             <div>
-              <!-- ẢNH THUMBNAIL 16:9 -->
-              <a href={`/p/${art.slug}`} class="block aspect-video overflow-hidden bg-slate-950 border-b border-slate-800">
+              <a href={`/p/${art.slug}/`} aria-label={art.title} class="block aspect-video overflow-hidden bg-slate-950 border-b border-slate-800">
                 <img
                   src={art.featuredImage}
                   alt={art.title}
+                  width="1200"
+                  height="675"
                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  loading="lazy"
+                  loading={idx < 2 ? "eager" : "lazy"}
+                  fetchpriority={idx === 0 ? "high" : undefined}
+                  decoding={idx < 2 ? "sync" : "async"}
                 />
               </a>
 
               <div class="p-6">
                 <div class="flex items-center justify-between text-xs text-slate-400 mb-3">
                   <span class="text-amber-400 font-semibold">{art.category}</span>
-                  <span>{art.date}</span>
+                  <time datetime={art.date}>{art.date}</time>
                 </div>
-                <h2 class="text-lg font-bold text-white hover:text-amber-300 transition-colors mb-3 leading-snug">
-                  <a href={`/p/${art.slug}`}>{art.title}</a>
+                <h2 class="text-lg font-bold text-white group-hover:text-amber-300 transition-colors mb-3 leading-snug">
+                  <a href={`/p/${art.slug}/`}>{art.title}</a>
                 </h2>
-                <p class="text-xs sm:text-sm text-slate-400 line-clamp-3 mb-4 leading-relaxed">
+                <p class="text-xs sm:text-sm text-slate-400 line-clamp-3 mb-2 leading-relaxed">
                   {art.summary}
                 </p>
               </div>
-            </div>
-
-            <div class="px-6 pb-6 pt-2 border-t border-slate-800/60">
-              <a href={`/p/${art.slug}`} class="text-xs font-semibold text-amber-400 hover:text-amber-300 flex items-center gap-1.5">
-                Đọc toàn bộ bài viết →
-              </a>
             </div>
           </article>
         ))}

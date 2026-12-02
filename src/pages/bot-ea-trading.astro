@@ -1,9 +1,38 @@
 ---
 import Layout from '../layouts/Layout.astro';
+
+const botEaJsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": "https://tintucnft.com/bot-ea-trading/#service",
+    "name": "Bot EA Trading Vàng XAUUSD (MT5) - No Pain No Gain 1 & 2",
+    "serviceType": "Automated MT5 Trading Bot & Copytrade Setup",
+    "provider": { "@id": "https://tintucnft.com/#organization" },
+    "areaServed": { "@type": "Country", "name": "Vietnam" },
+    "url": "https://tintucnft.com/bot-ea-trading/",
+    "description": "Thư viện Bot EA Trading & Hệ thống Copytrade Vàng XAUUSD tự động trên MetaTrader 5, minh bạch lịch sử Myfxbook, tặng 1 tuần chạy thử."
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://tintucnft.com/" },
+      { "@type": "ListItem", "position": 2, "name": "BOT EA Trading", "item": "https://tintucnft.com/bot-ea-trading/" }
+    ]
+  }
+];
 ---
 
-<Layout title="BOT EA Trading - No Pain No Gain 1 & 2 | Tin Tức NFT" activeNav="BOT EA Trading" description="Thư viện Bot Trading & Hệ Thống Copytrade Vàng (XAUUSD) tự động chuẩn tổ chức. Thống kê Myfxbook realtime 2 bot No Pain No Gain, tặng 1 tuần chạy thử.">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+<Layout
+  title="Bot EA Trading Vàng XAUUSD (MT5) & Copytrade | Tin Tức NFT"
+  activeNav="BOT EA Trading"
+  description="Thư viện Bot Trading & Hệ Thống Copytrade Vàng (XAUUSD) tự động chuẩn tổ chức. Thống kê Myfxbook realtime 2 bot No Pain No Gain, tặng 1 tuần chạy thử."
+  jsonLd={botEaJsonLd}
+>
+  <Fragment slot="head">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  </Fragment>
   <div class="bot-trading-wrapper overflow-hidden">
     <!-- Hero Section -->
     <section class="relative pt-16 pb-20 radial-bg overflow-hidden">
@@ -89,7 +118,7 @@ import Layout from '../layouts/Layout.astro';
                     Lựa Chọn Mô Hình Vận Hành Phù Hợp Với Bạn
                 </h2>
                 <p class="text-slate-400 text-sm mt-3">
-                    Dù bạn là nhà đầu tư bận rộn muốn tự động 100% hay trader chuyên nghiệp muốn kiểm soát trực tiếp trên MT5, chúng tôi đều có giải pháp tương ứng.
+                    Dù bạn là nhà đầu tư bận rộn muốn tự động 100% hay trader chuyên nghiệp muốn kiểm soát trực tiếp trên MT5, chúng tôi đều có giải pháp tương ứng. Xem thêm cơ chế vận hành SMC trong chuyên mục <a href="/phan-tich-crypto-va-gold/" class="text-amber-400 hover:underline font-semibold">phân tích kỹ thuật Crypto và Vàng XAUUSD</a> và cập nhật <a href="/thi-truong-va-ai-247/" class="text-blue-400 hover:underline font-semibold">tin tức thị trường tài chính và AI 24/7</a> trước giờ tin mạnh.
                 </p>
             </div>
 

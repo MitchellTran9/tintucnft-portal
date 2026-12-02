@@ -5,8 +5,17 @@ import sitemap from '@astrojs/sitemap';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://tintucnft.com',
+  trailingSlash: 'always',
   output: 'static',
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      filter: (page) => !page.endsWith('/404/') && !page.endsWith('/404'),
+      serialize(item) {
+        item.lastmod = new Date().toISOString();
+        return item;
+      }
+    })
+  ],
   vite: {
     plugins: [tailwindcss()]
   }

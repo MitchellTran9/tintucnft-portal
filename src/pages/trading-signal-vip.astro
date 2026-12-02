@@ -1,9 +1,55 @@
 ---
 import Layout from '../layouts/Layout.astro';
+
+// Pre-render tín hiệu ban đầu lúc build (SSG Fallback cho Googlebot & AI bot không chạy JS)
+let initialGoldSignals = [];
+try {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 4500);
+  const sigRes = await fetch('https://signal.smarttrader.vip/api/signals', { signal: controller.signal });
+  clearTimeout(timer);
+  if (sigRes.ok) {
+    const sigData = await sigRes.json();
+    if (sigData && Array.isArray(sigData.gold_mt5)) {
+      initialGoldSignals = sigData.gold_mt5.slice(0, 5);
+    }
+  }
+} catch (e) {
+  // Bỏ qua nếu API tạm thời timeout lúc build, client JS sẽ tiếp tục poll realtime
+}
+
+const signalJsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": "https://tintucnft.com/trading-signal-vip/#service",
+    "name": "Tín Hiệu Trading Vàng XAUUSD & Crypto VIP Chuẩn SMC",
+    "serviceType": "Real-time Forex Gold & Crypto Trading Signals",
+    "provider": { "@id": "https://tintucnft.com/#organization" },
+    "areaServed": { "@type": "Country", "name": "Vietnam" },
+    "url": "https://tintucnft.com/trading-signal-vip/",
+    "description": "Kênh tín hiệu giao dịch Vàng XAUUSD và Crypto độc quyền theo phương pháp Smart Money Concept (SMC), Order Block, đồng bộ Webhook MT5 realtime."
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://tintucnft.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Trading Signal VIP", "item": "https://tintucnft.com/trading-signal-vip/" }
+    ]
+  }
+];
 ---
 
-<Layout title="Trading Signal VIP | Tin Tức NFT" activeNav="Trading Signal VIP" description="Kênh tín hiệu giao dịch Vàng XAUUSD và Crypto độc quyền chuẩn SMC, Order Block, kết nối Webhook MT5 trực tiếp.">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<Layout
+  title="Tín Hiệu Trading Vàng XAUUSD & Crypto VIP SMC | Tin Tức NFT"
+  activeNav="Trading Signal VIP"
+  description="Kênh tín hiệu giao dịch Vàng XAUUSD và Crypto độc quyền chuẩn SMC, Order Block, kết nối Webhook MT5 trực tiếp."
+  jsonLd={signalJsonLd}
+>
+  <Fragment slot="head">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  </Fragment>
   <div class="trading-signal-wrapper overflow-hidden">
     <!-- Hero Section (FinLive Style) -->
     <section class="relative pt-14 pb-20 overflow-hidden bg-grid">
@@ -85,7 +131,7 @@ import Layout from '../layouts/Layout.astro';
                 <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-1">
                     Bảng Tín Hiệu Minh Bạch Phân Luồng 24/5
                 </h2>
-                <p class="text-slate-400 text-sm mt-1">Phân luồng độc lập giữa Tín hiệu Vàng tài khoản thực MT5 và 5 Tín hiệu Crypto mới nhất từ Mitch Capital Global VIP.</p>
+                <p class="text-slate-400 text-sm mt-1">Phân luồng độc lập giữa Tín hiệu Vàng tài khoản thực MT5 và 5 Tín hiệu Crypto mới nhất từ Mitch Capital Global VIP. Xem thêm kịch bản <a href="/phan-tich-crypto-va-gold/" class="text-amber-400 hover:underline font-semibold">phân tích kỹ thuật Crypto và Vàng XAUUSD</a> và lịch <a href="/thi-truong-va-ai-247/" class="text-blue-400 hover:underline font-semibold">tin tức thị trường tài chính và AI 24/7</a>.</p>
             </div>
 
             <!-- 2 Khung Chuyên Biệt Song Song -->
@@ -113,15 +159,51 @@ import Layout from '../layouts/Layout.astro';
                             </span>
                         </div>
 
-                        <!-- MT5 Signal Cards Container (Tối đa 5 lệnh Vàng Realtime) -->
+                        <!-- MT5 Signal Cards Container (Pre-rendered SSG + Realtime Client Polling) -->
                         <div id="mt5GoldContainer" class="space-y-4">
-                            <div class="p-8 rounded-2xl bg-dark-950/60 border border-white/5 text-center">
-                                <div class="w-12 h-12 rounded-2xl bg-gold/10 text-gold-400 flex items-center justify-center mx-auto mb-3 border border-gold/20">
-                                    <i class="fa-solid fa-satellite-dish text-xl animate-pulse"></i>
+                            {initialGoldSignals.length > 0 ? (
+                                initialGoldSignals.map((item) => {
+                                    const isOpen = item.status === 'OPEN';
+                                    const isBuy = item.type === 'BUY';
+                                    const profitNum = parseFloat(item.profit || 0);
+                                    const profitClass = profitNum >= 0 ? 'text-emerald-400' : 'text-rose-400';
+                                    const profitSign = profitNum >= 0 ? '+' : '';
+                                    return (
+                                        <div class={`p-5 rounded-2xl ${isOpen ? 'bg-dark-950/80 border border-amber-500/30' : 'bg-dark-950/60 border border-white/5'} relative`}>
+                                            <div class="flex items-center justify-between mb-3">
+                                                <div class="flex items-center gap-2">
+                                                    <span class={`px-2.5 py-1 rounded-lg text-xs font-black ${isOpen ? (isBuy ? 'bg-emerald-500/20 text-emerald-400' : 'bg-rose-500/20 text-rose-400') : 'bg-slate-700/50 text-slate-300'}`}>
+                                                        {isOpen ? `${item.type} NOW` : `${item.type} (CLOSED)`}
+                                                    </span>
+                                                    <span class="text-sm font-bold text-white mono">{item.symbol}</span>
+                                                    <span class="text-xs text-slate-400 mono">Vol: {item.volume || 0.1} lot</span>
+                                                </div>
+                                                <span class={`text-xs font-bold ${isOpen ? 'text-amber-400' : profitClass}`}>
+                                                    {isOpen ? 'RUNNING' : (profitNum >= 0 ? 'CHỐT LÃI' : 'CẮT LỖ')}
+                                                </span>
+                                            </div>
+                                            <div class="grid grid-cols-4 gap-2 p-3 rounded-xl bg-white/[0.02] border border-white/5 mono text-xs mb-3">
+                                                <div><span class="text-slate-500 block text-[10px]">ENTRY</span><span class="text-slate-200 font-bold">{item.entry || '---'}</span></div>
+                                                <div><span class="text-slate-500 block text-[10px]">STOP LOSS</span><span class="text-rose-400 font-bold">{item.sl || '---'}</span></div>
+                                                <div><span class="text-slate-500 block text-[10px]">{isOpen ? 'TP1' : 'GIÁ ĐÓNG'}</span><span class="text-emerald-400 font-bold">{isOpen ? (item.tp1 || '---') : (item.close_price || item.entry || '---')}</span></div>
+                                                <div><span class="text-slate-500 block text-[10px]">{isOpen ? 'TP2' : 'KẾT QUẢ'}</span><span class={`${isOpen ? 'text-emerald-400' : profitClass} font-bold`}>{isOpen ? (item.tp2 || 'Open') : `${profitSign}$${Math.abs(profitNum).toFixed(2)}`}</span></div>
+                                            </div>
+                                            <div class="flex items-center justify-between text-xs text-slate-400">
+                                                <span>Thời gian: <strong class="text-slate-300 mono">{item.time || 'Gần đây'}</strong></span>
+                                                <span class="text-gold-400 font-semibold">Minh bạch 100% MT5</span>
+                                            </div>
+                                        </div>
+                                    );
+                                })
+                            ) : (
+                                <div class="p-8 rounded-2xl bg-dark-950/60 border border-white/5 text-center">
+                                    <div class="w-12 h-12 rounded-2xl bg-gold/10 text-gold-400 flex items-center justify-center mx-auto mb-3 border border-gold/20">
+                                        <i class="fa-solid fa-satellite-dish text-xl animate-pulse"></i>
+                                    </div>
+                                    <p class="text-base font-bold text-white mb-1">Hệ Thống Tín Hiệu Vàng XAUUSD MT5 Real</p>
+                                    <p class="text-xs text-slate-400">Tín hiệu giao dịch Vàng (XAUUSD) theo cấu trúc SMC kèm Entry, Stop Loss và Take Profit được đồng bộ trực tiếp từ tài khoản thực MT5.</p>
                                 </div>
-                                <h4 class="text-base font-bold text-white mb-1">Hệ Thống Đang Kết Nối MT5 Real</h4>
-                                <p class="text-xs text-slate-400">Tín hiệu giao dịch Vàng (XAUUSD) sẽ tự động xuất hiện tại đây ngay khi có lệnh mới từ MT5.</p>
-                            </div>
+                            )}
                         </div>
                     </div>
 
