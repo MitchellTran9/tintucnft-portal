@@ -1,0 +1,66 @@
+# ==============================================================================
+# Cloudflare Pages 301 Permanent Redirects — TintucNFT SEO v1.3.0
+# Consolidate keyword-cannibalizing & duplicate posts into canonical Pillar URLs
+# ==============================================================================
+
+# Cluster 1: X Blue & Telegram Premium MMO
+/p/tai-sao-dan-mmo-nen-dung-x-blue-twitter-tich-xanh-/ /p/khai-thac-telegram-premium-va-x-blue-ban-quyen-si-/ 301
+/p/tai-sao-dan-mmo-nen-dung-x-blue-twitter-tich-xanh- /p/khai-thac-telegram-premium-va-x-blue-ban-quyen-si-/ 301
+/p/chien-luoc-setup-dan-tai-khoan-x-blue-va-telegram-/ /p/khai-thac-telegram-premium-va-x-blue-ban-quyen-si-/ 301
+/p/chien-luoc-setup-dan-tai-khoan-x-blue-va-telegram- /p/khai-thac-telegram-premium-va-x-blue-ban-quyen-si-/ 301
+/p/bi-kip-nuoi-dan-tai-khoan-x-blue-va-telegram-premi/ /p/khai-thac-telegram-premium-va-x-blue-ban-quyen-si-/ 301
+/p/bi-kip-nuoi-dan-tai-khoan-x-blue-va-telegram-premi /p/khai-thac-telegram-premium-va-x-blue-ban-quyen-si-/ 301
+
+# Cluster 2: GPM Login + ProxyScrape
+/p/bi-luoc-xay-dung-200-profile-gpm-login-ket-hop-pro/ /p/bi-kip-nuoi-500-nick-facebook-mass-register-bang-g/ 301
+/p/bi-luoc-xay-dung-200-profile-gpm-login-ket-hop-pro /p/bi-kip-nuoi-500-nick-facebook-mass-register-bang-g/ 301
+/p/huong-dan-thiet-lap-50-profile-gpm-login-sach-ket-/ /p/bi-kip-nuoi-500-nick-facebook-mass-register-bang-g/ 301
+/p/huong-dan-thiet-lap-50-profile-gpm-login-sach-ket- /p/bi-kip-nuoi-500-nick-facebook-mass-register-bang-g/ 301
+
+# Cluster 3: DeepSeek R1 vs Claude 3.5 Sonnet vs OpenAI
+/p/so-sanh-claude-3-5-sonnet-vs-deepseek-r1-vs-chatgp/ /p/so-sanh-openai-o1-vs-deepseek-r1-vs-claude-3-5-son/ 301
+/p/so-sanh-claude-3-5-sonnet-vs-deepseek-r1-vs-chatgp /p/so-sanh-openai-o1-vs-deepseek-r1-vs-claude-3-5-son/ 301
+
+# Cluster 4: XAUUSD Liquidity Trap / Order Block / VPS MT5
+/p/bay-thanh-khoan-quet-dinh-day/ /p/chien-luoc-thanh-khoan-xauusd-btc-smc/ 301
+/p/bay-thanh-khoan-quet-dinh-day /p/chien-luoc-thanh-khoan-xauusd-btc-smc/ 301
+/p/chien-luoc-bat-vung-thanh-khoan-vang-xauusd/ /p/chien-luoc-thanh-khoan-xauusd-btc-smc/ 301
+/p/chien-luoc-bat-vung-thanh-khoan-vang-xauusd /p/chien-luoc-thanh-khoan-xauusd-btc-smc/ 301
+/p/bay-thanh-khia-vang-xauusd-nhan-dien-smart-money-t/ /p/chien-luoc-thanh-khoan-xauusd-btc-smc/ 301
+/p/bay-thanh-khia-vang-xauusd-nhan-dien-smart-money-t /p/chien-luoc-thanh-khoan-xauusd-btc-smc/ 301
+/p/bay-thanh-khoan-quet-day-khung-m5-vang-xauusd-chie/ /p/chien-luoc-thanh-khoan-xauusd-btc-smc/ 301
+/p/bay-thanh-khoan-quet-day-khung-m5-vang-xauusd-chie /p/chien-luoc-thanh-khoan-xauusd-btc-smc/ 301
+/p/bay-thanh-khoan-quet-bien-do-tuan-weekly-range-liq/ /p/chien-luoc-thanh-khoan-xauusd-btc-smc/ 301
+/p/bay-thanh-khoan-quet-bien-do-tuan-weekly-range-liq /p/chien-luoc-thanh-khoan-xauusd-btc-smc/ 301
+/p/bay-pha-vo-gia-cau-truc-khung-m15-vang-xauusd-k-th/ /p/chien-luoc-thanh-khoan-xauusd-btc-smc/ 301
+/p/bay-pha-vo-gia-cau-truc-khung-m15-vang-xauusd-k-th /p/chien-luoc-thanh-khoan-xauusd-btc-smc/ 301
+/p/bay-thanh-khoan-quet-bien-do-phien-au-vang-xauusd-/ /p/bay-thanh-khoan-phien-london-vang-xauusd-chien-luo/ 301
+/p/bay-thanh-khoan-quet-bien-do-phien-au-vang-xauusd- /p/bay-thanh-khoan-phien-london-vang-xauusd-chien-luo/ 301
+/p/bay-thanh-khoan-quet-stop-loss-khung-h1-vang-xauus/ /p/bay-thanh-khoan-phien-a-vang-xauusd-chien-luoc-tur/ 301
+/p/bay-thanh-khoan-quet-stop-loss-khung-h1-vang-xauus /p/bay-thanh-khoan-phien-a-vang-xauusd-chien-luoc-tur/ 301
+/p/toi-uu-hoa-k-thuat-doc-khoi/ /p/cach-nhan-dien-khoi-order-block-hop-le-va-khoang-t/ 301
+/p/toi-uu-hoa-k-thuat-doc-khoi /p/cach-nhan-dien-khoi-order-block-hop-le-va-khoang-t/ 301
+/p/toi-uu-vps-lenh-trang-cau-hinh-mt5-ping-duoi-5ms-c/ /p/toi-uu-vps-ket-noi-san-pu-prime-asic-bi-quyet-khop/ 301
+/p/toi-uu-vps-lenh-trang-cau-hinh-mt5-ping-duoi-5ms-c /p/toi-uu-vps-ket-noi-san-pu-prime-asic-bi-quyet-khop/ 301
+
+# Cluster 5: Repeated News Events (Jensen Huang / Anthropic IPO / Fed / OpenAI vs Apple)
+/p/cu-soc-jensen-huang-roi-ghe-nvidia-anthropic-dinh-/ /thi-truong-va-ai-247/ 301
+/p/cu-soc-jensen-huang-roi-ghe-nvidia-anthropic-dinh- /thi-truong-va-ai-247/ 301
+/p/anthropic-bung-no-ipo-1-5-nghin-t-usd-con-dia-chan/ /thi-truong-va-ai-247/ 301
+/p/anthropic-bung-no-ipo-1-5-nghin-t-usd-con-dia-chan /thi-truong-va-ai-247/ 301
+/p/jensen-huang-tu-chuc-nvidia-anthropic-ipo-huong-15/ /thi-truong-va-ai-247/ 301
+/p/jensen-huang-tu-chuc-nvidia-anthropic-ipo-huong-15 /thi-truong-va-ai-247/ 301
+/p/cu-soc-t-do-tu-anthropic-de-che-nvidia-rung-chuyen/ /thi-truong-va-ai-247/ 301
+/p/cu-soc-t-do-tu-anthropic-de-che-nvidia-rung-chuyen /thi-truong-va-ai-247/ 301
+/p/cu-dao-chieu-lich-su-jensen-huang-tai-nham-chuc-ce/ /thi-truong-va-ai-247/ 301
+/p/cu-dao-chieu-lich-su-jensen-huang-tai-nham-chuc-ce /thi-truong-va-ai-247/ 301
+/p/jensen-huang-tai-xuat-sau-khung-hoang-tidal-thanh-/ /thi-truong-va-ai-247/ 301
+/p/jensen-huang-tai-xuat-sau-khung-hoang-tidal-thanh- /thi-truong-va-ai-247/ 301
+/p/jensen-huang-hau-toa-quoc-hoi-m-cu-soc-dong-cua-st/ /thi-truong-va-ai-247/ 301
+/p/jensen-huang-hau-toa-quoc-hoi-m-cu-soc-dong-cua-st /thi-truong-va-ai-247/ 301
+/p/openai-phan-cong-apple-anthropic-dinh-chinh-tin-do/ /p/openai-counter-suing-apple-vu-bi-mat-thuong-mai-an/ 301
+/p/openai-phan-cong-apple-anthropic-dinh-chinh-tin-do /p/openai-counter-suing-apple-vu-bi-mat-thuong-mai-an/ 301
+/p/cuc-du-tru-lien-bang-m-fed-phat-di-tin-hieu-lai-su/ /p/lai-suat-fed-dao-chieu-sieu-ai-gpt-5-lo-dien-kich-/ 301
+/p/cuc-du-tru-lien-bang-m-fed-phat-di-tin-hieu-lai-su /p/lai-suat-fed-dao-chieu-sieu-ai-gpt-5-lo-dien-kich-/ 301
+/p/loi-suat-trai-phieu-m-bien-dong-manh-lan-song-sa-t/ /p/loi-suat-trai-phieu-cham-dinh-song-ngam-mo-hinh-ll/ 301
+/p/loi-suat-trai-phieu-m-bien-dong-manh-lan-song-sa-t /p/loi-suat-trai-phieu-cham-dinh-song-ngam-mo-hinh-ll/ 301

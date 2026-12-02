@@ -90,6 +90,14 @@ function resolveLocalArticleImage(rawUrl) {
     const match = cleanUrl.match(/\/images\/articles\/.+$/);
     if (match) {
       const relPath = match[0];
+      // Ưu tiên phiên bản WebP đã tối ưu nếu tồn tại trên đĩa
+      const webpRelPath = relPath.replace(/\.(jpe?g|png)$/i, '.webp');
+      if (webpRelPath !== relPath) {
+        const webpLocalCheck = path.join(process.cwd(), 'public', webpRelPath.replace(/^\//, ''));
+        if (fs.existsSync(webpLocalCheck)) {
+          return webpRelPath;
+        }
+      }
       const localCheck = path.join(process.cwd(), 'public', relPath.replace(/^\//, ''));
       if (fs.existsSync(localCheck)) {
         return relPath;
@@ -133,8 +141,10 @@ function extractFeaturedImage(props, page) {
   if (img) {
     const resolvedLocal = resolveLocalArticleImage(img);
     if (resolvedLocal) return resolvedLocal;
-    if (img.startsWith('/images/articles/')) return img.split('?')[0];
-    if (img.includes('raw.githubusercontent.com')) return img;
+    // Chỉ giữ URL external không phải ảnh local đã bị xóa/chuyển đổi
+    if (!img.includes('/images/articles/') && img.includes('raw.githubusercontent.com')) {
+      return img;
+    }
   }
 
   const title = (props.Title?.title?.[0]?.plain_text || props.Name?.title?.[0]?.plain_text || '').toLowerCase();
