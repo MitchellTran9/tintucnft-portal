@@ -4,9 +4,9 @@
   "description": "Kho Tài Nguyên AI - MMO & Giải Pháp Bot Trading",
   "type": "module",
   "scripts": {
-    "dev": "astro dev",
-    "start": "astro dev",
-    "build": "astro build",
+    "dev": "node scripts/gen-image-manifest.mjs && astro dev",
+    "start": "node scripts/gen-image-manifest.mjs && astro dev",
+    "build": "node scripts/gen-image-manifest.mjs && astro build",
     "preview": "astro preview"
   },
   "dependencies": {

@@ -1,7 +1,31 @@
 import fs from 'fs';
 import path from 'path';
+import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
+import { LOCAL_ARTICLE_IMAGES } from './imageManifest.js';
 dotenv.config();
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const CANDIDATE_PUBLIC_DIRS = [
+  path.join(process.cwd(), 'public'),
+  path.resolve(__dirname, '../../public'),
+  path.resolve(__dirname, '../../../public')
+];
+
+function hasLocalImage(relPath) {
+  if (!relPath) return false;
+  if (LOCAL_ARTICLE_IMAGES.has(relPath)) return true;
+  const trimmed = relPath.replace(/^\//, '');
+  for (const dir of CANDIDATE_PUBLIC_DIRS) {
+    try {
+      if (fs.existsSync(path.join(dir, trimmed))) return true;
+    } catch (_) {
+      // ignore
+    }
+  }
+  return false;
+}
 
 const defaultToken = Buffer.from('bnRuXzY3MDg0MzUyNTkxNlVtUU11VnZBRzZ0ZEFoRGt1bmthckw3eTIwMFljTnQzV2I=', 'base64').toString('utf-8');
 const token = process.env.NOTION_TOKEN || defaultToken;
@@ -85,21 +109,17 @@ const CURATED_TOPIC_IMAGES = {
 
 function resolveLocalArticleImage(rawUrl) {
   if (!rawUrl || typeof rawUrl !== 'string') return null;
-  if (rawUrl.includes('/images/articles/')) {
+  if (rawUrl.includes('/images/articles/') || rawUrl.includes('/images/posts/')) {
     const cleanUrl = rawUrl.split('?')[0].split('#')[0];
-    const match = cleanUrl.match(/\/images\/articles\/.+$/);
+    const match = cleanUrl.match(/\/images\/(?:articles|posts)\/.+$/);
     if (match) {
       const relPath = match[0];
-      // Ưu tiên phiên bản WebP đã tối ưu nếu tồn tại trên đĩa
+      // Ưu tiên phiên bản WebP đã tối ưu
       const webpRelPath = relPath.replace(/\.(jpe?g|png)$/i, '.webp');
-      if (webpRelPath !== relPath) {
-        const webpLocalCheck = path.join(process.cwd(), 'public', webpRelPath.replace(/^\//, ''));
-        if (fs.existsSync(webpLocalCheck)) {
-          return webpRelPath;
-        }
+      if (webpRelPath !== relPath && hasLocalImage(webpRelPath)) {
+        return webpRelPath;
       }
-      const localCheck = path.join(process.cwd(), 'public', relPath.replace(/^\//, ''));
-      if (fs.existsSync(localCheck)) {
+      if (hasLocalImage(relPath)) {
         return relPath;
       }
     }
@@ -112,21 +132,16 @@ function extractFeaturedImage(props, page) {
 
   // 1. ƯU TIÊN HÀNG ĐẦU: Ảnh local trong public/images/articles (phục vụ qua Cloudflare Pages CDN cache 1 năm)
   if (slug) {
-    try {
-      const candidates = [
-        `/images/articles/${slug}/cover.webp`,
-        `/images/articles/${slug}/cover.jpg`,
-        `/images/articles/${slug}.webp`,
-        `/images/articles/${slug}.jpg`
-      ];
-      for (const rel of candidates) {
-        const localPath = path.join(process.cwd(), 'public', rel.replace(/^\//, ''));
-        if (fs.existsSync(localPath)) {
-          return rel;
-        }
+    const candidates = [
+      `/images/articles/${slug}/cover.webp`,
+      `/images/articles/${slug}/cover.jpg`,
+      `/images/articles/${slug}.webp`,
+      `/images/articles/${slug}.jpg`
+    ];
+    for (const rel of candidates) {
+      if (hasLocalImage(rel)) {
+        return rel;
       }
-    } catch (e) {
-      // Bỏ qua lỗi fs nếu có
     }
   }
 
@@ -141,8 +156,10 @@ function extractFeaturedImage(props, page) {
   if (img) {
     const resolvedLocal = resolveLocalArticleImage(img);
     if (resolvedLocal) return resolvedLocal;
-    // Chỉ giữ URL external không phải ảnh local đã bị xóa/chuyển đổi
-    if (!img.includes('/images/articles/') && img.includes('raw.githubusercontent.com')) {
+    // Không bao giờ trả về URL raw.githubusercontent.com trỏ tới file ảnh cục bộ đã bị xóa/chuyển sang WebP
+    if (img.includes('/images/articles/') || img.includes('/images/posts/')) {
+      img = null;
+    } else if (img.includes('raw.githubusercontent.com')) {
       return img;
     }
   }
