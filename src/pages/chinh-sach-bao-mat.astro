@@ -1,0 +1,85 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const privacyJsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://tintucnft.com/chinh-sach-bao-mat/#webpage",
+    "url": "https://tintucnft.com/chinh-sach-bao-mat/",
+    "name": "Chính Sách Bảo Mật & Quyền Riêng Tư | Tin Tức NFT",
+    "description": "Chính sách bảo mật thông tin và quyền riêng tư người dùng tại Tin Tức NFT (Mitch Capital Global).",
+    "inLanguage": "vi-VN",
+    "isPartOf": { "@id": "https://tintucnft.com/#website" }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://tintucnft.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Chính Sách Bảo Mật", "item": "https://tintucnft.com/chinh-sach-bao-mat/" }
+    ]
+  }
+];
+---
+
+<Layout
+  title="Chính Sách Bảo Mật & Quyền Riêng Tư | Tin Tức NFT"
+  activeNav=""
+  description="Chính sách bảo mật dữ liệu và quyền riêng tư người dùng khi truy cập website Tin Tức NFT do Mitch Capital Global vận hành."
+  jsonLd={privacyJsonLd}
+>
+  <section class="max-w-4xl mx-auto px-4 sm:px-6 py-14">
+    <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-slate-400 mb-6">
+      <a href="/" class="hover:text-emerald-400 transition-colors">Trang chủ</a>
+      <span>/</span>
+      <span class="text-emerald-400 font-medium">Chính Sách Bảo Mật</span>
+    </nav>
+
+    <div class="mb-10">
+      <span class="text-xs font-bold uppercase tracking-wider text-emerald-400 bg-emerald-950/60 border border-emerald-800/60 px-3 py-1 rounded-full">
+        Quyền Riêng Tư
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-white mt-4 mb-3">
+        Chính Sách Bảo Mật Thông Tin
+      </h1>
+      <p class="text-xs text-slate-400">
+        Đơn vị quản lý: <strong class="text-slate-200">Mitch Capital Global</strong> • Cập nhật lần cuối: <time datetime="2026-12-02">02/12/2026</time>
+      </p>
+    </div>
+
+    <div class="space-y-6 text-sm sm:text-base text-slate-300 leading-relaxed">
+      <div class="p-6 sm:p-8 rounded-2xl bg-slate-900/70 border border-slate-800">
+        <h2 class="text-xl font-bold text-white mb-3">1. Dữ Liệu Website Thu Thập</h2>
+        <p class="mb-3">
+          <strong>Tin Tức NFT (tintucnft.com)</strong> hoạt động trên nền tảng tĩnh (Static Site) qua Cloudflare Pages và <strong>không yêu cầu tạo tài khoản</strong> hay thu thập mật khẩu/thông tin thẻ ngân hàng trên website.
+        </p>
+        <ul class="list-disc ml-6 space-y-2">
+          <li><strong>Lưu trữ cục bộ (LocalStorage):</strong> Website chỉ lưu trạng thái giao diện Sáng/Tối (<code>theme</code>) ngay trên trình duyệt của bạn.</li>
+          <li><strong>Thống kê truy cập ẩn danh:</strong> Chúng tôi sử dụng Cloudflare Web Analytics để đo lường tốc độ tải trang và lượt đọc mà không dùng cookie theo dõi cá nhân chéo trang.</li>
+        </ul>
+      </div>
+
+      <div class="p-6 sm:p-8 rounded-2xl bg-slate-900/70 border border-slate-800">
+        <h2 class="text-xl font-bold text-white mb-3">2. Cam Kết Bảo Mật Tài Khoản Giao Dịch</h2>
+        <p>
+          Khi sử dụng dịch vụ hỗ trợ cài đặt <a href="/bot-ea-trading/" class="text-cyan-400 hover:underline">Bot EA MT5</a> hoặc tham gia <a href="/trading-signal-vip/" class="text-amber-400 hover:underline">Trading Signal VIP</a>, <strong>Mitch Capital Global</strong> tuyệt đối không yêu cầu mật khẩu email gốc, mật khẩu rút tiền sàn hay giữ hộ tiền của khách hàng. Toàn bộ nạp/rút được thực hiện trực tiếp giữa bạn và sàn giao dịch đối tác.
+        </p>
+      </div>
+
+      <div class="p-6 sm:p-8 rounded-2xl bg-slate-900/70 border border-slate-800">
+        <h2 class="text-xl font-bold text-white mb-3">3. Liên Kết Đến Nền Tảng Bên Thứ Ba</h2>
+        <p>
+          Website có chứa liên kết ra ngoài tới Telegram (<code>t.me</code>), Myfxbook (<code>myfxbook.com</code>) và các sàn giao dịch đối tác. Khi bạn rời khỏi <code>tintucnft.com</code>, chính sách bảo mật của nền tảng đích sẽ được áp dụng.
+        </p>
+      </div>
+
+      <div class="p-6 sm:p-8 rounded-2xl bg-slate-900/70 border border-slate-800">
+        <h2 class="text-xl font-bold text-white mb-3">4. Liên Hệ Về Quyền Riêng Tư</h2>
+        <p>
+          Mọi câu hỏi về bảo mật hoặc yêu cầu hỗ trợ liên quan đến dữ liệu trao đổi qua Telegram, vui lòng liên hệ trực tiếp tại trang <a href="/lien-he/" class="text-emerald-400 hover:underline font-semibold">Liên Hệ Chính Thức</a> hoặc nhắn cho bộ phận kỹ thuật <a href="https://t.me/willrichus" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:underline">@willrichus</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout>

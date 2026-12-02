@@ -7,10 +7,24 @@ const aboutJsonLd = [
     "@type": "AboutPage",
     "@id": "https://tintucnft.com/about/#webpage",
     "url": "https://tintucnft.com/about/",
-    "name": "Giới Thiệu Hệ Sinh Thái | Tin Tức NFT",
-    "description": "Định vị thương hiệu, sứ mệnh và giá trị cốt lõi của Tin Tức NFT trong việc ứng dụng AI, hạ tầng MMO và công nghệ Bot EA MT5.",
+    "name": "Giới Thiệu Mitch Capital Global | Tin Tức NFT",
+    "description": "Hồ sơ tác giả Mitch Capital Global (MCGCHANNEL), tiêu chuẩn biên tập, hồ sơ kiểm chứng Myfxbook ID 12317041 và hệ sinh thái Hạ tầng MMO — Bot EA MT5 tại Tin Tức NFT.",
     "inLanguage": "vi-VN",
     "isPartOf": { "@id": "https://tintucnft.com/#website" }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://tintucnft.com/about/#tac-gia",
+    "name": "Mitch Capital Global",
+    "alternateName": "MCGCHANNEL",
+    "url": "https://tintucnft.com/about/#tac-gia",
+    "description": "Đội ngũ nghiên cứu giao dịch định lượng SMC Vàng XAUUSD/Crypto, vận hành Bot EA MT5 (xác thực công khai qua Myfxbook ID 12317041) và cung cấp hạ tầng công cụ AI/MMO.",
+    "sameAs": [
+      "https://www.myfxbook.com/portfolio/no-pain-no-gain-1/12317041",
+      "https://t.me/channelmcg",
+      "https://t.me/willrichus"
+    ]
   },
   {
     "@context": "https://schema.org",
@@ -24,65 +38,109 @@ const aboutJsonLd = [
 ---
 
 <Layout
-  title="Giới Thiệu Hệ Sinh Thái | Tin Tức NFT"
+  title="Giới Thiệu Mitch Capital Global & Kiểm Chứng | Tin Tức NFT"
   activeNav="About"
-  description="Định vị thương hiệu, sứ mệnh và giá trị cốt lõi của Tin Tức NFT trong việc ứng dụng AI, hạ tầng MMO và công nghệ Bot EA MT5."
+  description="Hồ sơ đơn vị biên tập Mitch Capital Global (MCGCHANNEL), minh bạch lịch sử giao dịch thực Myfxbook ID 12317041, tiêu chuẩn E-E-A-T và hệ sinh thái Hạ tầng MMO — Bot EA MT5."
   jsonLd={aboutJsonLd}
 >
 
   <section class="max-w-4xl mx-auto px-4 sm:px-6 py-16">
+    <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-slate-400 mb-6">
+      <a href="/" class="hover:text-emerald-400 transition-colors">Trang chủ</a>
+      <span>/</span>
+      <span class="text-emerald-400 font-medium">Giới Thiệu</span>
+    </nav>
+
     <div class="text-center mb-12">
-      <span class="text-xs font-bold uppercase tracking-wider text-emerald-400 bg-emerald-950/60 border border-emerald-800/60 px-3 py-1 rounded-full">Giới Thiệu Thương Hiệu</span>
-      <h1 class="text-3xl sm:text-5xl font-extrabold text-white mt-4 mb-4">Tin Tức NFT</h1>
+      <span class="text-xs font-bold uppercase tracking-wider text-emerald-400 bg-emerald-950/60 border border-emerald-800/60 px-3 py-1 rounded-full">Hồ Sơ Thương Hiệu & Tác Giả</span>
+      <h1 class="text-3xl sm:text-5xl font-extrabold text-white mt-4 mb-4">Tin Tức NFT — Mitch Capital Global</h1>
       <p class="text-base text-slate-400 max-w-2xl mx-auto leading-relaxed">
-        Hệ sinh thái thông tin tài chính, chia sẻ giải pháp tự động hóa AI, hạ tầng MMO thực chiến và công nghệ Bot EA MT5 chuyên nghiệp.
+        Hệ sinh thái thông tin tài chính, chia sẻ giải pháp tự động hóa AI, hạ tầng MMO thực chiến và hệ thống Bot EA MT5 minh bạch dữ liệu qua Myfxbook.
+      </p>
+      <p class="text-xs text-slate-500 mt-3">
+        Cập nhật hồ sơ: <time datetime="2026-12-02">02/12/2026</time> • Thị trường hoạt động: Việt Nam & Quốc tế
       </p>
     </div>
 
     <div class="space-y-8 text-slate-300 leading-relaxed text-base">
-      <div class="p-8 rounded-2xl bg-slate-900/60 border border-slate-800">
-        <h2 class="text-xl font-bold text-white mb-3 flex items-center gap-2">
-          <span>🎯 Sứ Mệnh Của Chúng Tôi</span>
-        </h2>
-        <p class="mb-4">
-          Trong thị trường tài chính và kỷ nguyên số ngày nay, khoảng cách giữa các quỹ tổ chức lớn và nhà đầu tư cá nhân nằm ở <strong>công nghệ, tốc độ thông tin và kỷ luật quản trị vốn</strong>.
+      <!-- Hồ sơ tác giả & đơn vị biên tập -->
+      <div id="tac-gia" class="p-8 rounded-2xl bg-slate-900/70 border border-emerald-500/30">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4 pb-4 border-b border-slate-800">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Đơn Vị Tác Giả & Kiểm Duyệt Chuyên Môn</span>
+            <h2 class="text-2xl font-extrabold text-white mt-1">Mitch Capital Global (MCGCHANNEL)</h2>
+          </div>
+          <a
+            href="https://www.myfxbook.com/portfolio/no-pain-no-gain-1/12317041"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-4 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 text-xs font-bold transition-all whitespace-nowrap text-center"
+          >
+            📊 Myfxbook Thực: ID 12317041 →
+          </a>
+        </div>
+
+        <p class="mb-4 text-sm sm:text-base">
+          Toàn bộ bài viết phân tích kỹ thuật, bản tin vĩ mô và hướng dẫn ứng dụng công nghệ trên <strong>Tin Tức NFT (tintucnft.com)</strong> được biên soạn và kiểm duyệt bởi <strong>Mitch Capital Global</strong> (tên tài khoản kiểm chứng trên Myfxbook: <code>MCGCHANNEL</code>).
         </p>
-        <p class="mb-4">
-          Chúng tôi xây dựng <strong>Tin Tức NFT (tintucnft.com)</strong> nhằm đem đến một điểm tựa vững chắc cho cộng đồng Việt Nam: từ việc cung cấp <a href="/kho-ai-ha-tang-mmo/" class="text-emerald-400 hover:underline font-semibold">Kho AI & Hạ Tầng MMO</a>, chia sẻ <a href="/huong-dan-ve-ai/" class="text-emerald-400 hover:underline font-semibold">hướng dẫn ứng dụng AI và hạ tầng MMO</a> cho đến chuyên mục <a href="/phan-tich-crypto-va-gold/" class="text-amber-400 hover:underline font-semibold">phân tích kỹ thuật Crypto và Vàng XAUUSD</a> cùng bản tin <a href="/thi-truong-va-ai-247/" class="text-blue-400 hover:underline font-semibold">tin tức thị trường tài chính và AI 24/7</a>.
+        <p class="mb-4 text-sm sm:text-base">
+          Thay vì dừng lại ở lý thuyết, đội ngũ trực tiếp vận hành tài khoản thực trên nền tảng MetaTrader 5 (đòn bẩy 1:500) và công khai hồ sơ giao dịch <strong>No Pain No Gain 1</strong> trên bên thứ ba độc lập <a href="https://www.myfxbook.com/portfolio/no-pain-no-gain-1/12317041" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:underline font-semibold">Myfxbook (ID: 12317041)</a> với mức tăng trưởng ghi nhận khoảng <strong>+24.5%</strong> và mức sụt giảm tối đa (Max Drawdown) kiểm soát ở <strong>5.63%</strong>.
+        </p>
+        <p class="text-sm sm:text-base">
+          Chúng tôi phát triển 4 trụ cột nội dung & giải pháp cốt lõi: <a href="/kho-ai-ha-tang-mmo/" class="text-emerald-400 hover:underline font-semibold">Kho AI & Hạ Tầng MMO</a>, chuyên mục <a href="/huong-dan-ve-ai/" class="text-emerald-400 hover:underline font-semibold">hướng dẫn ứng dụng AI và hạ tầng MMO</a>, chuyên mục <a href="/phan-tich-crypto-va-gold/" class="text-amber-400 hover:underline font-semibold">phân tích kỹ thuật Crypto và Vàng XAUUSD</a> và bản tin <a href="/thi-truong-va-ai-247/" class="text-blue-400 hover:underline font-semibold">tin tức thị trường tài chính và AI 24/7</a>.
         </p>
       </div>
 
+      <!-- 3 trụ cột dịch vụ -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <a href="/kho-ai-ha-tang-mmo/" class="p-6 rounded-2xl bg-slate-900/40 border border-slate-800 hover:border-emerald-500/40 transition-all block">
+        <a href="/kho-ai-ha-tang-mmo/" class="p-6 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-emerald-500/40 transition-all block">
           <div class="text-3xl mb-3">🛒</div>
-          <h3 class="text-base font-bold text-white mb-2">Hạ Tầng MMO</h3>
-          <p class="text-xs text-slate-400">Tối ưu hóa dàn Profile, Proxy IPv4 tĩnh, VPS sạch và 84+ tài khoản AI bản quyền giúp người làm MMO tiết kiệm chi phí vận hành.</p>
+          <h3 class="text-base font-bold text-white mb-2">Hạ Tầng MMO & 84+ Tool AI</h3>
+          <p class="text-xs text-slate-400">Cung cấp tài khoản AI bản quyền, Proxy IPv4 tĩnh, GPM-Login tự động 24/7 trong ~30 giây qua Telegram Bot, tiết kiệm đến 70% chi phí vận hành.</p>
         </a>
 
-        <a href="/trading-signal-vip/" class="p-6 rounded-2xl bg-slate-900/40 border border-slate-800 hover:border-amber-500/40 transition-all block">
+        <a href="/trading-signal-vip/" class="p-6 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-amber-500/40 transition-all block">
           <div class="text-3xl mb-3">🎯</div>
           <h3 class="text-base font-bold text-white mb-2">Trading Signal SMC</h3>
-          <p class="text-xs text-slate-400">Bắn tín hiệu vào lệnh realtime dựa trên cấu trúc Order Block và quét thanh khoản, kiểm soát điểm cắt lỗ rõ ràng.</p>
+          <p class="text-xs text-slate-400">Phân tích 3–6 tín hiệu chọn lọc/ngày dựa trên cấu trúc Order Block và quét thanh khoản, luôn có Entry, Stop Loss và Take Profit rõ ràng.</p>
         </a>
 
-        <a href="/bot-ea-trading/" class="p-6 rounded-2xl bg-slate-900/40 border border-slate-800 hover:border-cyan-500/40 transition-all block">
+        <a href="/bot-ea-trading/" class="p-6 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-cyan-500/40 transition-all block">
           <div class="text-3xl mb-3">🤖</div>
-          <h3 class="text-base font-bold text-white mb-2">Bot EA Trading</h3>
-          <p class="text-xs text-slate-400">Minh bạch lịch sử giao dịch qua Myfxbook, chạy tự động trên MT5 với kỷ luật quản trị rủi ro nghiêm ngặt.</p>
+          <h3 class="text-base font-bold text-white mb-2">Bot EA Trading MT5</h3>
+          <p class="text-xs text-slate-400">Hệ thống No Pain No Gain 1 xác thực công khai trên Myfxbook (ID 12317041 — Tài khoản Real MT5, Max Drawdown ghi nhận 5.63%).</p>
         </a>
       </div>
 
+      <!-- Tiêu chuẩn biên tập & Minh bạch YMYL -->
+      <div class="p-8 rounded-2xl bg-slate-900/60 border border-slate-800">
+        <h2 class="text-xl font-bold text-white mb-4">🛡️ Tiêu Chuẩn Biên Tập & Minh Bạch Tài Chính (YMYL)</h2>
+        <ul class="space-y-3 text-sm text-slate-300 list-disc ml-5">
+          <li><strong>Minh bạch nguồn kiểm chứng:</strong> Mọi dẫn chứng về hiệu suất Bot EA đều liên kết trực tiếp tới <a href="https://www.myfxbook.com/portfolio/no-pain-no-gain-1/12317041" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:underline">Myfxbook ID 12317041</a> để nhà đầu tư tự đối chiếu theo thời gian thực.</li>
+          <li><strong>Không cam kết lợi nhuận cố định:</strong> Thị trường Vàng XAUUSD và Crypto luôn có rủi ro mất vốn; hiệu suất quá khứ không đảm bảo kết quả tương lai.</li>
+          <li><strong>Tiết lộ rõ mô hình đối tác (IB/Affiliate):</strong> Chúng tôi không giữ tiền khách hàng và không thu phí bản quyền Bot EA trước; doanh thu duy trì hệ thống đến từ hoa hồng giới thiệu sàn đối tác hoặc gói hạ tầng công cụ MMO minh bạch.</li>
+        </ul>
+        <div class="mt-5 pt-4 border-t border-slate-800 flex flex-wrap gap-3 text-xs">
+          <a href="/mien-tru-trach-nhiem/" class="text-amber-400 hover:underline font-semibold">Đọc Miễn Trừ Trách Nhiệm & Affiliate →</a>
+          <span class="text-slate-600">•</span>
+          <a href="/chinh-sach-bao-mat/" class="text-emerald-400 hover:underline font-semibold">Chính Sách Bảo Mật →</a>
+          <span class="text-slate-600">•</span>
+          <a href="/lien-he/" class="text-cyan-400 hover:underline font-semibold">Kênh Liên Hệ Chính Thức →</a>
+        </div>
+      </div>
+
+      <!-- CTA kết nối -->
       <div class="p-8 rounded-2xl bg-gradient-to-r from-emerald-950/40 to-slate-900 border border-emerald-800/60 text-center">
-        <h2 class="text-xl font-bold text-white mb-2">Kết Nối Với Đội Ngũ Hỗ Trợ</h2>
+        <h2 class="text-xl font-bold text-white mb-2">Kết Nối Với Mitch Capital Global</h2>
         <p class="text-xs sm:text-sm text-slate-400 mb-6 max-w-lg mx-auto">
-          Mọi thắc mắc về cài đặt hệ thống, hợp tác phân phối hoặc hỗ trợ kỹ thuật 24/7, vui lòng liên hệ trực tiếp qua các kênh chính thức của chúng tôi.
+          Mọi thắc mắc về cài đặt hệ thống Bot EA, kiểm tra tài khoản Myfxbook hoặc hỗ trợ kỹ thuật 24/7, vui lòng liên hệ trực tiếp qua các kênh chính thức.
         </p>
         <div class="flex flex-wrap justify-center gap-4">
           <a href="https://t.me/channelmcg" target="_blank" rel="noopener noreferrer" class="px-6 py-3 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-lg">
-            ✈️ Kênh Telegram Chính Thức
+            ✈️ Kênh Telegram (@channelmcg)
           </a>
           <a href="https://t.me/willrichus" target="_blank" rel="noopener noreferrer" class="px-6 py-3 bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs uppercase tracking-wider rounded-xl border border-slate-700 transition-all">
-            💬 Trực Tiếp Hỗ Trợ (@willrichus)
+            💬 Hỗ Trợ 24/7 (@willrichus)
           </a>
         </div>
       </div>

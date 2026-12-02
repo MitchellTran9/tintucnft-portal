@@ -53,6 +53,12 @@ const absoluteImage = article.featuredImage
 const datePublishedIso = article.date ? `${article.date}T08:00:00+07:00` : new Date().toISOString();
 const dateModifiedIso = article.dateModified ? `${article.dateModified}T08:00:00+07:00` : datePublishedIso;
 
+const isFinancialYmyl =
+  article.category === 'Phân Tích Crypto và Gold' ||
+  article.category === 'Thị Trường và AI 247';
+
+const isComparisonOrReview = /so sánh|\bvs\b|đánh giá|review|\btop\b/i.test(article.title || '');
+
 const articleJsonLd = [
   {
     "@context": "https://schema.org",
@@ -69,11 +75,17 @@ const articleJsonLd = [
     "inLanguage": "vi-VN",
     "author": {
       "@type": "Organization",
-      "name": "Tin Tức NFT",
-      "url": "https://tintucnft.com/about/"
+      "@id": "https://tintucnft.com/about/#tac-gia",
+      "name": "Mitch Capital Global",
+      "url": "https://tintucnft.com/about/#tac-gia",
+      "sameAs": [
+        "https://www.myfxbook.com/portfolio/no-pain-no-gain-1/12317041",
+        "https://t.me/channelmcg"
+      ]
     },
     "publisher": {
       "@type": "Organization",
+      "@id": "https://tintucnft.com/#organization",
       "name": "Tin Tức NFT",
       "url": "https://tintucnft.com/",
       "logo": {
@@ -153,7 +165,7 @@ const articleJsonLd = [
             <span>•</span>
             <span>⏱️ Thời gian đọc: {readingMinutes} phút</span>
             <span>•</span>
-            <a href="/about/" class="text-emerald-400 hover:underline font-semibold">Tin Tức NFT</a>
+            <span>✍️ Tác giả: <a href="/about/#tac-gia" class="text-emerald-400 hover:underline font-semibold">Mitch Capital Global</a></span>
           </div>
 
           <!-- Featured Image (16:9 sắc nét, LCP eager) -->
@@ -179,12 +191,57 @@ const articleJsonLd = [
           )}
         </header>
 
+        <!-- Ô Phương Pháp So Sánh & Tiết Lộ Liên Kết (Chỉ hiển thị trên bài so sánh / đánh giá) -->
+        {isComparisonOrReview && (
+          <aside class="mb-8 p-5 rounded-2xl bg-slate-900/80 border border-cyan-500/30 text-xs sm:text-sm text-slate-300 leading-relaxed">
+            <p class="font-bold text-cyan-400 uppercase tracking-wider text-xs mb-2">
+              📋 Cách Chúng Tôi So Sánh & Tiết Lộ Minh Bạch
+            </p>
+            <p>
+              Bài đánh giá này được <strong>Mitch Capital Global</strong> tổng hợp theo 3 tiêu chí: chi phí thực tế theo tháng, hiệu năng/độ ổn định khi triển khai thực chiến, và mức độ hỗ trợ cho người dùng Việt Nam (cập nhật: <time datetime={article.dateModified}>{article.dateModified}</time>). Một số liên kết công cụ trên trang có thể là liên kết đối tác/tiếp thị — xem đầy đủ tại <a href="/mien-tru-trach-nhiem/" class="text-cyan-400 hover:underline font-semibold">Chính sách minh bạch &amp; Miễn trừ trách nhiệm</a>.
+            </p>
+          </aside>
+        )}
+
         <!-- Main Content Blocks from Notion -->
         <div class="prose prose-invert max-w-none text-slate-300 text-base leading-relaxed">
           {article.blocks.map((block) => (
             <Fragment set:html={renderBlockToHtml(block)} />
           ))}
         </div>
+
+        <!-- Cảnh Báo Rủi Ro YMYL cho nhóm bài Tài chính / Vàng / Crypto -->
+        {isFinancialYmyl && (
+          <aside class="mt-10 p-5 rounded-2xl bg-amber-950/20 border border-amber-500/35 text-xs text-slate-300 leading-relaxed">
+            <p class="font-bold text-amber-300 uppercase tracking-wider mb-1.5">
+              ⚠️ Cảnh Báo Rủi Ro Tài Chính (YMYL Disclaimer)
+            </p>
+            <p>
+              Nội dung trên do <strong>Mitch Capital Global</strong> biên soạn chỉ nhằm mục đích chia sẻ thông tin và phân tích kỹ thuật, <strong>không phải lời khuyên đầu tư tài chính</strong>. Giao dịch Vàng (XAUUSD), Forex, Crypto và Bot EA có đòn bẩy tiềm ẩn rủi ro mất vốn cao; hiệu suất quá khứ trên <a href="https://www.myfxbook.com/portfolio/no-pain-no-gain-1/12317041" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:underline font-semibold">Myfxbook ID 12317041</a> không đảm bảo kết quả tương lai. Xem chi tiết <a href="/mien-tru-trach-nhiem/" class="text-amber-400 hover:underline font-semibold">Miễn Trừ Trách Nhiệm</a>.
+            </p>
+          </aside>
+        )}
+
+        <!-- Hồ Sơ Tác Giả (Author E-E-A-T Box) -->
+        <section class="mt-10 p-6 rounded-2xl bg-slate-900/70 border border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Tác Giả & Kiểm Duyệt</span>
+            <p class="text-base font-extrabold text-white mt-0.5">
+              <a href="/about/#tac-gia" class="hover:text-emerald-400 transition-colors">Mitch Capital Global (MCGCHANNEL)</a>
+            </p>
+            <p class="text-xs text-slate-400 mt-1 leading-relaxed max-w-xl">
+              Đội ngũ nghiên cứu chiến lược SMC Vàng/Crypto, vận hành hệ thống Bot EA MT5 xác thực công khai trên Myfxbook (tài khoản Real ID 12317041) và giải pháp hạ tầng MMO tự động hóa.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 shrink-0 text-xs">
+            <a href="https://www.myfxbook.com/portfolio/no-pain-no-gain-1/12317041" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 font-bold whitespace-nowrap transition-all">
+              Myfxbook 12317041 →
+            </a>
+            <a href="/about/#tac-gia" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold whitespace-nowrap transition-all">
+              Xem hồ sơ
+            </a>
+          </div>
+        </section>
 
         <!-- Dynamic Category Call-To-Action Box -->
         <div class="mt-14 pt-8 border-t border-slate-800">
@@ -317,14 +374,14 @@ const articleJsonLd = [
               <span class="w-2 h-2 rounded-full bg-cyan-500 animate-ping"></span>
               🤖 BOT EA ĐỘC QUYỀN
             </span>
-            <span class="text-xs text-cyan-600 dark:text-cyan-400 font-extrabold">MT5 Automated</span>
+            <span class="text-xs text-cyan-600 dark:text-cyan-400 font-extrabold">Myfxbook DD 5.63%</span>
           </div>
 
           <p class="banner-title text-lg font-extrabold mb-2 group-hover:text-cyan-600 dark:group-hover:text-cyan-300 transition-colors">
-            Bot EA MT5 No Pain No Gain
+            Bot EA MT5 No Pain No Gain 1
           </p>
           <p class="banner-desc text-xs leading-relaxed mb-5">
-            Săn thanh khoản Vàng SMC, 100% Stop Loss cứng, kiểm toán Myfxbook minh bạch. Tặng 1 tuần chạy thử!
+            Tài khoản thực MT5 xác thực Myfxbook (ID 12317041 — Gain ~+24.5%, DD 5.63%). Tặng 1 tuần chạy thử!
           </p>
 
           <div class="space-y-2.5">
