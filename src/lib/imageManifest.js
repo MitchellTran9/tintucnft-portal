@@ -606,6 +606,8 @@ export const LOCAL_ARTICLE_IMAGES = new Set([
   "/images/articles/toi-uu-trai-nghiem-viet-code-voi-zed-ai-ket-hop-cu/section_2.webp",
   "/images/articles/toi-uu-vps-ket-noi-san-pu-prime-asic-bi-quyet-khop.webp",
   "/images/articles/toi-uu-vps-ket-noi-san-pu-prime-asic-bi-quyet-khop/cover.webp",
+  "/images/articles/toi-uu-vps-ket-noi-san-pu-prime-asic-bi-quyet-khop/section_1.webp",
+  "/images/articles/toi-uu-vps-ket-noi-san-pu-prime-asic-bi-quyet-khop/section_2.webp",
   "/images/articles/toi-uu-vps-lenh-trang-cau-hinh-mt5-ping-duoi-5ms-c.webp",
   "/images/articles/trump-de-doa-thue-khung-voi-data-center-ngoai-lanh.webp",
   "/images/articles/trump-de-doa-thue-khung-voi-data-center-ngoai-lanh/cover.webp",
