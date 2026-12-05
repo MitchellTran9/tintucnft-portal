@@ -653,6 +653,7 @@ export const LOCAL_ARTICLE_IMAGES = new Set([
   "/images/articles/vibe-coding-tran-ngap-thiet-bi-phan-cung-tensorlea/cover.webp",
   "/images/articles/vibe-coding-tran-ngap-thiet-bi-phan-cung-tensorlea/section_2.webp",
   "/images/articles/viral-animation-runway-gen3-kling-ai.webp",
+  "/images/articles/viral-animation-runway-gen3-kling-ai/section_1.webp",
   "/images/articles/walk-forward-analysis-xauusd-ea-overfitting.webp",
   "/images/articles/walk-forward-analysis-xauusd-ea-overfitting/cover.webp",
   "/images/articles/walk-forward-analysis-xauusd-ea-overfitting/section_1.webp",
