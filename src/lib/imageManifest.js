@@ -247,6 +247,8 @@ export const LOCAL_ARTICLE_IMAGES = new Set([
   "/images/articles/cursor-pro-ai-vs-replit-core-5x-coding-velocity/section_1.webp",
   "/images/articles/cursor-pro-ai-vs-replit-core-lap-trinh-vien-nen-ch.webp",
   "/images/articles/cursor-pro-ai-vs-replit-core-lap-trinh-vien-nen-ch/cover.webp",
+  "/images/articles/cursor-pro-ai-vs-replit-core-lap-trinh-vien-nen-ch/section_1.webp",
+  "/images/articles/cursor-pro-ai-vs-replit-core-lap-trinh-vien-nen-ch/section_2.webp",
   "/images/articles/danh-gia-chi-tiet-cursor-pro-ai-tro-thu-code-fulls.webp",
   "/images/articles/danh-gia-chi-tiet-cursor-pro-ai-tro-thu-code-fulls/cover.webp",
   "/images/articles/danh-gia-chi-tiet-cursor-pro-ai-tro-thu-code-fulls/section_1.webp",
