@@ -318,6 +318,7 @@ export const LOCAL_ARTICLE_IMAGES = new Set([
   "/images/articles/jensen-huang-hau-toa-quoc-hoi-m-cu-soc-dong-cua-st/section_1.webp",
   "/images/articles/jensen-huang-hau-toa-quoc-hoi-m-cu-soc-dong-cua-st/section_2.webp",
   "/images/articles/jensen-huang-nvidia-exit-anthropic-ipo-nov-2026.webp",
+  "/images/articles/jensen-huang-nvidia-exit-anthropic-ipo-nov-2026/section_1.webp",
   "/images/articles/jensen-huang-openai-market-update.webp",
   "/images/articles/jensen-huang-openai-market-update/cover.webp",
   "/images/articles/jensen-huang-openai-market-update/section_1.webp",
