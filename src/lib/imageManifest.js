@@ -313,6 +313,7 @@ export const LOCAL_ARTICLE_IMAGES = new Set([
   "/images/articles/fed-rates-openai-o3-mini-market-ai-04-12-2026/section_2.webp",
   "/images/articles/fullstack-web-app-lovable-ai-railway-cloud/section_1.webp",
   "/images/articles/generating-viral-animated-videos-runway-gen3-kling-ai.webp",
+  "/images/articles/generating-viral-animated-videos-runway-gen3-kling-ai/section_1.webp",
   "/images/articles/gold-silver-ratio-solana-on-chain-flows.webp",
   "/images/articles/gold-silver-ratio-solana-on-chain-flows/cover.webp",
   "/images/articles/gold-silver-ratio-solana-on-chain-flows/section_1.webp",
