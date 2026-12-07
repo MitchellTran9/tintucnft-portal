@@ -338,6 +338,7 @@ export const LOCAL_ARTICLE_IMAGES = new Set([
   "/images/articles/huong-dan-thiet-lap-50-profile-gpm-login-sach-ket-/cover.webp",
   "/images/articles/huong-dan-thiet-lap-50-profile-gpm-login-sach-ket-/section_2.webp",
   "/images/articles/identifying-valid-order-blocks-fvg-1-3-rr-setups.webp",
+  "/images/articles/identifying-valid-order-blocks-fvg-1-3-rr-setups/section_1.webp",
   "/images/articles/institutional-strategy-x-telegram-gpm-login.webp",
   "/images/articles/institutional-strategy-x-telegram-gpm-login/cover.webp",
   "/images/articles/institutional-strategy-x-telegram-gpm-login/section_1.webp",
