@@ -6,8 +6,13 @@ const allArticles = await getPublishedArticles(null, 'VI');
 const heroArticle = allArticles[0] || null;
 const subFeatures = allArticles.slice(1, 4);
 
-const newsArticles = allArticles.filter((a) => a.category === 'Thị Trường và AI 247').slice(0, 4);
-const guideArticles = allArticles.filter((a) => a.category === 'Hướng Dẫn Về AI').slice(0, 4);
+const featuredSlugs = new Set([heroArticle?.slug, ...subFeatures.map((a) => a.slug)].filter(Boolean));
+const rawNews = allArticles.filter((a) => a.category === 'Thị Trường và AI 247');
+const rawGuides = allArticles.filter((a) => a.category === 'Hướng Dẫn Về AI');
+const freshNews = rawNews.filter((a) => !featuredSlugs.has(a.slug));
+const freshGuides = rawGuides.filter((a) => !featuredSlugs.has(a.slug));
+const newsArticles = (freshNews.length >= 4 ? freshNews : [...freshNews, ...rawNews.filter((a) => featuredSlugs.has(a.slug))]).slice(0, 4);
+const guideArticles = (freshGuides.length >= 4 ? freshGuides : [...freshGuides, ...rawGuides.filter((a) => featuredSlugs.has(a.slug))]).slice(0, 4);
 
 const homeJsonLd = [
   {
@@ -43,22 +48,24 @@ const homeJsonLd = [
   lang="vi"
   alternateUrl="/en/"
   activeNav="Home"
-  title="Kho Tài Nguyên AI, Tự Động Hóa & Hạ Tầng MMO 24/7 | Tin Tức NFT"
-  description="Cổng thông tin chuyên sâu về Trí tuệ nhân tạo (AI), Hạ tầng MMO, Proxy IPv4 tĩnh, Antidetect Browser và Kho 84+ tài khoản AI bản quyền giao tự động 30 giây."
+  title="Công Cụ AI, Hạ Tầng MMO & Tin AI 24/7 | Tin Tức NFT"
+  description="Cổng tin tức AI 24/7, hướng dẫn tự động hóa MMO, Proxy IPv4 sạch và Kho 84+ tài khoản AI bản quyền giao tự động 30 giây."
   jsonLd={homeJsonLd}
 >
-  <Fragment slot="head">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  </Fragment>
-
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-4">
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 pb-3">
     <div class="text-center max-w-4xl mx-auto">
       <h1 class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white tracking-tight">
-        Kho Công Cụ AI Bản Quyền, Hạ Tầng MMO &amp; Tin Công Nghệ 24/7
+        Công Cụ AI Bản Quyền, Hạ Tầng MMO &amp; Tin AI 24/7
       </h1>
       <p class="text-xs sm:text-sm text-slate-400 mt-1.5">
-        Cập nhật tin tức AI toàn cầu 24/7, cẩm nang tự động hóa đa luồng và cung ứng Kho 84+ tài khoản AI/MMO giao tự động qua Bot.
+        Tin AI toàn cầu 24/7, cẩm nang tự động hóa MMO và Kho 84+ tài khoản bản quyền giao tự động trong 30 giây.
       </p>
+      <div class="flex flex-wrap items-center justify-center gap-2 mt-3 text-xs">
+        <a href="/thi-truong-va-ai-247/" class="px-3 py-1 rounded-full bg-blue-950/60 border border-blue-800/60 text-blue-300 hover:border-blue-500 font-semibold transition-colors">📰 Tin AI 24/7</a>
+        <a href="/huong-dan-ve-ai/" class="px-3 py-1 rounded-full bg-emerald-950/60 border border-emerald-800/60 text-emerald-300 hover:border-emerald-500 font-semibold transition-colors">💡 Hướng Dẫn AI &amp; MMO</a>
+        <a href="/kho-ai-ha-tang-mmo/" class="px-3 py-1 rounded-full bg-amber-950/60 border border-amber-700/60 text-amber-300 hover:border-amber-500 font-semibold transition-colors">⚡ Kho 84+ Tool AI</a>
+        <a href="https://t.me/chatgpsplusbot" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-full bg-slate-800/80 border border-slate-700 text-slate-200 hover:border-emerald-400 font-semibold transition-colors">🤖 Bot Mua 30s</a>
+      </div>
     </div>
   </section>
 
@@ -190,7 +197,7 @@ const homeJsonLd = [
               rel="noopener noreferrer"
               class="banner-cta-primary-emerald w-full py-3 px-4 rounded-xl font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2"
             >
-              <i class="fa-solid fa-robot text-sm"></i>
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="10" rx="3"/><path d="M12 8V4m-3 9h.01M15 13h.01"/></svg>
               <span>MUA TỰ ĐỘNG (@chatgpsplusbot)</span>
             </a>
 
@@ -225,7 +232,7 @@ const homeJsonLd = [
               rel="noopener noreferrer"
               class="banner-cta-primary-cyan w-full py-3 px-4 rounded-xl font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2"
             >
-              <i class="fa-brands fa-telegram text-sm"></i>
+              <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.121l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.832.942z"/></svg>
               <span>VÀO KÊNH TELEGRAM (@channelmcg)</span>
             </a>
 

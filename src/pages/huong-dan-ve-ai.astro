@@ -30,46 +30,24 @@ const categoryJsonLd = [
 <Layout
   lang="vi"
   alternateUrl="/en/ai-guides/"
-  title="Hướng Dẫn Về AI & Hạ Tầng MMO Thực Chiến | Tin Tức NFT"
+  title="Hướng Dẫn AI, Tự Động Hóa & Hạ Tầng MMO | Tin Tức NFT"
   activeNav="Hướng Dẫn Về AI"
   description="Cẩm nang hướng dẫn ứng dụng AI, xây dựng hạ tầng MMO, thiết lập Proxy IPv4, VPS và tự động hóa quy trình làm việc tối ưu chi phí."
   jsonLd={categoryJsonLd}
 >
-  <Fragment slot="head">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  </Fragment>
-
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
-    <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-slate-400 mb-6">
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+    <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-slate-400 mb-4">
       <a href="/" class="hover:text-emerald-400 transition-colors">Trang chủ</a>
       <span>/</span>
       <span class="text-emerald-400 font-medium">Hướng Dẫn Về AI</span>
     </nav>
 
-    <div class="mb-10 text-center max-w-3xl mx-auto">
-      <span class="text-xs font-bold uppercase tracking-wider text-emerald-400 bg-emerald-950/60 border border-emerald-800/60 px-3 py-1 rounded-full">Thực Chiến AI &amp; MMO</span>
-      <h1 class="text-3xl sm:text-4xl font-extrabold text-white mt-4 mb-3">Hướng Dẫn Về AI &amp; Hạ Tầng MMO</h1>
+    <div class="mb-6 text-center max-w-3xl mx-auto">
+      <span class="text-xs font-bold uppercase tracking-wider text-emerald-400 bg-emerald-950/60 border border-emerald-800/60 px-3 py-1 rounded-full">Thực Chiến AI &amp; MMO • {articles.length} hướng dẫn</span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-white mt-3 mb-2">Hướng Dẫn Về AI &amp; Hạ Tầng MMO</h1>
       <p class="text-sm sm:text-base text-slate-400">
         Đúc kết quy trình triển khai thực tế: Tự động hóa content/video AI, cấu hình Proxy/GPM-Login nuôi tài khoản đa luồng an toàn và tối ưu chi phí bản quyền.
       </p>
-    </div>
-
-    <div class="banner-card-emerald p-6 sm:p-8 rounded-3xl mb-12 flex flex-col md:flex-row items-center justify-between gap-6">
-      <div>
-        <span class="banner-badge-emerald px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider">🛒 KHO TÀI NGUYÊN MMO</span>
-        <h2 class="banner-title text-xl font-extrabold mt-2">Đặt Mua Nhanh GPM-Login, Proxy Tĩnh &amp; 84+ Công Cụ AI</h2>
-        <p class="banner-desc text-xs sm:text-sm mt-1">
-          Nhận key &amp; tài khoản tự động sau 30 giây tại Bot Telegram @chatgpsplusbot với bảo hành 1-1.
-        </p>
-      </div>
-      <div class="flex flex-wrap gap-3 shrink-0">
-        <a href="/kho-ai-ha-tang-mmo/" class="banner-cta-primary-emerald px-5 py-3 rounded-xl font-extrabold text-xs uppercase tracking-wider">
-          Khám Phá Kho MMO →
-        </a>
-        <a href="https://t.me/chatgpsplusbot" target="_blank" rel="noopener noreferrer" class="banner-cta-secondary px-5 py-3 rounded-xl font-bold text-xs">
-          Mở Bot @chatgpsplusbot
-        </a>
-      </div>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -96,6 +74,24 @@ const categoryJsonLd = [
           </div>
         </article>
       ))}
+    </div>
+
+    <div class="banner-card-emerald p-6 sm:p-8 rounded-3xl mt-12 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div>
+        <span class="banner-badge-emerald px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider">🛒 KHO TÀI NGUYÊN MMO</span>
+        <h2 class="banner-title text-xl font-extrabold mt-2">Đặt Mua Nhanh GPM-Login, Proxy Tĩnh &amp; 84+ Công Cụ AI</h2>
+        <p class="banner-desc text-xs sm:text-sm mt-1">
+          Nhận key &amp; tài khoản tự động sau 30 giây tại Bot Telegram @chatgpsplusbot với bảo hành 1-1.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3 shrink-0">
+        <a href="/kho-ai-ha-tang-mmo/" class="banner-cta-primary-emerald px-5 py-3 rounded-xl font-extrabold text-xs uppercase tracking-wider">
+          Khám Phá Kho MMO →
+        </a>
+        <a href="https://t.me/chatgpsplusbot" target="_blank" rel="noopener noreferrer" class="banner-cta-secondary px-5 py-3 rounded-xl font-bold text-xs">
+          Mở Bot @chatgpsplusbot
+        </a>
+      </div>
     </div>
   </section>
 </Layout>

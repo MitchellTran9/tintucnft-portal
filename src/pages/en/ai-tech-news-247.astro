@@ -28,21 +28,21 @@ const categoryJsonLd = [
 <Layout
   lang="en"
   alternateUrl="/thi-truong-va-ai-247/"
-  title="AI & Tech News 24/7 — LLMs, Big Tech & Automation | Tin Tuc NFT"
+  title="AI & Tech News 24/7 — LLMs, Agents & GPUs | Tin Tuc NFT"
   activeNav="AI & Tech News 24/7"
   description="Continuous intelligence covering frontier AI releases, Nvidia & AI compute infrastructure, developer tools, and creative AI breakthroughs."
   jsonLd={categoryJsonLd}
 >
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
-    <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-slate-400 mb-6">
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+    <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-slate-400 mb-4">
       <a href="/en/" class="hover:text-emerald-400 transition-colors">Home</a>
       <span>/</span>
       <span class="text-blue-400 font-medium">AI &amp; Tech News 24/7</span>
     </nav>
 
-    <div class="mb-10 text-center max-w-3xl mx-auto">
-      <span class="text-xs font-bold uppercase tracking-wider text-blue-400 bg-blue-950/60 border border-blue-800/60 px-3 py-1 rounded-full">Global Tech Briefings</span>
-      <h1 class="text-3xl sm:text-4xl font-extrabold text-white mt-4 mb-3">AI &amp; Tech News 24/7</h1>
+    <div class="mb-6 text-center max-w-3xl mx-auto">
+      <span class="text-xs font-bold uppercase tracking-wider text-blue-400 bg-blue-950/60 border border-blue-800/60 px-3 py-1 rounded-full">Global Tech Briefings • {articles.length} reports</span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-white mt-3 mb-2">AI &amp; Tech News 24/7</h1>
       <p class="text-sm sm:text-base text-slate-400">Tracking frontier foundation models, AI agents, semiconductor infrastructure, and creative productivity breakthroughs.</p>
     </div>
 
@@ -70,6 +70,18 @@ const categoryJsonLd = [
           </div>
         </article>
       ))}
+    </div>
+
+    <div class="banner-card-emerald p-6 sm:p-8 rounded-3xl mt-12 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div>
+        <span class="banner-badge-emerald px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider">⚡ AI &amp; MMO STORE</span>
+        <h2 class="banner-title text-xl font-extrabold mt-2">Equip ChatGPT Plus, Claude Pro &amp; 84+ AI Tools</h2>
+        <p class="banner-desc text-xs sm:text-sm mt-1">Automated ~30s delivery via Telegram Bot @chatgpsplusbot with transparent 1-for-1 warranty.</p>
+      </div>
+      <div class="flex flex-wrap gap-3 shrink-0">
+        <a href="/en/mmo-infrastructure/" class="banner-cta-primary-emerald px-5 py-3 rounded-xl font-extrabold text-xs uppercase tracking-wider">Browse 84+ Store →</a>
+        <a href="https://t.me/channelmcg" target="_blank" rel="noopener noreferrer" class="banner-cta-secondary px-5 py-3 rounded-xl font-bold text-xs">Join Telegram</a>
+      </div>
     </div>
   </section>
 </Layout>

@@ -30,47 +30,24 @@ const categoryJsonLd = [
 <Layout
   lang="vi"
   alternateUrl="/en/ai-tech-news-247/"
-  title="Thị Trường Công Nghệ & Đột Phá AI 24/7 | Tin Tức NFT"
+  title="Tin Tức AI 24/7 — Mô Hình LLM, GPU & Big Tech | Tin Tức NFT"
   activeNav="Thị Trường và AI 247"
   description="Bản tin tổng hợp biến động ngành AI, Big Tech, mô hình ngôn ngữ lớn, phần cứng GPU và công cụ tự động hóa mới nhất 24/7."
   jsonLd={categoryJsonLd}
 >
-  <Fragment slot="head">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  </Fragment>
-
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
-    <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-slate-400 mb-6">
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+    <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-slate-400 mb-4">
       <a href="/" class="hover:text-emerald-400 transition-colors">Trang chủ</a>
       <span>/</span>
       <span class="text-blue-400 font-medium">Thị Trường và AI 247</span>
     </nav>
 
-    <div class="mb-10 text-center max-w-3xl mx-auto">
-      <span class="text-xs font-bold uppercase tracking-wider text-blue-400 bg-blue-950/60 border border-blue-800/60 px-3 py-1 rounded-full">Bản Tin Công Nghệ 24/7</span>
-      <h1 class="text-3xl sm:text-4xl font-extrabold text-white mt-4 mb-3">Thị Trường và AI 247</h1>
+    <div class="mb-6 text-center max-w-3xl mx-auto">
+      <span class="text-xs font-bold uppercase tracking-wider text-blue-400 bg-blue-950/60 border border-blue-800/60 px-3 py-1 rounded-full">Bản Tin Công Nghệ 24/7 • {articles.length} bài viết</span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-white mt-3 mb-2">Thị Trường và AI 247</h1>
       <p class="text-sm sm:text-base text-slate-400">
         Theo dõi toàn cảnh Big Tech, OpenAI, Anthropic, Nvidia và các làn sóng công cụ AI tác động trực tiếp tới năng suất làm việc MMO.
       </p>
-    </div>
-
-    <!-- Pure AI & MMO Store Conversion Banner (Zero trading links) -->
-    <div class="banner-card-emerald p-6 sm:p-8 rounded-3xl mb-12 flex flex-col md:flex-row items-center justify-between gap-6">
-      <div>
-        <span class="banner-badge-emerald px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider">⚡ HẠ TẦNG AI &amp; MMO</span>
-        <h2 class="banner-title text-xl font-extrabold mt-2">Trang Bị Sẵn Siêu AI &amp; Công Cụ Sáng Tạo Giá Sỉ Tại Kho MMO</h2>
-        <p class="banner-desc text-xs sm:text-sm mt-1">
-          Truy cập trọn bộ 84+ tài khoản AI bản quyền (ChatGPT Plus, Claude Pro, Cursor, Runway) giao tự động 30 giây.
-        </p>
-      </div>
-      <div class="flex flex-wrap gap-3 shrink-0">
-        <a href="/kho-ai-ha-tang-mmo/" class="banner-cta-primary-emerald px-5 py-3 rounded-xl font-extrabold text-xs uppercase tracking-wider">
-          Mở Kho 84+ Tool AI →
-        </a>
-        <a href="https://t.me/channelmcg" target="_blank" rel="noopener noreferrer" class="banner-cta-secondary px-5 py-3 rounded-xl font-bold text-xs">
-          Kênh Telegram (@channelmcg)
-        </a>
-      </div>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -97,6 +74,25 @@ const categoryJsonLd = [
           </div>
         </article>
       ))}
+    </div>
+
+    <!-- Pure AI & MMO Store Conversion Banner (Below Articles Fold) -->
+    <div class="banner-card-emerald p-6 sm:p-8 rounded-3xl mt-12 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div>
+        <span class="banner-badge-emerald px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider">⚡ HẠ TẦNG AI &amp; MMO</span>
+        <h2 class="banner-title text-xl font-extrabold mt-2">Trang Bị Sẵn Siêu AI &amp; Công Cụ Sáng Tạo Giá Sỉ Tại Kho MMO</h2>
+        <p class="banner-desc text-xs sm:text-sm mt-1">
+          Truy cập trọn bộ 84+ tài khoản AI bản quyền (ChatGPT Plus, Claude Pro, Cursor, Runway) giao tự động 30 giây.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3 shrink-0">
+        <a href="/kho-ai-ha-tang-mmo/" class="banner-cta-primary-emerald px-5 py-3 rounded-xl font-extrabold text-xs uppercase tracking-wider">
+          Mở Kho 84+ Tool AI →
+        </a>
+        <a href="https://t.me/channelmcg" target="_blank" rel="noopener noreferrer" class="banner-cta-secondary px-5 py-3 rounded-xl font-bold text-xs">
+          Kênh Telegram (@channelmcg)
+        </a>
+      </div>
     </div>
   </section>
 </Layout>
