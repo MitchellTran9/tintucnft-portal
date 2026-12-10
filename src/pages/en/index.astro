@@ -1,0 +1,267 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getPublishedArticles, getCategoryUrl, getCategoryLabel } from '../../lib/notion.js';
+
+const allArticles = await getPublishedArticles(null, 'EN');
+const heroArticle = allArticles[0] || null;
+const subFeatures = allArticles.slice(1, 4);
+
+const newsArticles = allArticles.filter((a) => a.category === 'Thị Trường và AI 247').slice(0, 4);
+const guideArticles = allArticles.filter((a) => a.category === 'Hướng Dẫn Về AI').slice(0, 4);
+
+const homeJsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': 'https://tintucnft.com/#organization',
+    name: 'Tin Tuc NFT - Mitch Capital Global',
+    alternateName: 'Mitch Capital Global',
+    url: 'https://tintucnft.com/en/',
+    logo: {
+      '@type': 'ImageObject',
+      url: 'https://tintucnft.com/banner.jpg'
+    },
+    sameAs: [
+      'https://t.me/channelmcg',
+      'https://t.me/willrichus',
+      'https://t.me/chatgpsplusbot'
+    ]
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': 'https://tintucnft.com/en/#website',
+    url: 'https://tintucnft.com/en/',
+    name: 'Tin Tuc NFT (English)',
+    inLanguage: 'en-US',
+    publisher: { '@id': 'https://tintucnft.com/#organization' }
+  }
+];
+---
+
+<Layout
+  lang="en"
+  alternateUrl="/"
+  activeNav="Home"
+  title="AI Tools 24/7, Automation Guides & MMO Store | Tin Tuc NFT"
+  description="Dedicated hub for AI Tech News 24/7, practical AI & MMO automation workflows, static clean proxies, and 84+ instant digital licenses via Telegram Bot."
+  jsonLd={homeJsonLd}
+>
+  <Fragment slot="head">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  </Fragment>
+
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-4">
+    <div class="text-center max-w-4xl mx-auto">
+      <h1 class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white tracking-tight">
+        AI Tools Store, MMO Infrastructure &amp; 24/7 Tech Intelligence
+      </h1>
+      <p class="text-xs sm:text-sm text-slate-400 mt-1.5">
+        Daily AI model breakthroughs, scalable antidetect &amp; proxy blueprints, and 84+ wholesale software keys delivered in ~30 seconds.
+      </p>
+    </div>
+  </section>
+
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 pt-4 pb-12">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-8 space-y-8">
+        {heroArticle ? (
+          <article class="p-6 sm:p-7 rounded-3xl bg-slate-900/80 border border-slate-800 hover:border-emerald-500/40 transition-all duration-300 shadow-2xl group">
+            <div class="flex flex-wrap items-center gap-3 mb-5">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-rose-500/15 text-rose-400 border border-rose-500/30">
+                <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
+                TODAY&apos;S FEATURED BRIEF
+              </span>
+              <a href={getCategoryUrl(heroArticle.category, 'EN')} class="text-xs font-bold text-emerald-400 bg-emerald-950/60 border border-emerald-800/60 px-3 py-1 rounded-full">
+                {getCategoryLabel(heroArticle.category, 'EN')}
+              </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+              <div class="md:col-span-7 overflow-hidden rounded-2xl aspect-video bg-slate-950 border border-slate-800 shadow-inner">
+                <a href={`/en/p/${heroArticle.slug}/`} class="block w-full h-full relative group">
+                  <img src={heroArticle.featuredImage} alt={heroArticle.title} width="1200" height="675" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="eager" decoding="async" />
+                </a>
+              </div>
+              <div class="md:col-span-5 flex flex-col justify-between h-full">
+                <div>
+                  <h2 class="text-xl sm:text-2xl font-extrabold text-white group-hover:text-emerald-400 transition-colors leading-snug mb-3">
+                    <a href={`/en/p/${heroArticle.slug}/`}>{heroArticle.title}</a>
+                  </h2>
+                  <p class="text-xs sm:text-sm text-slate-300 line-clamp-4 leading-relaxed mb-4">
+                    {heroArticle.summary}
+                  </p>
+                </div>
+                <div class="pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                  <span>🕒 {heroArticle.date || 'Latest'}</span>
+                  <a href={`/en/p/${heroArticle.slug}/`} class="text-emerald-400 font-bold hover:underline">Read Article →</a>
+                </div>
+              </div>
+            </div>
+          </article>
+        ) : (
+          <div class="p-8 text-center bg-slate-900 rounded-3xl border border-slate-800 text-slate-400">
+            Syncing English AI &amp; MMO articles from Notion...
+          </div>
+        )}
+
+        <div>
+          <div class="flex items-center justify-between mb-4 pb-2 border-b border-slate-800">
+            <h2 class="text-xs sm:text-sm font-extrabold text-slate-200 uppercase tracking-wider flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span>LATEST AI &amp; WORKFLOW BRIEFINGS</span>
+            </h2>
+            <span class="text-xs text-slate-400">Updated 24/7</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+            {subFeatures.map((art) => (
+              <article class="p-4 rounded-2xl bg-slate-900/60 border border-slate-800/80 hover:border-emerald-500/40 transition-all flex flex-col justify-between group shadow-lg">
+                <div>
+                  <div class="overflow-hidden rounded-xl aspect-video bg-slate-950 mb-3 border border-slate-800">
+                    <a href={`/en/p/${art.slug}/`}>
+                      <img src={art.featuredImage} alt={art.title} width="1200" height="675" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" />
+                    </a>
+                  </div>
+                  <div class="text-[11px] font-bold text-emerald-400 uppercase tracking-wider mb-1">{getCategoryLabel(art.category, 'EN')}</div>
+                  <h3 class="text-sm font-bold text-white group-hover:text-emerald-400 transition-colors leading-snug line-clamp-2 mb-2">
+                    <a href={`/en/p/${art.slug}/`}>{art.title}</a>
+                  </h3>
+                </div>
+                <div class="pt-2 border-t border-slate-800/60 flex items-center justify-between text-[11px] text-slate-400">
+                  <span>{art.date}</span>
+                  <a href={`/en/p/${art.slug}/`} class="text-slate-300 hover:text-emerald-400 font-semibold">Read →</a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
+        <div class="banner-card-emerald p-6 rounded-3xl">
+          <div class="flex items-center justify-between mb-4">
+            <span class="banner-badge-emerald px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider">⚡ TOP INFRASTRUCTURE</span>
+            <span class="text-xs text-emerald-600 dark:text-emerald-400 font-extrabold">84+ Tools</span>
+          </div>
+          <h2 class="banner-title text-lg font-extrabold mb-2">AI &amp; MMO Digital Store 2026</h2>
+          <p class="banner-desc text-xs leading-relaxed mb-5">
+            ChatGPT Plus, Claude Pro, Cursor Pro, CapCut Pro, static IPv4 proxies, and GPM-Login accounts delivered 24/7 in ~30 seconds.
+          </p>
+          <div class="space-y-2.5">
+            <a href="https://t.me/chatgpsplusbot" target="_blank" rel="noopener noreferrer" class="banner-cta-primary-emerald w-full py-3 px-4 rounded-xl font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2">
+              <i class="fa-solid fa-robot text-sm"></i>
+              <span>ORDER VIA BOT (@chatgpsplusbot)</span>
+            </a>
+            <a href="/en/mmo-infrastructure/" class="banner-cta-secondary w-full py-2 px-4 rounded-xl text-xs text-center block font-bold">
+              Browse 84+ Tools Catalog →
+            </a>
+          </div>
+        </div>
+
+        <div class="banner-card-cyan p-6 rounded-3xl">
+          <div class="flex items-center justify-between mb-4">
+            <span class="banner-badge-cyan px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider">💬 24/7 AGENCY DESK</span>
+            <span class="text-xs text-cyan-600 dark:text-cyan-400 font-extrabold">1-on-1 Support</span>
+          </div>
+          <h2 class="banner-title text-lg font-extrabold mb-2">Team Licenses &amp; Technical Desk</h2>
+          <p class="banner-desc text-xs leading-relaxed mb-5">
+            Custom agency bulk volume pricing, static clean proxy setup, and direct warranty desk on Telegram.
+          </p>
+          <div class="space-y-2.5">
+            <a href="https://t.me/willrichus" target="_blank" rel="noopener noreferrer" class="banner-cta-primary-cyan w-full py-3 px-4 rounded-xl font-extrabold text-xs uppercase tracking-wider flex items-center justify-center">
+              INBOX SUPPORT (@willrichus)
+            </a>
+            <a href="https://t.me/channelmcg" target="_blank" rel="noopener noreferrer" class="banner-cta-secondary w-full py-2 px-4 rounded-xl text-xs text-center block font-bold">
+              Community Channel (@channelmcg) →
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SECTION: AI & TECH NEWS 24/7 -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 py-10 border-t border-slate-800/80">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-blue-400">BIG TECH &amp; AI MODELS</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1">📰 AI &amp; Tech News 24/7</h2>
+      </div>
+      <a href="/en/ai-tech-news-247/" class="text-xs font-bold text-blue-400 hover:underline">
+        View all AI &amp; Tech News →
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      {newsArticles.map((art) => (
+        <article class="p-4 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-blue-500/40 transition-all flex flex-col justify-between group">
+          <div>
+            <div class="overflow-hidden rounded-xl aspect-video bg-slate-950 mb-3 border border-slate-800">
+              <a href={`/en/p/${art.slug}/`}>
+                <img src={art.featuredImage} alt={art.title} width="1200" height="675" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" />
+              </a>
+            </div>
+            <div class="flex items-center justify-between text-[11px] text-slate-400 mb-1.5">
+              <span class="text-blue-400 font-bold">AI News 24/7</span>
+              <span>{art.date}</span>
+            </div>
+            <h3 class="text-sm font-bold text-white group-hover:text-blue-400 transition-colors leading-snug line-clamp-2 mb-2">
+              <a href={`/en/p/${art.slug}/`}>{art.title}</a>
+            </h3>
+            <p class="text-xs text-slate-400 line-clamp-2 mb-3">{art.summary}</p>
+          </div>
+          <a href={`/en/p/${art.slug}/`} class="text-xs font-bold text-blue-400 hover:underline pt-2 border-t border-slate-800/60">Read Full Story →</a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- SECTION: AI & MMO GUIDES -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 py-10 border-t border-slate-800/80">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">SCALING &amp; AUTOMATION</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1">💡 AI &amp; MMO Guides</h2>
+      </div>
+      <a href="/en/ai-guides/" class="text-xs font-bold text-emerald-400 hover:underline">
+        View all AI &amp; MMO Guides →
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+      {guideArticles.map((art) => (
+        <article class="p-4 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-emerald-500/40 transition-all flex flex-col justify-between group">
+          <div>
+            <div class="overflow-hidden rounded-xl aspect-video bg-slate-950 mb-3 border border-slate-800">
+              <a href={`/en/p/${art.slug}/`}>
+                <img src={art.featuredImage} alt={art.title} width="1200" height="675" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" />
+              </a>
+            </div>
+            <div class="flex items-center justify-between text-[11px] text-slate-400 mb-1.5">
+              <span class="text-emerald-400 font-bold">AI &amp; MMO Guide</span>
+              <span>{art.date}</span>
+            </div>
+            <h3 class="text-sm font-bold text-white group-hover:text-emerald-400 transition-colors leading-snug line-clamp-2 mb-2">
+              <a href={`/en/p/${art.slug}/`}>{art.title}</a>
+            </h3>
+            <p class="text-xs text-slate-400 line-clamp-2 mb-3">{art.summary}</p>
+          </div>
+          <a href={`/en/p/${art.slug}/`} class="text-xs font-bold text-emerald-400 hover:underline pt-2 border-t border-slate-800/60">Read Guide →</a>
+        </article>
+      ))}
+    </div>
+
+    <div class="banner-card-lead p-6 sm:p-8 rounded-3xl flex flex-col md:flex-row items-center justify-between gap-6">
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">AUTOMATED INFRASTRUCTURE</span>
+        <h3 class="banner-title text-xl font-extrabold mt-1">Explore 84+ Wholesale AI Tools &amp; Static IPv4 Infrastructure</h3>
+        <p class="banner-desc text-xs sm:text-sm mt-1">Instant 30-second delivery via Telegram Bot @chatgpsplusbot with 1-for-1 warranty support.</p>
+      </div>
+      <div class="flex flex-wrap gap-3 shrink-0">
+        <a href="/en/mmo-infrastructure/" class="banner-cta-primary-emerald px-6 py-3 rounded-xl font-extrabold text-xs uppercase tracking-wider">Open Storefront</a>
+        <a href="https://t.me/chatgpsplusbot" target="_blank" rel="noopener noreferrer" class="banner-cta-secondary px-5 py-3 rounded-xl font-bold text-xs">Order via Bot →</a>
+      </div>
+    </div>
+  </section>
+</Layout>

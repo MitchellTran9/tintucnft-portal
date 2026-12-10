@@ -6,66 +6,108 @@ interface Props {
   description?: string;
   image?: string;
   activeNav?: string;
+  lang?: 'vi' | 'en';
+  alternateUrl?: string;
+  emitHreflang?: boolean;
   ogType?: string;
   noindex?: boolean;
   jsonLd?: Record<string, any> | Record<string, any>[];
 }
 
 const {
-  title = "Hạ Tầng MMO, Kho Tool AI & Bot Trading MT5 | Tin Tức NFT",
-  description = "Cổng thông tin chuyên sâu về Tin tức AI, Hạ tầng MMO, Tín hiệu Trading SMC và Giải pháp Bot EA tự động hóa.",
-  image = "/banner.jpg",
-  activeNav = "Home",
-  ogType = "website",
+  lang = 'vi',
+  title,
+  description,
+  image = '/banner.jpg',
+  activeNav = 'Home',
+  alternateUrl,
+  emitHreflang,
+  ogType = 'website',
   noindex = false,
   jsonLd
 } = Astro.props;
 
-const siteBase = (Astro.site?.toString() || "https://tintucnft.com").replace(/\/$/, "");
-const rawPath = Astro.url.pathname || "/";
-const canonicalPath = rawPath === "/" ? "/" : (rawPath.endsWith("/") ? rawPath : `${rawPath}/`);
+const isEn = lang === 'en';
+const pageTitle = title || (
+  isEn
+    ? 'AI & Tech News 24/7, AI Guides & MMO Infrastructure | Tin Tuc NFT'
+    : 'Hạ Tầng MMO, Kho 84+ Tool AI & Tin Công Nghệ 24/7 | Tin Tức NFT'
+);
+const pageDescription = description || (
+  isEn
+    ? 'Dedicated AI Tools & MMO Infrastructure portal by Mitch Capital Global: 24/7 AI breakthroughs, practical automation workflows, and 84+ instant-delivery licenses.'
+    : 'Cổng thông tin chuyên sâu về AI & Hạ tầng MMO bởi Mitch Capital Global: Tin tức AI 24/7, hướng dẫn tự động hóa và Kho 84+ tài khoản AI/MMO bản quyền tự động 30 giây.'
+);
+
+const siteBase = (Astro.site?.toString() || 'https://tintucnft.com').replace(/\/$/, '');
+const rawPath = Astro.url.pathname || '/';
+const canonicalPath = rawPath === '/' ? '/' : (rawPath.endsWith('/') ? rawPath : `${rawPath}/`);
 const canonicalURL = `${siteBase}${canonicalPath}`;
-const absoluteImageURL = image.startsWith("http") ? image : `${siteBase}${image.startsWith("/") ? image : `/${image}`}`;
+const absoluteImageURL = image.startsWith('http') ? image : `${siteBase}${image.startsWith('/') ? image : `/${image}`}`;
+
+const toAbsUrl = (u: string) => {
+  if (!u) return canonicalURL;
+  if (u.startsWith('http')) return u;
+  const p = u === '/' ? '/' : (u.endsWith('/') ? u : `${u}/`);
+  return `${siteBase}${p.startsWith('/') ? p : `/${p}`}`;
+};
+
+const shouldEmitHreflang = (emitHreflang ?? Boolean(alternateUrl)) && !noindex && Boolean(alternateUrl);
+const viHreflangUrl = isEn ? toAbsUrl(alternateUrl || '/') : canonicalURL;
+const enHreflangUrl = isEn ? canonicalURL : toAbsUrl(alternateUrl || '/en/');
+const switchHref = alternateUrl || (isEn ? '/' : '/en/');
 
 const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 
-const navItems = [
-  { name: "Home", href: "/" },
-  { name: "Thị Trường và AI 247", href: "/thi-truong-va-ai-247/" },
-  { name: "Hướng Dẫn Về AI", href: "/huong-dan-ve-ai/" },
-  { name: "Kho AI & Hạ Tầng MMO", href: "/kho-ai-ha-tang-mmo/", isProduct: true },
-  { name: "Phân Tích Crypto và Gold", href: "/phan-tich-crypto-va-gold/" },
-  { name: "Trading Signal VIP", href: "/trading-signal-vip/", isProduct: true },
-  { name: "BOT EA Trading", href: "/bot-ea-trading/", isProduct: true },
-  { name: "About", href: "/about/" }
-];
+const navItems = isEn
+  ? [
+      { name: 'Home', href: '/en/' },
+      { name: 'AI & Tech News 24/7', href: '/en/ai-tech-news-247/' },
+      { name: 'AI & MMO Guides', href: '/en/ai-guides/' },
+      { name: 'AI & MMO Store', href: '/en/mmo-infrastructure/', isProduct: true },
+      { name: 'About', href: '/en/about/' }
+    ]
+  : [
+      { name: 'Home', href: '/' },
+      { name: 'Thị Trường và AI 247', href: '/thi-truong-va-ai-247/' },
+      { name: 'Hướng Dẫn Về AI', href: '/huong-dan-ve-ai/' },
+      { name: 'Kho AI & Hạ Tầng MMO', href: '/kho-ai-ha-tang-mmo/', isProduct: true },
+      { name: 'About', href: '/about/' }
+    ];
 ---
 
 <!doctype html>
-<html lang="vi" class="dark scroll-smooth">
+<html lang={lang} class="dark scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     {!noindex && <link rel="canonical" href={canonicalURL} />}
     {noindex && <meta name="robots" content="noindex, follow" />}
-    <title>{title}</title>
-    <meta name="description" content={description} />
+    {shouldEmitHreflang && (
+      <>
+        <link rel="alternate" hreflang="vi" href={viHreflangUrl} />
+        <link rel="alternate" hreflang="en" href={enHreflangUrl} />
+        <link rel="alternate" hreflang="x-default" href={viHreflangUrl} />
+      </>
+    )}
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content={ogType} />
-    <meta property="og:locale" content="vi_VN" />
+    <meta property="og:locale" content={isEn ? 'en_US' : 'vi_VN'} />
     <meta property="og:site_name" content="Tin Tức NFT" />
     <meta property="og:url" content={canonicalURL} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
     <meta property="og:image" content={absoluteImageURL} />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content={canonicalURL} />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
     <meta name="twitter:image" content={absoluteImageURL} />
 
     <!-- Google Fonts -->
@@ -73,15 +115,12 @@ const navItems = [
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
 
-    <!-- Optional page-specific head assets -->
     <slot name="head" />
 
-    <!-- Structured Data (JSON-LD) -->
     {jsonLdList.map((schema) => (
       <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     ))}
 
-    <!-- Theme Initialization Script (Anti-FOUC) -->
     <script is:inline>
       const savedTheme = localStorage.getItem('theme');
       if (savedTheme === 'light') {
@@ -104,7 +143,6 @@ const navItems = [
       .font-mono {
         font-family: 'JetBrains Mono', monospace;
       }
-      /* Custom Scrollbar */
       ::-webkit-scrollbar {
         width: 8px;
         height: 8px;
@@ -120,87 +158,81 @@ const navItems = [
         background: #334155;
       }
     </style>
-
   </head>
   <body class="min-h-screen flex flex-col bg-[#0b0f17] text-slate-200 antialiased selection:bg-emerald-500 selection:text-white">
 
-    <!-- Substack-Style Header (Mobile-Safe <= 390px) -->
+    <!-- Pure AI & MMO Header (Mobile-Safe <= 390px) -->
     <header class="border-b border-slate-800/80 bg-[#0b0f17]/95 backdrop-blur-md sticky top-0 z-50 w-full">
       <div class="max-w-7xl mx-auto px-3 sm:px-6">
         <!-- Top bar -->
-        <div class="relative flex items-center justify-between gap-1.5 sm:gap-2 py-2.5 sm:py-3 border-b border-slate-800/60 min-h-[52px]">
-          <!-- Left: Brand Tag -->
+        <div class="relative flex items-center justify-between gap-1 sm:gap-2 py-2.5 sm:py-3 border-b border-slate-800/60 min-h-[52px]">
           <div class="flex items-center shrink-0">
-            <a href="/" aria-label="Trang chủ Tin Tức NFT" class="inline-flex items-center min-h-[38px] group">
+            <a href={isEn ? '/en/' : '/'} aria-label={isEn ? 'Tin Tuc NFT English Home' : 'Trang chủ Tin Tức NFT'} class="inline-flex items-center min-h-[36px] group">
               <span class="text-[10px] sm:text-[11px] font-bold tracking-wide sm:tracking-wider text-emerald-400 bg-emerald-950/60 border border-emerald-800/60 px-2 sm:px-2.5 py-1.5 rounded uppercase">
                 TINTUCNFT.COM
               </span>
             </a>
           </div>
 
-          <!-- Center: Main Title (Desktop only to prevent mobile overflow) -->
-          <div class="hidden lg:block absolute left-1/2 -translate-x-1/2 text-center pointer-events-auto">
-            <a href="/" class="text-base lg:text-lg font-bold text-white hover:text-emerald-400 transition-colors whitespace-nowrap tracking-tight">
-              Kho Tài Nguyên AI - MMO & Giải Pháp Bot Trading
+          <!-- Center Desktop Title -->
+          <div class="hidden xl:block absolute left-1/2 -translate-x-1/2 text-center pointer-events-auto">
+            <a href={isEn ? '/en/' : '/'} class="text-sm xl:text-base font-bold text-white hover:text-emerald-400 transition-colors whitespace-nowrap tracking-tight">
+              {isEn ? 'AI Tools 24/7, Automation Guides & MMO Infrastructure' : 'Kho Tài Nguyên AI, Tự Động Hóa & Hạ Tầng MMO 24/7'}
             </a>
           </div>
 
-          <!-- Right: Action Icons, Support, Community & Theme Toggle -->
-          <div class="flex items-center gap-1 sm:gap-2.5 shrink-0">
-            <!-- Nút Nhắn tin: Hỗ trợ 24/7 -->
+          <!-- Right Controls (Compact Support, Bot/Telegram, VI|EN, Theme) -->
+          <div class="flex items-center gap-1 sm:gap-2 shrink-0">
             <a
               href="https://t.me/willrichus"
               target="_blank"
               rel="noopener noreferrer"
-              title="Hỗ trợ kỹ thuật 24/7 qua Telegram"
-              aria-label="Hỗ trợ kỹ thuật 24/7 qua Telegram"
-              class="inline-flex items-center justify-center gap-1 sm:gap-1.5 text-[11px] sm:text-xs font-semibold text-slate-300 hover:text-emerald-400 bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700/80 px-2 sm:px-3 min-h-[38px] rounded-full transition-all"
+              title={isEn ? '24/7 Technical Support on Telegram' : 'Hỗ trợ kỹ thuật 24/7 qua Telegram'}
+              aria-label={isEn ? '24/7 Technical Support' : 'Hỗ trợ kỹ thuật 24/7'}
+              class="inline-flex items-center justify-center gap-1 text-[11px] font-semibold text-slate-300 hover:text-emerald-400 bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700/80 px-2 sm:px-2.5 min-h-[34px] sm:min-h-[36px] rounded-full transition-all"
             >
               <svg class="w-3.5 h-3.5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
               </svg>
-              <span class="whitespace-nowrap hidden sm:inline">Hỗ trợ 24/7</span>
+              <span class="whitespace-nowrap hidden sm:inline">{isEn ? '24/7 Support' : 'Hỗ trợ 24/7'}</span>
               <span class="whitespace-nowrap sm:hidden">24/7</span>
             </a>
 
-            <!-- Notification Bell Icon (Trading Signal VIP) -->
-            <a
-              href="/trading-signal-vip/"
-              title="Tín hiệu Live Realtime MT5"
-              aria-label="Xem tín hiệu Trading Signal VIP realtime"
-              class="relative inline-flex items-center justify-center w-[36px] h-[36px] sm:w-[38px] sm:h-[38px] text-slate-400 hover:text-emerald-400 transition-colors rounded-full hover:bg-slate-800/70"
-            >
-              <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
-                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
-              </svg>
-              <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-emerald-500 rounded-full animate-ping"></span>
-              <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-emerald-500 rounded-full"></span>
-            </a>
-
-            <!-- Nút Cộng đồng Telegram -->
             <a
               href="https://t.me/channelmcg"
               target="_blank"
               rel="noopener noreferrer"
-              title="Tham gia Kênh Telegram Tín Hiệu & MMO"
-              aria-label="Tham gia Cộng đồng Telegram MCG"
-              class="inline-flex items-center justify-center gap-1 sm:gap-1.5 text-[11px] sm:text-xs font-bold text-slate-950 bg-emerald-500 hover:bg-emerald-400 px-2 sm:px-3.5 min-h-[38px] rounded-full transition-all duration-200 shadow-sm shadow-emerald-500/20 whitespace-nowrap"
+              title={isEn ? 'Join Community Telegram @channelmcg' : 'Tham gia Kênh Telegram @channelmcg'}
+              aria-label="Telegram @channelmcg"
+              class="inline-flex items-center justify-center gap-1.5 text-[11px] font-bold text-slate-950 bg-emerald-500 hover:bg-emerald-400 w-[34px] sm:w-auto px-0 sm:px-3 min-h-[34px] sm:min-h-[36px] rounded-full transition-all shadow-sm shadow-emerald-500/20 whitespace-nowrap"
             >
               <svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.121l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.832.942z"/>
               </svg>
-              <span class="hidden sm:inline">Cộng đồng Telegram</span>
-              <span class="sm:hidden">Telegram</span>
+              <span class="hidden md:inline">{isEn ? 'Telegram' : 'Cộng đồng Telegram'}</span>
             </a>
 
-            <!-- Nút Chọn Giao Diện Sáng / Tối -->
+            <!-- Compact VI | EN Switcher -->
+            <div class="inline-flex items-center rounded-full bg-slate-800/90 border border-slate-700/80 p-0.5 text-[10px] sm:text-[11px] font-bold" role="navigation" aria-label={isEn ? 'Language switcher' : 'Chọn ngôn ngữ'}>
+              {!isEn ? (
+                <>
+                  <span class="px-2 py-1 rounded-full bg-emerald-500 text-slate-950 font-extrabold">VI</span>
+                  <a href={switchHref} class="px-2 py-1 rounded-full text-slate-300 hover:text-white transition-colors" hreflang="en">EN</a>
+                </>
+              ) : (
+                <>
+                  <a href={switchHref} class="px-2 py-1 rounded-full text-slate-300 hover:text-white transition-colors" hreflang="vi">VI</a>
+                  <span class="px-2 py-1 rounded-full bg-emerald-500 text-slate-950 font-extrabold">EN</span>
+                </>
+              )}
+            </div>
+
             <button
               id="themeToggleBtn"
               type="button"
-              title="Chuyển đổi giao diện Sáng / Tối"
-              class="text-slate-400 hover:text-amber-400 bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700/80 w-[36px] h-[36px] sm:w-[38px] sm:h-[38px] rounded-full transition-all flex items-center justify-center cursor-pointer shadow-sm shrink-0"
-              aria-label="Chuyển đổi giao diện Sáng Tối"
+              title={isEn ? 'Toggle Light / Dark Mode' : 'Chuyển đổi giao diện Sáng / Tối'}
+              class="text-slate-400 hover:text-amber-400 bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700/80 w-[34px] h-[34px] sm:w-[36px] sm:h-[36px] rounded-full transition-all flex items-center justify-center cursor-pointer shadow-sm shrink-0"
+              aria-label={isEn ? 'Toggle Light Dark Mode' : 'Chuyển đổi giao diện Sáng Tối'}
             >
               <svg id="themeSunIcon" class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                 <circle cx="12" cy="12" r="5"></circle>
@@ -220,8 +252,8 @@ const navItems = [
           </div>
         </div>
 
-        <!-- Main Navigation Bar -->
-        <nav aria-label="Điều hướng chính" class="flex items-center overflow-x-auto scrollbar-none text-xs sm:text-sm font-medium">
+        <!-- Main Navigation Bar (5 Pure AI & MMO Tabs) -->
+        <nav aria-label={isEn ? 'Primary Navigation' : 'Điều hướng chính'} class="flex items-center overflow-x-auto scrollbar-none text-xs sm:text-sm font-medium">
           <div class="flex items-center space-x-5 sm:space-x-8 whitespace-nowrap pt-1">
             {navItems.map((item) => {
               const isActive = activeNav === item.name;
@@ -230,10 +262,10 @@ const navItems = [
                   href={item.href}
                   class={`relative inline-flex items-center min-h-[40px] pb-2 pt-1.5 transition-all font-medium ${
                     isActive
-                      ? "text-white font-bold border-b-2 border-emerald-400 -mb-[1px]"
+                      ? 'text-white font-bold border-b-2 border-emerald-400 -mb-[1px]'
                       : item.isProduct
-                      ? "text-amber-300 hover:text-amber-200 border-b-2 border-transparent hover:border-amber-400/50 -mb-[1px]"
-                      : "text-slate-400 hover:text-slate-100 border-b-2 border-transparent hover:border-slate-500 -mb-[1px]"
+                      ? 'text-amber-300 hover:text-amber-200 border-b-2 border-transparent hover:border-amber-400/50 -mb-[1px]'
+                      : 'text-slate-400 hover:text-slate-100 border-b-2 border-transparent hover:border-slate-500 -mb-[1px]'
                   }`}
                 >
                   {item.isProduct && <span class="text-[11px] mr-1 text-amber-400" aria-hidden="true">⚡</span>}
@@ -246,67 +278,89 @@ const navItems = [
       </div>
     </header>
 
-    <!-- Main Content Slot -->
     <main class="flex-grow">
       <slot />
     </main>
 
-    <!-- Footer (Không dùng thẻ heading thừa H4) -->
+    <!-- Pure AI & MMO Footer (Zero heading tags) -->
     <footer class="border-t border-slate-800 bg-[#080d14] text-slate-400 py-12 mt-16 text-xs sm:text-sm">
       <div class="max-w-7xl mx-auto px-4 sm:px-6">
         <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
           <div class="space-y-3">
             <p class="text-white font-bold text-base">TINTUCNFT.COM</p>
             <p class="text-slate-400 text-xs leading-relaxed">
-              Hệ sinh thái thông tin tài chính số, phân tích kỹ thuật SMC, hạ tầng MMO tự động hóa và giải pháp Bot EA MT5 chuyên nghiệp.
+              {isEn
+                ? 'Dedicated AI breakthroughs, automation tutorials, clean static proxies, and turnkey 84+ digital AI/MMO licenses operating 24/7.'
+                : 'Hệ sinh thái thông tin công nghệ AI 24/7, hướng dẫn tự động hóa MMO, Proxy IPv4 sạch và Kho 84+ công cụ bản quyền phục vụ dân làm MMO & Dev.'}
             </p>
           </div>
           <div>
-            <p class="text-white font-semibold mb-3">Chuyên Mục Nội Dung</p>
+            <p class="text-white font-semibold mb-3">{isEn ? 'AI & Tech Content' : 'Chuyên Mục AI & MMO'}</p>
             <ul class="space-y-2.5 text-xs">
-              <li><a href="/thi-truong-va-ai-247/" class="inline-block py-1 hover:text-emerald-400 transition-colors">Thị Trường và AI 247</a></li>
-              <li><a href="/huong-dan-ve-ai/" class="inline-block py-1 hover:text-emerald-400 transition-colors">Hướng Dẫn Về AI</a></li>
-              <li><a href="/phan-tich-crypto-va-gold/" class="inline-block py-1 hover:text-emerald-400 transition-colors">Phân Tích Crypto và Gold</a></li>
+              <li>
+                <a href={isEn ? '/en/ai-tech-news-247/' : '/thi-truong-va-ai-247/'} class="inline-block py-1 hover:text-emerald-400 transition-colors">
+                  {isEn ? 'AI & Tech News 24/7' : 'Thị Trường và AI 247'}
+                </a>
+              </li>
+              <li>
+                <a href={isEn ? '/en/ai-guides/' : '/huong-dan-ve-ai/'} class="inline-block py-1 hover:text-emerald-400 transition-colors">
+                  {isEn ? 'AI & MMO Guides' : 'Hướng Dẫn Về AI'}
+                </a>
+              </li>
+              <li>
+                <a href={isEn ? '/' : '/en/'} class="inline-block py-1 hover:text-cyan-400 transition-colors">
+                  {isEn ? 'Phiên Bản Tiếng Việt (/)' : 'English Edition (/en/)'}
+                </a>
+              </li>
             </ul>
           </div>
           <div>
-            <p class="text-white font-semibold mb-3">Sản Phẩm & Dịch Vụ</p>
+            <p class="text-white font-semibold mb-3">{isEn ? 'AI Store & Tools' : 'Kho Tài Nguyên & Tool'}</p>
             <ul class="space-y-2.5 text-xs">
-              <li><a href="/kho-ai-ha-tang-mmo/" class="inline-block py-1 hover:text-amber-400 transition-colors">Kho AI & Hạ Tầng MMO</a></li>
-              <li><a href="/trading-signal-vip/" class="inline-block py-1 hover:text-amber-400 transition-colors">Trading Signal VIP</a></li>
-              <li><a href="/bot-ea-trading/" class="inline-block py-1 hover:text-amber-400 transition-colors">BOT EA Trading MT5</a></li>
+              <li>
+                <a href={isEn ? '/en/mmo-infrastructure/' : '/kho-ai-ha-tang-mmo/'} class="inline-block py-1 hover:text-amber-400 transition-colors">
+                  {isEn ? '84+ AI & MMO Tools Store' : 'Kho 84+ Tool AI & Hạ Tầng MMO'}
+                </a>
+              </li>
+              <li>
+                <a href="https://t.me/chatgpsplusbot" target="_blank" rel="noopener noreferrer" class="inline-block py-1 text-emerald-400 hover:underline">
+                  🤖 Order 24/7 Bot (@chatgpsplusbot)
+                </a>
+              </li>
             </ul>
           </div>
           <div>
-            <p class="text-white font-semibold mb-3">Liên Hệ & Pháp Lý</p>
-            <p class="text-xs text-slate-400 mb-3">Đơn vị biên tập & vận hành: <strong class="text-slate-200">Mitch Capital Global</strong>.</p>
+            <p class="text-white font-semibold mb-3">{isEn ? 'About & Legal' : 'Liên Hệ & Pháp Lý'}</p>
+            <p class="text-xs text-slate-400 mb-3">
+              {isEn ? 'Operated by' : 'Biên tập & vận hành:'} <strong class="text-slate-200">Mitch Capital Global</strong>.
+            </p>
             <div class="flex flex-col gap-1.5 text-xs">
-              <a href="https://t.me/channelmcg" target="_blank" rel="noopener noreferrer" class="inline-block py-0.5 text-emerald-400 hover:underline">✈️ Kênh Telegram (@channelmcg)</a>
-              <a href="https://t.me/willrichus" target="_blank" rel="noopener noreferrer" class="inline-block py-0.5 text-emerald-400 hover:underline">💬 Hỗ Trợ Kỹ Thuật (@willrichus)</a>
-              <a href="https://www.myfxbook.com/portfolio/no-pain-no-gain-1/12317041" target="_blank" rel="noopener noreferrer" class="inline-block py-0.5 text-amber-400 hover:underline">📊 Kiểm Chứng Myfxbook (12317041)</a>
-              <a href="/about/" class="inline-block py-0.5 text-slate-300 hover:text-emerald-400 transition-colors">Giới Thiệu Mitch Capital Global</a>
-              <a href="/lien-he/" class="inline-block py-0.5 text-slate-300 hover:text-emerald-400 transition-colors">Liên Hệ Chính Thức</a>
-              <a href="/mien-tru-trach-nhiem/" class="inline-block py-0.5 text-slate-300 hover:text-amber-400 transition-colors">Miễn Trừ Trách Nhiệm & Affiliate</a>
-              <a href="/chinh-sach-bao-mat/" class="inline-block py-0.5 text-slate-300 hover:text-emerald-400 transition-colors">Chính Sách Bảo Mật</a>
+              <a href="https://t.me/channelmcg" target="_blank" rel="noopener noreferrer" class="inline-block py-0.5 text-emerald-400 hover:underline">✈️ Telegram (@channelmcg)</a>
+              <a href="https://t.me/willrichus" target="_blank" rel="noopener noreferrer" class="inline-block py-0.5 text-emerald-400 hover:underline">💬 {isEn ? '24/7 Support' : 'Hỗ Trợ 24/7'} (@willrichus)</a>
+              <a href={isEn ? '/en/about/' : '/about/'} class="inline-block py-0.5 text-slate-300 hover:text-emerald-400 transition-colors">{isEn ? 'About Us' : 'Giới Thiệu'}</a>
+              <a href={isEn ? '/en/contact/' : '/lien-he/'} class="inline-block py-0.5 text-slate-300 hover:text-emerald-400 transition-colors">{isEn ? 'Contact' : 'Liên Hệ Chính Thức'}</a>
+              <a href={isEn ? '/en/disclaimer/' : '/mien-tru-trach-nhiem/'} class="inline-block py-0.5 text-slate-300 hover:text-amber-400 transition-colors">{isEn ? 'Disclaimer & Affiliate' : 'Miễn Trừ Trách Nhiệm & Affiliate'}</a>
+              <a href={isEn ? '/en/privacy-policy/' : '/chinh-sach-bao-mat/'} class="inline-block py-0.5 text-slate-300 hover:text-emerald-400 transition-colors">{isEn ? 'Privacy Policy' : 'Chính Sách Bảo Mật'}</a>
             </div>
           </div>
         </div>
         <div class="pt-6 border-t border-slate-800 space-y-2 text-center text-xs text-slate-400">
           <p class="text-[11px] text-slate-500 max-w-4xl mx-auto leading-relaxed">
-            <strong class="text-slate-400">Cảnh báo rủi ro YMYL:</strong> Giao dịch Forex, Vàng (XAUUSD), Crypto và Bot EA có đòn bẩy tiềm ẩn rủi ro mất vốn cao. Mọi thông tin trên website chỉ mang tính tham khảo, không phải lời khuyên đầu tư. Hiệu suất quá khứ trên Myfxbook không đảm bảo kết quả tương lai. Xem chi tiết tại <a href="/mien-tru-trach-nhiem/" class="text-amber-400 hover:underline">Miễn Trừ Trách Nhiệm</a>.
+            {isEn
+              ? 'Editorial & tool comparisons are based on transparent pricing and real deployment latency benchmarks. Some software and infrastructure links are partner referrals.'
+              : 'Mọi hướng dẫn ứng dụng AI, so sánh công cụ và bảng giá hạ tầng MMO trên TINTUCNFT.COM do Mitch Capital Global kiểm duyệt minh bạch theo chi phí & hiệu năng thực tế.'}
           </p>
-          <p>© 2026 TINTUCNFT.COM • Biên tập bởi Mitch Capital Global. All Rights Reserved.</p>
+          <p>© 2026 TINTUCNFT.COM • Mitch Capital Global. All Rights Reserved.</p>
         </div>
       </div>
     </footer>
 
-    <!-- Floating Theme Toggle at bottom right -->
     <button
       id="floatingThemeBtn"
       type="button"
-      title="Chuyển đổi giao diện Sáng / Tối"
+      title={isEn ? 'Toggle Light / Dark Mode' : 'Chuyển đổi giao diện Sáng / Tối'}
       class="fixed bottom-6 right-6 z-40 bg-slate-900/90 dark:bg-slate-800/90 hover:bg-emerald-500 text-amber-400 dark:text-amber-300 hover:text-slate-950 w-12 h-12 rounded-full shadow-2xl border border-slate-700/80 hover:border-emerald-400 transition-all duration-200 cursor-pointer flex items-center justify-center backdrop-blur-md"
-      aria-label="Chuyển đổi giao diện Sáng Tối"
+      aria-label={isEn ? 'Toggle Light Dark Mode' : 'Chuyển đổi giao diện Sáng Tối'}
     >
       <svg class="w-5 h-5 theme-sun-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="12" cy="12" r="5"></circle>
@@ -324,19 +378,14 @@ const navItems = [
       </svg>
     </button>
 
-    <!-- Theme Toggle Handler Script -->
     <script is:inline>
       function syncThemeUI() {
         const isDark = document.documentElement.classList.contains('dark');
-        const sunIcons = document.querySelectorAll('#themeSunIcon, .theme-sun-icon');
-        const moonIcons = document.querySelectorAll('#themeMoonIcon, .theme-moon-icon');
-
-        sunIcons.forEach(icon => {
+        document.querySelectorAll('#themeSunIcon, .theme-sun-icon').forEach((icon) => {
           if (isDark) icon.classList.remove('hidden');
           else icon.classList.add('hidden');
         });
-
-        moonIcons.forEach(icon => {
+        document.querySelectorAll('#themeMoonIcon, .theme-moon-icon').forEach((icon) => {
           if (!isDark) icon.classList.remove('hidden');
           else icon.classList.add('hidden');
         });
@@ -356,8 +405,7 @@ const navItems = [
 
       document.addEventListener('DOMContentLoaded', () => {
         syncThemeUI();
-        const btns = document.querySelectorAll('#themeToggleBtn, #floatingThemeBtn');
-        btns.forEach(btn => {
+        document.querySelectorAll('#themeToggleBtn, #floatingThemeBtn').forEach((btn) => {
           btn.addEventListener('click', toggleTheme);
         });
       });

@@ -1,102 +1,71 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { getPublishedArticles } from '../lib/notion.js';
+import { getPublishedArticles, getCategoryUrl, getCategoryLabel } from '../lib/notion.js';
 
-const allArticles = await getPublishedArticles();
-
-// 1. Tin tiêu điểm (Hero lead - bài viết mới nhất)
+const allArticles = await getPublishedArticles(null, 'VI');
 const heroArticle = allArticles[0] || null;
-
-// 2. Hàng 3 cột tin phụ (Sub-features - 3 bài tiếp theo)
 const subFeatures = allArticles.slice(1, 4);
 
-// 3. Phân luồng theo 3 chuyên mục chính
-const newsArticles = allArticles.filter(a => a.category === 'Thị Trường và AI 247').slice(0, 4);
-const guideArticles = allArticles.filter(a => a.category === 'Hướng Dẫn Về AI').slice(0, 4);
-const analysisArticles = allArticles.filter(a => a.category === 'Phân Tích Crypto và Gold').slice(0, 4);
+const newsArticles = allArticles.filter((a) => a.category === 'Thị Trường và AI 247').slice(0, 4);
+const guideArticles = allArticles.filter((a) => a.category === 'Hướng Dẫn Về AI').slice(0, 4);
 
-const homeJsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://tintucnft.com/#organization",
-      "name": "Tin Tức NFT",
-      "alternateName": "Mitch Capital Global",
-      "url": "https://tintucnft.com/",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://tintucnft.com/banner.jpg",
-        "width": 1200,
-        "height": 630
-      },
-      "description": "Cổng thông tin chuyên sâu do Mitch Capital Global vận hành về Hạ tầng MMO, Kho 84+ Công cụ AI bản quyền, Tín hiệu Trading SMC và Giải pháp Bot EA MT5 xác thực qua Myfxbook.",
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "contactType": "customer support",
-        "url": "https://t.me/willrichus",
-        "availableLanguage": ["Vietnamese"]
-      },
-      "sameAs": [
-        "https://www.myfxbook.com/portfolio/no-pain-no-gain-1/12317041",
-        "https://t.me/channelmcg",
-        "https://smarttrader.vip/"
-      ]
+const homeJsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': 'https://tintucnft.com/#organization',
+    name: 'Tin Tức NFT - Mitch Capital Global',
+    alternateName: 'Mitch Capital Global',
+    url: 'https://tintucnft.com/',
+    logo: {
+      '@type': 'ImageObject',
+      url: 'https://tintucnft.com/banner.jpg'
     },
-    {
-      "@type": "WebSite",
-      "@id": "https://tintucnft.com/#website",
-      "url": "https://tintucnft.com/",
-      "name": "Tin Tức NFT",
-      "inLanguage": "vi-VN",
-      "publisher": {
-        "@id": "https://tintucnft.com/#organization"
-      }
-    }
-  ]
-};
+    sameAs: [
+      'https://t.me/channelmcg',
+      'https://t.me/willrichus',
+      'https://t.me/chatgpsplusbot'
+    ]
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': 'https://tintucnft.com/#website',
+    url: 'https://tintucnft.com/',
+    name: 'Tin Tức NFT',
+    inLanguage: 'vi-VN',
+    publisher: { '@id': 'https://tintucnft.com/#organization' }
+  }
+];
 ---
 
 <Layout
-  title="Hạ Tầng MMO, Kho Tool AI & Bot Trading MT5 | Tin Tức NFT"
-  description="Hệ sinh thái Hạ tầng MMO, Kho 84+ Công cụ AI bản quyền, Tín hiệu Trading Vàng Crypto SMC và Bot EA Trading MT5 tự động cập nhật 24/7."
+  lang="vi"
+  alternateUrl="/en/"
   activeNav="Home"
+  title="Kho Tài Nguyên AI, Tự Động Hóa & Hạ Tầng MMO 24/7 | Tin Tức NFT"
+  description="Cổng thông tin chuyên sâu về Trí tuệ nhân tạo (AI), Hạ tầng MMO, Proxy IPv4 tĩnh, Antidetect Browser và Kho 84+ tài khoản AI bản quyền giao tự động 30 giây."
   jsonLd={homeJsonLd}
 >
+  <Fragment slot="head">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  </Fragment>
 
-  <!-- Khối H1 Chuẩn SEO cho Trang Chủ -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 pb-2">
-    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-2 pb-4 border-b border-slate-800/70">
-      <div>
-        <h1 class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white tracking-tight">
-          Hạ Tầng MMO, Kho Công Cụ AI & Bot Trading MT5
-        </h1>
-        <p class="text-xs sm:text-sm text-slate-400 mt-1">
-          Cập nhật tin tức thị trường 24/7, hướng dẫn ứng dụng AI thực chiến, phân tích kỹ thuật Vàng XAUUSD & giải pháp tự động hóa.
-        </p>
-      </div>
-      <div class="flex items-center gap-2 text-xs text-slate-400 shrink-0">
-        <a href="/kho-ai-ha-tang-mmo/" class="px-3 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 hover:bg-emerald-500/20 font-semibold transition-colors">
-          Kho 84+ Tool AI
-        </a>
-        <a href="/bot-ea-trading/" class="px-3 py-1.5 rounded-lg bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 hover:bg-cyan-500/20 font-semibold transition-colors">
-          Bot EA MT5
-        </a>
-        <a href="/trading-signal-vip/" class="px-3 py-1.5 rounded-lg bg-amber-500/10 text-amber-400 border border-amber-500/20 hover:bg-amber-500/20 font-semibold transition-colors">
-          Signal VIP
-        </a>
-      </div>
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-4">
+    <div class="text-center max-w-4xl mx-auto">
+      <h1 class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white tracking-tight">
+        Kho Công Cụ AI Bản Quyền, Hạ Tầng MMO &amp; Tin Công Nghệ 24/7
+      </h1>
+      <p class="text-xs sm:text-sm text-slate-400 mt-1.5">
+        Cập nhật tin tức AI toàn cầu 24/7, cẩm nang tự động hóa đa luồng và cung ứng Kho 84+ tài khoản AI/MMO giao tự động qua Bot.
+      </p>
     </div>
   </section>
 
-  <!-- PHẦN 1: BÁO CHÍ ĐẶC BIỆT (2/3 TIN TIÊU ĐIỂM + 1/3 SIDEBAR PHỄU) -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 pb-12">
+  <!-- MASTER GRID: 8 COLS HERO & SUB-FEATURES + 4 COLS PURE AI/MMO SIDEBAR -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 pt-4 pb-12">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-
-      <!-- CỘT TRÁI (2/3 KHÔNG GIAN - lg:col-span-8) -->
       <div class="lg:col-span-8 space-y-8">
-
-        <!-- TIN TIÊU ĐIỂM (HERO LEAD) -->
         {heroArticle ? (
           <article class="p-6 sm:p-7 rounded-3xl bg-slate-900/80 border border-slate-800 hover:border-emerald-500/40 transition-all duration-300 shadow-2xl group">
             <div class="flex flex-wrap items-center gap-3 mb-5">
@@ -104,14 +73,17 @@ const homeJsonLd = {
                 <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
                 TIN TIÊU ĐIỂM HÔM NAY
               </span>
-              <span class="text-xs font-bold text-emerald-400 bg-emerald-950/60 border border-emerald-800/60 px-3 py-1 rounded-full">
-                {heroArticle.category}
-              </span>
+              <a
+                href={getCategoryUrl(heroArticle.category, 'VI')}
+                class="text-xs font-bold text-emerald-400 bg-emerald-950/60 border border-emerald-800/60 px-3 py-1 rounded-full"
+              >
+                {getCategoryLabel(heroArticle.category, 'VI')}
+              </a>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
               <div class="md:col-span-7 overflow-hidden rounded-2xl aspect-video bg-slate-950 border border-slate-800 shadow-inner">
-                <a href={`/p/${heroArticle.slug}/`} aria-label={heroArticle.title} class="block w-full h-full relative group">
+                <a href={`/p/${heroArticle.slug}/`} class="block w-full h-full relative group">
                   <img
                     src={heroArticle.featuredImage}
                     alt={heroArticle.title}
@@ -119,7 +91,7 @@ const homeJsonLd = {
                     height="675"
                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     loading="eager"
-                    fetchpriority="high"
+                    decoding="async"
                   />
                   <div class="absolute inset-0 bg-gradient-to-t from-slate-950/40 to-transparent"></div>
                 </a>
@@ -130,32 +102,32 @@ const homeJsonLd = {
                   <h2 class="text-xl sm:text-2xl font-extrabold text-white group-hover:text-emerald-400 transition-colors leading-snug mb-3">
                     <a href={`/p/${heroArticle.slug}/`}>{heroArticle.title}</a>
                   </h2>
-                  <p class="text-xs sm:text-sm text-slate-300 line-clamp-4 leading-relaxed mb-4 font-normal">
+                  <p class="text-xs sm:text-sm text-slate-300 line-clamp-4 leading-relaxed mb-4">
                     {heroArticle.summary}
                   </p>
                 </div>
 
                 <div class="pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
-                  <span class="flex items-center gap-1.5 font-medium">
-                    🕒 {heroArticle.date || "Vừa cập nhật"}
-                  </span>
-                  <span class="text-emerald-400 font-bold">Tiêu điểm mới nhất</span>
+                  <span>🕒 {heroArticle.date || 'Mới cập nhật'}</span>
+                  <a href={`/p/${heroArticle.slug}/`} class="text-emerald-400 font-bold hover:underline">
+                    Đọc chi tiết →
+                  </a>
                 </div>
               </div>
             </div>
           </article>
         ) : (
           <div class="p-8 text-center bg-slate-900 rounded-3xl border border-slate-800 text-slate-400">
-            Chưa có bản tin mới từ hệ thống.
+            Đang đồng bộ bài viết AI &amp; MMO từ Notion...
           </div>
         )}
 
-        <!-- HÀNG 3 CỘT TIN PHỤ (SUB-FEATURES) -->
+        <!-- 3 SUB-FEATURE ARTICLES -->
         <div>
           <div class="flex items-center justify-between mb-4 pb-2 border-b border-slate-800">
             <h2 class="text-xs sm:text-sm font-extrabold text-slate-200 uppercase tracking-wider flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-              <span>BẢN TIN NỔI BẬT KHÁC</span>
+              <span>BÀI VIẾT CÔNG NGHỆ &amp; HẠ TẦNG MỚI NHẤT</span>
             </h2>
             <span class="text-xs text-slate-400">Cập nhật tự động 24/7</span>
           </div>
@@ -164,57 +136,51 @@ const homeJsonLd = {
             {subFeatures.map((art) => (
               <article class="p-4 rounded-2xl bg-slate-900/60 border border-slate-800/80 hover:border-emerald-500/40 transition-all flex flex-col justify-between group shadow-lg">
                 <div>
-                  <a href={`/p/${art.slug}/`} aria-label={art.title} class="block overflow-hidden rounded-xl aspect-video bg-slate-950 mb-3 border border-slate-800/80">
-                    <img
-                      src={art.featuredImage}
-                      alt={art.title}
-                      width="1200"
-                      height="675"
-                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </a>
-                  <div class="text-[11px] font-semibold text-emerald-400 mb-1.5 flex items-center justify-between">
-                    <span class="truncate max-w-[130px]">{art.category}</span>
-                    <span class="text-slate-500 text-[10px]">{art.date}</span>
+                  <div class="overflow-hidden rounded-xl aspect-video bg-slate-950 mb-3 border border-slate-800">
+                    <a href={`/p/${art.slug}/`}>
+                      <img
+                        src={art.featuredImage}
+                        alt={art.title}
+                        width="1200"
+                        height="675"
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </a>
                   </div>
-                  <h3 class="text-sm font-bold text-white group-hover:text-emerald-400 transition-colors line-clamp-2 leading-snug mb-2">
+                  <div class="text-[11px] font-bold text-emerald-400 uppercase tracking-wider mb-1">
+                    {getCategoryLabel(art.category, 'VI')}
+                  </div>
+                  <h3 class="text-sm font-bold text-white group-hover:text-emerald-400 transition-colors leading-snug line-clamp-2 mb-2">
                     <a href={`/p/${art.slug}/`}>{art.title}</a>
                   </h3>
-                  <p class="text-xs text-slate-400 line-clamp-2 leading-relaxed">
-                    {art.summary}
-                  </p>
                 </div>
-                <div class="pt-3 mt-3 border-t border-slate-800/60 flex items-center justify-between text-[11px] text-slate-400">
-                  <span>{art.category}</span>
+                <div class="pt-2 border-t border-slate-800/60 flex items-center justify-between text-[11px] text-slate-400">
                   <span>{art.date}</span>
+                  <a href={`/p/${art.slug}/`} class="text-slate-300 hover:text-emerald-400 font-semibold">Đọc →</a>
                 </div>
               </article>
             ))}
           </div>
         </div>
-
       </div>
 
-      <!-- CỘT PHẢI: SIDEBAR PHỄU (1/3 KHÔNG GIAN - lg:col-span-4) -->
-      <aside class="lg:col-span-4 space-y-6">
-
-        <!-- BANNER 1: KHO 84 CÔNG CỤ AI & HẠ TẦNG MMO -->
+      <!-- RIGHT SIDEBAR (100% AI & MMO STORE) -->
+      <aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
         <div class="banner-card-emerald p-6 rounded-3xl relative overflow-hidden group transition-all duration-300 hover:-translate-y-1">
           <div class="flex items-center justify-between mb-4">
             <span class="banner-badge-emerald px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider inline-flex items-center gap-1.5">
-              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
-              ⚡ KHO SẢN PHẨM SỐ 1
+              ⚡ SẢN PHẨM CHỦ LỰC
             </span>
-            <span class="text-xs text-emerald-600 dark:text-emerald-400 font-extrabold">84+ Tool AI</span>
+            <span class="text-xs text-emerald-600 dark:text-emerald-400 font-extrabold">84+ Công Cụ</span>
           </div>
 
-          <p class="banner-title text-xl font-extrabold mb-2 group-hover:text-emerald-600 dark:group-hover:text-emerald-300 transition-colors">
-            Kho 84 Công Cụ AI & Hạ Tầng MMO 2026
-          </p>
+          <h2 class="banner-title text-lg font-extrabold mb-2">
+            Kho 84+ Tool AI &amp; Hạ Tầng MMO 2026
+          </h2>
           <p class="banner-desc text-xs leading-relaxed mb-5">
-            Cung cấp Proxy IPv4 tĩnh sạch, VPS chạy đa luồng & 84 tài khoản AI bản quyền giá sỉ (ChatGPT Plus, Claude Pro, Cursor AI, Kling, Midjourney...).
+            ChatGPT Plus, Claude Pro, Cursor AI, CapCut Pro, GPM-Login và Proxy IPv4 sạch giao tự động trong ~30 giây, tiết kiệm đến 70% chi phí.
           </p>
 
           <div class="space-y-2.5">
@@ -222,254 +188,153 @@ const homeJsonLd = {
               href="https://t.me/chatgpsplusbot"
               target="_blank"
               rel="noopener noreferrer"
-              class="banner-cta-primary-emerald w-full py-3.5 px-4 rounded-xl font-extrabold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 transform hover:scale-[1.02] active:scale-[0.98]"
+              class="banner-cta-primary-emerald w-full py-3 px-4 rounded-xl font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2"
             >
-              <span>🤖 MUA NGAY QUA TELEGRAM BOT</span>
+              <i class="fa-solid fa-robot text-sm"></i>
+              <span>MUA TỰ ĐỘNG (@chatgpsplusbot)</span>
             </a>
 
             <a
               href="/kho-ai-ha-tang-mmo/"
-              class="banner-cta-secondary w-full py-2.5 px-4 rounded-xl text-xs text-center transition-all block font-bold"
+              class="banner-cta-secondary w-full py-2 px-4 rounded-xl text-xs text-center block font-bold"
             >
-              Xem Kho 84+ Công Cụ AI & Hạ Tầng MMO →
+              Xem Trọn Bộ 84+ Công Cụ AI &amp; MMO →
             </a>
           </div>
         </div>
 
-        <!-- BANNER 2: BOT EA TRADING MT5 -->
         <div class="banner-card-cyan p-6 rounded-3xl relative overflow-hidden group transition-all duration-300 hover:-translate-y-1">
           <div class="flex items-center justify-between mb-4">
-            <span class="banner-badge-cyan px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider inline-flex items-center gap-1.5">
-              <span class="w-2 h-2 rounded-full bg-cyan-500 animate-ping"></span>
-              🤖 BOT EA ĐỘC QUYỀN
+            <span class="banner-badge-cyan px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider">
+              🎁 QUÀ TẶNG CỘNG ĐỒNG
             </span>
-            <span class="text-xs text-cyan-600 dark:text-cyan-400 font-extrabold">Myfxbook DD 5.63%</span>
+            <span class="text-xs text-cyan-600 dark:text-cyan-400 font-extrabold">Miễn Phí</span>
           </div>
 
-          <p class="banner-title text-xl font-extrabold mb-2 group-hover:text-cyan-600 dark:group-hover:text-cyan-300 transition-colors">
-            Bot EA Trading Vàng (MT5) No Pain No Gain 1
-          </p>
+          <h2 class="banner-title text-lg font-extrabold mb-2">
+            Tài Liệu Prompt &amp; Hỗ Trợ Kỹ Thuật 24/7
+          </h2>
           <p class="banner-desc text-xs leading-relaxed mb-5">
-            Tài khoản thực MT5 xác thực công khai trên Myfxbook (ID 12317041 — Tăng trưởng ~+24.5%, Max DD 5.63%). Tặng 1 tuần chạy thử!
+            Tham gia cộng đồng Telegram để cập nhật xu hướng công cụ AI mới nhất, cách setup Antidetect Browser an toàn và bảo hành 1-1.
           </p>
 
           <div class="space-y-2.5">
-            <a
-              href="https://t.me/willrichus"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="banner-cta-primary-cyan w-full py-3.5 px-4 rounded-xl font-extrabold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 transform hover:scale-[1.02] active:scale-[0.98]"
-            >
-              <span>🎁 NHẬN BOT CHẠY THỬ 1 TUẦN (@willrichus)</span>
-            </a>
-
-            <a
-              href="/bot-ea-trading/"
-              class="banner-cta-secondary w-full py-2.5 px-4 rounded-xl text-xs text-center transition-all block font-bold"
-            >
-              Xem Chi Tiết Bot EA & Lịch Sử Myfxbook →
-            </a>
-          </div>
-        </div>
-
-        <!-- BANNER 3: VIP TRADING SIGNALS -->
-        <div class="banner-card-amber p-6 rounded-3xl relative overflow-hidden group transition-all duration-300 hover:-translate-y-1">
-          <div class="flex items-center justify-between mb-4">
-            <span class="banner-badge-amber px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider inline-flex items-center gap-1.5">
-              <span class="w-2 h-2 rounded-full bg-amber-500 animate-ping"></span>
-              👑 TÍN HIỆU SMC VIP
-            </span>
-            <span class="text-xs text-amber-600 dark:text-amber-400 font-extrabold">Winrate 78.5%</span>
-          </div>
-
-          <p class="banner-title text-xl font-extrabold mb-2 group-hover:text-amber-600 dark:group-hover:text-amber-300 transition-colors">
-            Kênh Tín Hiệu VIP Vàng & Crypto
-          </p>
-          <p class="banner-desc text-xs leading-relaxed mb-5">
-            Theo chân dòng tiền thông minh SMC với R:R trung bình 1:2.8+. Đồng bộ Webhook MT5 Realtime. Miễn phí trọn đời qua sàn đối tác.
-          </p>
-
-          <div class="space-y-2.5">
-            <a
-              href="/trading-signal-vip/#vip-flow"
-              class="banner-cta-primary-amber w-full py-3.5 px-4 rounded-xl font-extrabold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 transform hover:scale-[1.02] active:scale-[0.98]"
-            >
-              <span>👑 KÍCH HOẠT TÍN HIỆU VIP QUA SÀN ĐỐI TÁC</span>
-            </a>
-
             <a
               href="https://t.me/channelmcg"
               target="_blank"
               rel="noopener noreferrer"
-              class="banner-cta-secondary w-full py-2.5 px-4 rounded-xl text-xs text-center transition-all block font-bold"
+              class="banner-cta-primary-cyan w-full py-3 px-4 rounded-xl font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2"
             >
-              Tham Gia Kênh Telegram Free (@channelmcg) →
+              <i class="fa-brands fa-telegram text-sm"></i>
+              <span>VÀO KÊNH TELEGRAM (@channelmcg)</span>
+            </a>
+
+            <a
+              href="https://t.me/willrichus"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="banner-cta-secondary w-full py-2 px-4 rounded-xl text-xs text-center block font-bold"
+            >
+              Hỗ Trợ 1-1 Trực Tiếp (@willrichus) →
             </a>
           </div>
         </div>
-
       </aside>
-
     </div>
   </section>
 
-  <!-- PHẦN 2: CÁC KHỐI CHUYÊN MỤC BÀI VIẾT -->
-
-  <!-- CHUYÊN MỤC 1: Thị Trường và AI 247 -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 border-t border-slate-800/80">
-    <div class="flex items-center justify-between mb-8 pb-3 border-b border-slate-800 gap-4">
+  <!-- SECTION 2: THỊ TRƯỜNG VÀ AI 247 -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 py-10 border-t border-slate-800/80">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
       <div>
-        <span class="text-xs font-bold uppercase tracking-wider text-blue-400">Cập Nhật 24/7</span>
-        <h2 class="text-xl sm:text-2xl font-extrabold text-white flex items-center gap-2">
-          <span>📰 Thị Trường và AI 247</span>
-        </h2>
+        <span class="text-xs font-bold uppercase tracking-wider text-blue-400">BIG TECH &amp; CÔNG NGHỆ AI 24/7</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1">📰 Thị Trường và AI 247</h2>
       </div>
-      <a href="/thi-truong-va-ai-247/" class="text-xs sm:text-sm font-semibold text-slate-400 hover:text-emerald-400 transition-colors whitespace-nowrap">
-        Tin tức thị trường và AI 24/7 →
+      <a href="/thi-truong-va-ai-247/" class="text-xs font-bold text-blue-400 hover:underline">
+        Xem tất cả tin Thị Trường &amp; AI 247 →
       </a>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
       {newsArticles.map((art) => (
-        <article class="bg-slate-900/70 border border-slate-800 rounded-2xl overflow-hidden hover:border-slate-700 transition-all flex flex-col justify-between group shadow-lg">
+        <article class="p-4 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-blue-500/40 transition-all flex flex-col justify-between group">
           <div>
-            <a href={`/p/${art.slug}/`} aria-label={art.title} class="block aspect-video overflow-hidden bg-slate-950 border-b border-slate-800">
-              <img
-                src={art.featuredImage}
-                alt={art.title}
-                width="1200"
-                height="675"
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                loading="lazy"
-                decoding="async"
-              />
-            </a>
-            <div class="p-5">
-              <div class="flex items-center justify-between text-[11px] text-slate-400 mb-2">
-                <span class="text-blue-400 font-semibold">{art.category}</span>
-                <span>{art.date}</span>
-              </div>
-              <h3 class="text-base font-bold text-white group-hover:text-emerald-400 transition-colors mb-2.5 line-clamp-2 leading-snug">
-                <a href={`/p/${art.slug}/`}>{art.title}</a>
-              </h3>
-              <p class="text-xs text-slate-400 line-clamp-3 leading-relaxed">
-                {art.summary}
-              </p>
+            <div class="overflow-hidden rounded-xl aspect-video bg-slate-950 mb-3 border border-slate-800">
+              <a href={`/p/${art.slug}/`}>
+                <img src={art.featuredImage} alt={art.title} width="1200" height="675" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" />
+              </a>
             </div>
+            <div class="flex items-center justify-between text-[11px] text-slate-400 mb-1.5">
+              <span class="text-blue-400 font-bold">Thị Trường và AI 247</span>
+              <span>{art.date}</span>
+            </div>
+            <h3 class="text-sm font-bold text-white group-hover:text-blue-400 transition-colors leading-snug line-clamp-2 mb-2">
+              <a href={`/p/${art.slug}/`}>{art.title}</a>
+            </h3>
+            <p class="text-xs text-slate-400 line-clamp-2 mb-3">{art.summary}</p>
           </div>
+          <a href={`/p/${art.slug}/`} class="text-xs font-bold text-blue-400 hover:underline pt-2 border-t border-slate-800/60">
+            Đọc toàn bộ bài viết →
+          </a>
         </article>
       ))}
     </div>
   </section>
 
-  <!-- CHUYÊN MỤC 2: Hướng Dẫn Về AI & MMO -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 bg-slate-900/30 rounded-3xl my-6 border border-slate-800/60">
-    <div class="flex items-center justify-between mb-8 pb-3 border-b border-slate-800 gap-4">
+  <!-- SECTION 3: HƯỚNG DẪN VỀ AI & HẠ TẦNG MMO -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 py-10 border-t border-slate-800/80">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
       <div>
-        <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Thực Chiến MMO</span>
-        <h2 class="text-xl sm:text-2xl font-extrabold text-white flex items-center gap-2">
-          <span>💡 Hướng Dẫn Về AI & Hạ Tầng MMO</span>
-        </h2>
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">THỰC CHIẾN MMO &amp; TỰ ĐỘNG HÓA</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1">💡 Hướng Dẫn Về AI &amp; Hạ Tầng MMO</h2>
       </div>
-      <a href="/huong-dan-ve-ai/" class="text-xs sm:text-sm font-semibold text-slate-400 hover:text-emerald-400 transition-colors whitespace-nowrap">
-        Hướng dẫn ứng dụng AI và hạ tầng MMO →
+      <a href="/huong-dan-ve-ai/" class="text-xs font-bold text-emerald-400 hover:underline">
+        Xem tất cả Hướng Dẫn Về AI →
       </a>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
       {guideArticles.map((art) => (
-        <article class="bg-slate-900/70 border border-slate-800 rounded-2xl overflow-hidden hover:border-slate-700 transition-all flex flex-col justify-between group shadow-lg">
+        <article class="p-4 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-emerald-500/40 transition-all flex flex-col justify-between group">
           <div>
-            <a href={`/p/${art.slug}/`} aria-label={art.title} class="block aspect-video overflow-hidden bg-slate-950 border-b border-slate-800">
-              <img
-                src={art.featuredImage}
-                alt={art.title}
-                width="1200"
-                height="675"
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                loading="lazy"
-                decoding="async"
-              />
-            </a>
-            <div class="p-5">
-              <div class="flex items-center justify-between text-[11px] text-slate-400 mb-2">
-                <span class="text-emerald-400 font-semibold">{art.category}</span>
-                <span>{art.date}</span>
-              </div>
-              <h3 class="text-base font-bold text-white group-hover:text-emerald-400 transition-colors mb-2.5 line-clamp-2 leading-snug">
-                <a href={`/p/${art.slug}/`}>{art.title}</a>
-              </h3>
-              <p class="text-xs text-slate-400 line-clamp-3 leading-relaxed">
-                {art.summary}
-              </p>
+            <div class="overflow-hidden rounded-xl aspect-video bg-slate-950 mb-3 border border-slate-800">
+              <a href={`/p/${art.slug}/`}>
+                <img src={art.featuredImage} alt={art.title} width="1200" height="675" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" />
+              </a>
             </div>
+            <div class="flex items-center justify-between text-[11px] text-slate-400 mb-1.5">
+              <span class="text-emerald-400 font-bold">Hướng Dẫn Về AI</span>
+              <span>{art.date}</span>
+            </div>
+            <h3 class="text-sm font-bold text-white group-hover:text-emerald-400 transition-colors leading-snug line-clamp-2 mb-2">
+              <a href={`/p/${art.slug}/`}>{art.title}</a>
+            </h3>
+            <p class="text-xs text-slate-400 line-clamp-2 mb-3">{art.summary}</p>
           </div>
+          <a href={`/p/${art.slug}/`} class="text-xs font-bold text-emerald-400 hover:underline pt-2 border-t border-slate-800/60">
+            Xem hướng dẫn chi tiết →
+          </a>
         </article>
       ))}
     </div>
 
-    <!-- Lead Magnet Banner Nhỏ -->
-    <div class="banner-card-lead mt-8 p-6 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4 transition-all duration-300">
-      <div class="flex items-center gap-4">
-        <span class="w-12 h-12 rounded-xl bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-2xl border border-emerald-500/30 shadow-inner shrink-0">
-          🎁
-        </span>
-        <div>
-          <p class="banner-title text-base font-bold">Quà Tặng Lead Magnet: Key GPM-Login & Gói Data Skill AI</p>
-          <p class="banner-desc text-xs">Trang bị trọn bộ giải pháp nuôi tài khoản không lo checkpoint cho thành viên cộng đồng.</p>
-        </div>
-      </div>
-      <a href="/kho-ai-ha-tang-mmo/" class="banner-cta-primary-emerald px-5 py-2.5 font-bold text-xs uppercase tracking-wider rounded-xl transition-all whitespace-nowrap shadow-lg">
-        Nhận Quà Tại Kho MMO
-      </a>
-    </div>
-  </section>
-
-  <!-- CHUYÊN MỤC 3: Phân Tích Crypto và Gold -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 border-t border-slate-800/80">
-    <div class="flex items-center justify-between mb-8 pb-3 border-b border-slate-800 gap-4">
+    <!-- Bottom Conversion Banner (Kho 84+ Tool AI) -->
+    <div class="banner-card-lead p-6 sm:p-8 rounded-3xl flex flex-col md:flex-row items-center justify-between gap-6">
       <div>
-        <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Kỹ Thuật SMC</span>
-        <h2 class="text-xl sm:text-2xl font-extrabold text-white flex items-center gap-2">
-          <span>📊 Phân Tích Crypto và Gold</span>
-        </h2>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">HẠ TẦNG ĐA TÀI KHOẢN &amp; TOOL AI</span>
+        <h3 class="banner-title text-xl font-extrabold mt-1">🎁 Nâng Cấp Toàn Bộ Tool AI &amp; Proxy IPv4 Giá Tối Ưu Tại Kho MMO</h3>
+        <p class="banner-desc text-xs sm:text-sm mt-1">
+          Giao dịch hoàn toàn tự động 24/7 trong ~30 giây qua Telegram Bot @chatgpsplusbot với chính sách bảo hành 1-1 minh bạch.
+        </p>
       </div>
-      <a href="/phan-tich-crypto-va-gold/" class="text-xs sm:text-sm font-semibold text-slate-400 hover:text-emerald-400 transition-colors whitespace-nowrap">
-        Phân tích kỹ thuật Crypto và Vàng XAUUSD →
-      </a>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-      {analysisArticles.map((art) => (
-        <article class="bg-slate-900/70 border border-slate-800 rounded-2xl overflow-hidden hover:border-slate-700 transition-all flex flex-col justify-between group shadow-lg">
-          <div>
-            <a href={`/p/${art.slug}/`} aria-label={art.title} class="block aspect-video overflow-hidden bg-slate-950 border-b border-slate-800">
-              <img
-                src={art.featuredImage}
-                alt={art.title}
-                width="1200"
-                height="675"
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                loading="lazy"
-                decoding="async"
-              />
-            </a>
-            <div class="p-5">
-              <div class="flex items-center justify-between text-[11px] text-slate-400 mb-2">
-                <span class="text-amber-400 font-semibold">{art.category}</span>
-                <span>{art.date}</span>
-              </div>
-              <h3 class="text-base font-bold text-white group-hover:text-emerald-400 transition-colors mb-2.5 line-clamp-2 leading-snug">
-                <a href={`/p/${art.slug}/`}>{art.title}</a>
-              </h3>
-              <p class="text-xs text-slate-400 line-clamp-3 leading-relaxed">
-                {art.summary}
-              </p>
-            </div>
-          </div>
-        </article>
-      ))}
+      <div class="flex flex-wrap gap-3 shrink-0">
+        <a href="/kho-ai-ha-tang-mmo/" class="banner-cta-primary-emerald px-6 py-3 rounded-xl font-extrabold text-xs uppercase tracking-wider">
+          Mở Kho 84+ Công Cụ
+        </a>
+        <a href="https://t.me/chatgpsplusbot" target="_blank" rel="noopener noreferrer" class="banner-cta-secondary px-5 py-3 rounded-xl font-bold text-xs">
+          Mua Ngay @chatgpsplusbot →
+        </a>
+      </div>
     </div>
   </section>
-
 </Layout>

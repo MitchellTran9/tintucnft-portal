@@ -1,0 +1,81 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const aboutJsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    '@id': 'https://tintucnft.com/en/about/#webpage',
+    url: 'https://tintucnft.com/en/about/',
+    name: 'About Mitch Capital Global — AI & MMO Infrastructure | Tin Tuc NFT',
+    inLanguage: 'en-US',
+    isPartOf: { '@id': 'https://tintucnft.com/en/#website' }
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': 'https://tintucnft.com/#organization',
+    name: 'Mitch Capital Global',
+    alternateName: 'Tin Tuc NFT',
+    url: 'https://tintucnft.com/en/about/#author',
+    sameAs: ['https://t.me/channelmcg', 'https://t.me/willrichus', 'https://t.me/chatgpsplusbot']
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://tintucnft.com/en/' },
+      { '@type': 'ListItem', position: 2, name: 'About', item: 'https://tintucnft.com/en/about/' }
+    ]
+  }
+];
+---
+
+<Layout
+  lang="en"
+  alternateUrl="/about/"
+  title="About Mitch Capital Global — AI & MMO Infrastructure | Tin Tuc NFT"
+  activeNav="About"
+  description="Meet the engineering team behind Tin Tuc NFT (Mitch Capital Global), our AI workflow testing methodology, and 24/7 digital tool supply standards."
+  jsonLd={aboutJsonLd}
+>
+  <section class="max-w-4xl mx-auto px-4 sm:px-6 py-16">
+    <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-slate-400 mb-6">
+      <a href="/en/" class="hover:text-emerald-400 transition-colors">Home</a>
+      <span>/</span>
+      <span class="text-emerald-400 font-medium">About</span>
+    </nav>
+
+    <div class="text-center mb-12">
+      <span class="text-xs font-bold uppercase tracking-wider text-emerald-400 bg-emerald-950/60 border border-emerald-800/60 px-3 py-1 rounded-full">Team &amp; Infrastructure Standards</span>
+      <h1 class="text-3xl sm:text-5xl font-extrabold text-white mt-4 mb-4">Tin Tuc NFT — Mitch Capital Global</h1>
+      <p class="text-base text-slate-400 max-w-2xl mx-auto leading-relaxed">
+        Practical AI workflows, multi-account isolation infrastructure, and 84+ wholesale AI software tools engineered for modern growth teams.
+      </p>
+    </div>
+
+    <div class="space-y-8 text-slate-300 leading-relaxed text-base">
+      <div id="author" class="p-8 rounded-2xl bg-slate-900/70 border border-emerald-500/30">
+        <h2 class="text-2xl font-extrabold text-white mb-3">Who Operates Tin Tuc NFT?</h2>
+        <p class="mb-4 text-sm sm:text-base">
+          Published by <strong>Mitch Capital Global</strong>, Tin Tuc NFT benchmarks frontier AI SaaS stacks, residential static proxies, and automated browser deployments before sharing blueprints or onboarding teams via our automated Telegram storefront.
+        </p>
+        <p class="text-sm sm:text-base">
+          Explore our three focused channels: <a href="/en/ai-tech-news-247/" class="text-blue-400 hover:underline font-semibold">AI &amp; Tech News 24/7</a>, <a href="/en/ai-guides/" class="text-emerald-400 hover:underline font-semibold">AI &amp; MMO Guides</a>, and the <a href="/en/mmo-infrastructure/" class="text-amber-400 hover:underline font-semibold">84+ Wholesale Tools Catalog</a>.
+        </p>
+      </div>
+
+      <div class="p-8 rounded-2xl bg-slate-900/60 border border-slate-800 flex flex-wrap justify-between items-center gap-4">
+        <div>
+          <h2 class="text-xl font-bold text-white">Governance &amp; Contact Links</h2>
+          <p class="text-xs text-slate-400 mt-1">Need team bulk billing or 1-on-1 warranty help?</p>
+        </div>
+        <div class="flex flex-wrap gap-3 text-xs">
+          <a href="/en/contact/" class="px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 font-bold">Contact Support</a>
+          <a href="/en/disclaimer/" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-200 border border-slate-700">Affiliate Disclosure</a>
+          <a href="/en/privacy-policy/" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-200 border border-slate-700">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

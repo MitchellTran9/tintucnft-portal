@@ -3,30 +3,31 @@ import Layout from '../layouts/Layout.astro';
 
 const contactJsonLd = [
   {
-    "@context": "https://schema.org",
-    "@type": "ContactPage",
-    "@id": "https://tintucnft.com/lien-he/#webpage",
-    "url": "https://tintucnft.com/lien-he/",
-    "name": "Liên Hệ Mitch Capital Global | Tin Tức NFT",
-    "description": "Các kênh liên hệ hỗ trợ kỹ thuật 24/7, cộng đồng Telegram và hồ sơ Myfxbook chính thức của Mitch Capital Global tại Tin Tức NFT.",
-    "inLanguage": "vi-VN",
-    "isPartOf": { "@id": "https://tintucnft.com/#website" }
+    '@context': 'https://schema.org',
+    '@type': 'ContactPage',
+    '@id': 'https://tintucnft.com/lien-he/#webpage',
+    url: 'https://tintucnft.com/lien-he/',
+    name: 'Liên Hệ Mitch Capital Global | Tin Tức NFT',
+    inLanguage: 'vi-VN',
+    isPartOf: { '@id': 'https://tintucnft.com/#website' }
   },
   {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://tintucnft.com/" },
-      { "@type": "ListItem", "position": 2, "name": "Liên Hệ", "item": "https://tintucnft.com/lien-he/" }
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: 'https://tintucnft.com/' },
+      { '@type': 'ListItem', position: 2, name: 'Liên Hệ', item: 'https://tintucnft.com/lien-he/' }
     ]
   }
 ];
 ---
 
 <Layout
+  lang="vi"
+  alternateUrl="/en/contact/"
   title="Liên Hệ Hỗ Trợ 24/7 — Mitch Capital Global | Tin Tức NFT"
   activeNav=""
-  description="Kết nối trực tiếp đội ngũ kỹ thuật Mitch Capital Global 24/7 về Hạ tầng MMO, Kho 84+ Tool AI, Bot EA MT5 và Tín hiệu VIP."
+  description="Kết nối trực tiếp đội ngũ kỹ thuật Mitch Capital Global 24/7 về Kho 84+ Tool AI bản quyền, hạ tầng MMO, Proxy IPv4 và hỗ trợ bảo hành 1-1."
   jsonLd={contactJsonLd}
 >
   <section class="max-w-4xl mx-auto px-4 sm:px-6 py-14">
@@ -44,66 +45,53 @@ const contactJsonLd = [
         Liên Hệ Mitch Capital Global
       </h1>
       <p class="text-sm sm:text-base text-slate-400 max-w-2xl mx-auto leading-relaxed">
-        Mọi hỗ trợ cài đặt Bot EA MT5, kích hoạt VIP Signal, bảo hành tài khoản Kho MMO 84+ công cụ AI chỉ thực hiện qua các kênh xác thực duy nhất bên dưới để tránh giả mạo.
+        Mọi hỗ trợ bảo hành tài khoản Kho MMO 84+ công cụ AI, kích hoạt bản quyền và tư vấn hạ tầng kỹ thuật chỉ thực hiện qua các kênh xác thực duy nhất bên dưới.
       </p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
       <div class="p-6 rounded-2xl bg-slate-900/80 border border-emerald-500/30 flex flex-col justify-between">
         <div>
           <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">Hỗ Trợ 1-1 Trực Tiếp</span>
-          <h2 class="text-xl font-bold text-white mt-2 mb-2">Kỹ Thuật & Tư Vấn 24/7</h2>
+          <h2 class="text-xl font-bold text-white mt-2 mb-2">Kỹ Thuật &amp; Bảo Hành 24/7</h2>
           <p class="text-xs sm:text-sm text-slate-400 mb-5 leading-relaxed">
-            Hỗ trợ đăng ký chạy thử Bot EA No Pain No Gain 1, kích hoạt quyền VIP qua sàn đối tác và bảo hành tài khoản AI/MMO.
+            Hỗ trợ bảo hành 1-1 tài khoản AI, cấu hình Proxy/VPS và tư vấn gói agency cho team.
           </p>
         </div>
         <a href="https://t.me/willrichus" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs uppercase tracking-wider text-center transition-all">
-          💬 Nhắn Telegram: @willrichus
-        </a>
-      </div>
-
-      <div class="p-6 rounded-2xl bg-slate-900/80 border border-cyan-500/30 flex flex-col justify-between">
-        <div>
-          <span class="text-xs font-bold text-cyan-400 uppercase tracking-wider">Cộng Đồng Chính Thức</span>
-          <h2 class="text-xl font-bold text-white mt-2 mb-2">Kênh Telegram MCG Community</h2>
-          <p class="text-xs sm:text-sm text-slate-400 mb-5 leading-relaxed">
-            Cập nhật nhận định Vàng XAUUSD, Crypto, tin tức AI 24/7 và tín hiệu miễn phí hàng ngày từ Mitch Capital Global.
-          </p>
-        </div>
-        <a href="https://t.me/channelmcg" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-xs uppercase tracking-wider text-center transition-all">
-          ✈️ Tham Gia Kênh: @channelmcg
+          💬 Nhắn @willrichus
         </a>
       </div>
 
       <div class="p-6 rounded-2xl bg-slate-900/80 border border-amber-500/30 flex flex-col justify-between">
         <div>
           <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">Mua Hàng Tự Động 24/7</span>
-          <h2 class="text-xl font-bold text-white mt-2 mb-2">Bot Kho 84+ Công Cụ AI & MMO</h2>
+          <h2 class="text-xl font-bold text-white mt-2 mb-2">Bot Kho 84+ Tool AI</h2>
           <p class="text-xs sm:text-sm text-slate-400 mb-5 leading-relaxed">
-            Đặt mua và nhận tự động tài khoản AI bản quyền, Proxy IPv4, GPM-Login chỉ trong khoảng 30 giây bất kể ngày đêm.
+            Đặt mua và nhận tự động tài khoản AI bản quyền, Proxy IPv4, GPM-Login chỉ trong ~30 giây.
           </p>
         </div>
         <a href="https://t.me/chatgpsplusbot" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs uppercase tracking-wider text-center transition-all">
-          🤖 Mở Bot: @chatgpsplusbot
+          🤖 Mở @chatgpsplusbot
         </a>
       </div>
 
-      <div class="p-6 rounded-2xl bg-slate-900/80 border border-slate-700 flex flex-col justify-between">
+      <div class="p-6 rounded-2xl bg-slate-900/80 border border-cyan-500/30 flex flex-col justify-between">
         <div>
-          <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">Kiểm Chứng Độc Lập</span>
-          <h2 class="text-xl font-bold text-white mt-2 mb-2">Hồ Sơ Myfxbook (MCGCHANNEL)</h2>
+          <span class="text-xs font-bold text-cyan-400 uppercase tracking-wider">Cộng Đồng Chính Thức</span>
+          <h2 class="text-xl font-bold text-white mt-2 mb-2">Telegram MCG Community</h2>
           <p class="text-xs sm:text-sm text-slate-400 mb-5 leading-relaxed">
-            Xem trực tiếp lịch sử giao dịch tài khoản thật MT5 của hệ thống <strong>No Pain No Gain 1</strong> được xác thực công khai trên Myfxbook.
+            Cập nhật xu hướng công cụ AI mới nhất, thủ thuật tự động hóa và tin nóng công nghệ 24/7.
           </p>
         </div>
-        <a href="https://www.myfxbook.com/portfolio/no-pain-no-gain-1/12317041" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs uppercase tracking-wider text-center border border-slate-600 transition-all">
-          📊 Mở Myfxbook ID 12317041 →
+        <a href="https://t.me/channelmcg" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-xs uppercase tracking-wider text-center transition-all">
+          ✈️ Kênh @channelmcg
         </a>
       </div>
     </div>
 
     <div class="p-6 rounded-2xl bg-amber-950/20 border border-amber-500/30 text-xs text-slate-300 leading-relaxed">
-      <strong class="text-amber-300">Lưu ý chống lừa đảo:</strong> Đội ngũ <strong>Mitch Capital Global</strong> không bao giờ chủ động nhắn tin trước yêu cầu chuyển tiền ủy thác cá nhân hay cung cấp mật khẩu rút tiền tài khoản giao dịch. Vui lòng đọc kỹ <a href="/mien-tru-trach-nhiem/" class="text-amber-400 hover:underline font-semibold">Miễn Trừ Trách Nhiệm Tài Chính</a> trước khi giao dịch.
+      <strong class="text-amber-300">Lưu ý an toàn:</strong> Đội ngũ <strong>Mitch Capital Global</strong> chỉ hỗ trợ qua các kênh định danh phía trên và không bao giờ chủ động nhắn tin trước yêu cầu chuyển tiền ngoài hệ thống bot <a href="https://t.me/chatgpsplusbot" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:underline font-semibold">@chatgpsplusbot</a>.
     </div>
   </section>
 </Layout>

@@ -9,7 +9,11 @@ export default defineConfig({
   output: 'static',
   integrations: [
     sitemap({
-      filter: (page) => !page.endsWith('/404/') && !page.endsWith('/404'),
+      filter: (page) =>
+        !page.endsWith('/404/') &&
+        !page.endsWith('/404') &&
+        !page.endsWith('/en/404/') &&
+        !page.endsWith('/en/404'),
       serialize(item) {
         item.lastmod = new Date().toISOString();
         return item;
