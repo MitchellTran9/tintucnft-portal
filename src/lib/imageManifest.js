@@ -875,6 +875,8 @@ export const LOCAL_ARTICLE_IMAGES = new Set([
   "/images/articles/us-inflation-openai-orion-briefing/cover.webp",
   "/images/articles/us-inflation-openai-orion-briefing/section_1.webp",
   "/images/articles/us-inflation-openai-orion-briefing/section_2.webp",
+  "/images/articles/valkai-dat-dinh-gia-1-5-ty-usd-tu-sequoia-a16z.webp",
+  "/images/articles/valkai-dat-dinh-gia-1-5-ty-usd-tu-sequoia-a16z/cover.webp",
   "/images/articles/vibe-coding-collapse-youtube-ai-crackdown.webp",
   "/images/articles/vibe-coding-collapse-youtube-ai-crackdown/cover.webp",
   "/images/articles/vibe-coding-collapse-youtube-ai-crackdown/section_1.webp",
