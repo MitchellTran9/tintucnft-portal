@@ -1,12 +1,14 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import ArticleCroAiMmo from '../../components/ArticleCroAiMmo.astro';
 import {
   getPublishedArticles,
   getArticleBySlug,
   getCategoryUrl,
   getCategoryLabel,
   renderBlockToHtml,
-  estimateReadingTimeMinutes
+  estimateReadingTimeMinutes,
+  splitBlocksForMidCta
 } from '../../lib/notion.js';
 
 export async function getStaticPaths() {
@@ -54,6 +56,7 @@ if (!article) {
 const categoryUrl = getCategoryUrl(article.category, 'VI');
 const categoryLabel = getCategoryLabel(article.category, 'VI');
 const readingMinutes = estimateReadingTimeMinutes(article.blocks);
+const { beforeBlocks, afterBlocks } = splitBlocksForMidCta(article.blocks);
 const alternateUrl = article.alternateSlug
   ? `/en/p/${article.alternateSlug}/`
   : getCategoryUrl(article.category, 'EN');
@@ -101,7 +104,7 @@ const articleJsonLd = [
       alternateName: 'AI Market',
       url: 'https://aimarket.win/about/#tac-gia',
       sameAs: [
-        'https://t.me/channelmcg',
+        'https://t.me/willrichus',
         'https://t.me/chatgpsplusbot'
       ]
     },
@@ -204,10 +207,23 @@ const articleJsonLd = [
         </header>
 
         <div class="prose prose-invert max-w-none text-slate-300 text-base leading-relaxed">
-          {article.blocks.map((block) => (
+          {beforeBlocks.map((block) => (
             <Fragment set:html={renderBlockToHtml(block, { lang: 'VI' })} />
           ))}
         </div>
+
+        {afterBlocks.length > 0 && (
+          <>
+            <ArticleCroAiMmo lang="vi" position="mid" title={article.title} category={article.category} />
+            <div class="prose prose-invert max-w-none text-slate-300 text-base leading-relaxed">
+              {afterBlocks.map((block) => (
+                <Fragment set:html={renderBlockToHtml(block, { lang: 'VI' })} />
+              ))}
+            </div>
+          </>
+        )}
+
+        <ArticleCroAiMmo lang="vi" position="end" title={article.title} category={article.category} />
 
         {isComparisonOrReview && (
           <div class="mt-10 p-5 rounded-2xl bg-slate-900/70 border border-slate-700/80 text-xs text-slate-300 leading-relaxed space-y-2">
@@ -303,8 +319,8 @@ const articleJsonLd = [
             <a href="https://t.me/willrichus" target="_blank" rel="noopener noreferrer" class="banner-cta-primary-cyan w-full py-3 px-4 rounded-xl font-extrabold text-xs uppercase tracking-wider flex items-center justify-center">
               INBOX ADMIN (@willrichus)
             </a>
-            <a href="https://t.me/channelmcg" target="_blank" rel="noopener noreferrer" class="banner-cta-secondary w-full py-2 px-4 rounded-xl text-xs text-center block font-bold">
-              Kênh Telegram (@channelmcg) →
+            <a href="/cong-cu-tinh-chi-phi-ai-mmo/" class="banner-cta-secondary w-full py-2 px-4 rounded-xl text-xs text-center block font-bold">
+              🧮 Máy Tính Tiết Kiệm Chi Phí AI →
             </a>
           </div>
         </div>

@@ -1,12 +1,14 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
+import ArticleCroAiMmo from '../../../components/ArticleCroAiMmo.astro';
 import {
   getPublishedArticles,
   getArticleBySlug,
   getCategoryUrl,
   getCategoryLabel,
   renderBlockToHtml,
-  estimateReadingTimeMinutes
+  estimateReadingTimeMinutes,
+  splitBlocksForMidCta
 } from '../../../lib/notion.js';
 
 export async function getStaticPaths() {
@@ -54,6 +56,7 @@ if (!article) {
 const categoryUrl = getCategoryUrl(article.category, 'EN');
 const categoryLabel = getCategoryLabel(article.category, 'EN');
 const readingMinutes = estimateReadingTimeMinutes(article.blocks);
+const { beforeBlocks, afterBlocks } = splitBlocksForMidCta(article.blocks);
 const alternateUrl = article.alternateSlug
   ? `/p/${article.alternateSlug}/`
   : getCategoryUrl(article.category, 'VI');
@@ -100,7 +103,7 @@ const articleJsonLd = [
       name: 'Mitch Capital Global',
       alternateName: 'AI Market',
       url: 'https://aimarket.win/en/about/#author',
-      sameAs: ['https://t.me/channelmcg', 'https://t.me/chatgpsplusbot']
+      sameAs: ['https://t.me/willrichus', 'https://t.me/chatgpsplusbot']
     },
     publisher: {
       '@type': 'Organization',
@@ -191,10 +194,23 @@ const articleJsonLd = [
         </header>
 
         <div class="prose prose-invert max-w-none text-slate-300 text-base leading-relaxed">
-          {article.blocks.map((block) => (
+          {beforeBlocks.map((block) => (
             <Fragment set:html={renderBlockToHtml(block, { lang: 'EN' })} />
           ))}
         </div>
+
+        {afterBlocks.length > 0 && (
+          <>
+            <ArticleCroAiMmo lang="en" position="mid" title={article.title} category={article.category} />
+            <div class="prose prose-invert max-w-none text-slate-300 text-base leading-relaxed">
+              {afterBlocks.map((block) => (
+                <Fragment set:html={renderBlockToHtml(block, { lang: 'EN' })} />
+              ))}
+            </div>
+          </>
+        )}
+
+        <ArticleCroAiMmo lang="en" position="end" title={article.title} category={article.category} />
 
         {isComparisonOrReview && (
           <div class="mt-10 p-5 rounded-2xl bg-slate-900/70 border border-slate-700/80 text-xs text-slate-300 leading-relaxed space-y-2">
@@ -268,6 +284,25 @@ const articleJsonLd = [
             </a>
             <a href="/en/mmo-infrastructure/" class="banner-cta-secondary w-full py-2 px-4 rounded-xl text-xs text-center block font-bold">
               Browse 84+ Storefront →
+            </a>
+          </div>
+        </div>
+
+        <div class="banner-card-cyan p-6 rounded-3xl">
+          <div class="flex items-center justify-between mb-4">
+            <span class="banner-badge-cyan px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider">💬 1-ON-1 SUPPORT</span>
+            <span class="text-xs text-cyan-600 dark:text-cyan-400 font-extrabold">24/7 Desk</span>
+          </div>
+          <h2 class="banner-title text-lg font-extrabold mb-2">MMO Infrastructure &amp; Agency Desk</h2>
+          <p class="banner-desc text-xs leading-relaxed mb-5">
+            Request bulk team quotes, complimentary GPM Login setup keys, and fast 1-to-1 warranty assistance.
+          </p>
+          <div class="space-y-2.5">
+            <a href="https://t.me/willrichus" target="_blank" rel="noopener noreferrer" class="banner-cta-primary-cyan w-full py-3 px-4 rounded-xl font-extrabold text-xs uppercase tracking-wider flex items-center justify-center">
+              MESSAGE ADMIN (@willrichus)
+            </a>
+            <a href="/en/ai-mmo-cost-calculator/" class="banner-cta-secondary w-full py-2 px-4 rounded-xl text-xs text-center block font-bold">
+              🧮 AI Stack &amp; Proxy Cost Calculator →
             </a>
           </div>
         </div>

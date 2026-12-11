@@ -1,0 +1,270 @@
+---
+interface Props {
+  lang?: 'vi' | 'en';
+  position: 'mid' | 'end';
+  title?: string;
+  category?: string;
+}
+
+const { lang = 'vi', position, title = '', category = '' } = Astro.props;
+const isEn = lang === 'en';
+
+const textPool = `${title} ${category}`;
+let stack: 'coding' | 'creative' | 'mmo' = 'mmo';
+if (/cursor|claude|code|coding|dev|github|replit|lovable|jetbrains|api|deepseek|openai|chatgpt|o1|o3|sonnet|agent|workflow/i.test(textPool)) {
+  stack = 'coding';
+} else if (/video|capcut|elevenlabs|voice|tts|suno|runway|kling|heygen|canva|adobe|midjourney|flux|ảnh|image|short|tiktok|youtube|reel|muse|seedance/i.test(textPool)) {
+  stack = 'creative';
+}
+
+const calcUrl = isEn ? '/en/ai-mmo-cost-calculator/' : '/cong-cu-tinh-chi-phi-ai-mmo/';
+const storeUrl = isEn ? '/en/mmo-infrastructure/' : '/kho-ai-ha-tang-mmo/';
+const botOrderUrl = 'https://t.me/chatgpsplusbot';
+const supportUrl = 'https://t.me/willrichus';
+
+const midCopyMap = {
+  coding: {
+    vi: {
+      eyebrow: 'TỐI ƯU NGÂN SÁCH AI CODING',
+      heading: 'Đừng Trả Phí Lẻ Đắt Đỏ Cho Cursor Pro, Claude & ChatGPT Plus',
+      desc: 'Tính ngay mức chênh lệch khi gộp bộ công cụ AI cho lập trình viên cá nhân hoặc team Dev, và kích hoạt bản quyền tự động trong 30 giây.',
+    },
+    en: {
+      eyebrow: 'AI CODING STACK OPTIMIZATION',
+      heading: 'Stop Overpaying Retail Monthly Rates for Cursor Pro, Claude & ChatGPT Plus',
+      desc: 'Benchmark your monthly seat costs with our free calculator or provision verified developer licenses in 30 seconds.',
+    },
+  },
+  creative: {
+    vi: {
+      eyebrow: 'COMBO VIDEO & VOICE AI SÁNG TẠO',
+      heading: 'Cắt Giảm ~70% Chi Phí CapCut Pro, ElevenLabs & Runway Hàng Tháng',
+      desc: 'Tự tính chi phí sản xuất Shorts/Reels cho cả kênh và lấy trọn bộ tài khoản AI bản quyền giao tự động 24/7 qua Bot.',
+    },
+    en: {
+      eyebrow: 'VIDEO & VOICE AI CREATOR STACK',
+      heading: 'Cut Up to ~70% Off CapCut Pro, ElevenLabs & Runway Monthly Subscriptions',
+      desc: 'Calculate your creator team budget in seconds or unlock 24/7 automated account delivery with 1-to-1 warranty.',
+    },
+  },
+  mmo: {
+    vi: {
+      eyebrow: 'HẠ TẦNG MMO SẠCH & ĐỒNG BỘ',
+      heading: 'Cần Nuôi Dàn Nick Sạch? Kiểm Tra Số Proxy IPv4 & Tiết Kiệm ~70%',
+      desc: 'Dùng máy tính miễn phí để ước lượng đúng số lượng Proxy IPv4 sạch, VPS và GPM Login, hoặc nhắn Admin nhận Key GPM dùng thử.',
+    },
+    en: {
+      eyebrow: 'CLEAN MMO INFRASTRUCTURE & PROXIES',
+      heading: 'Scaling Multi-Account Operations? Size Your Clean IPv4 Proxy & GPM Budget',
+      desc: 'Calculate exact Proxy IPv4 per profile ratios for free, or message Support to claim a complimentary GPM Login setup key.',
+    },
+  },
+};
+
+const endRowsMap = {
+  coding: [
+    {
+      tool: 'Cursor Pro / Claude Pro / ChatGPT Plus',
+      retail: '$60 / mo',
+      aimarket: isEn ? '~70% Ref. Savings • Auto-Bot' : 'Tiết kiệm ~70% • Bot 30s',
+      badge: isEn ? 'Dev Stack' : 'Bộ Dev AI',
+    },
+    {
+      tool: 'Perplexity Pro + DeepSeek / Grok Workflow',
+      retail: '$36 / mo',
+      aimarket: isEn ? '1-to-1 Warranty Included' : 'Bảo hành 1 đổi 1 suốt kỳ',
+      badge: isEn ? 'Research' : 'Nghiên cứu',
+    },
+    {
+      tool: isEn ? 'Multi-Seat Team & API Onboarding' : 'Triển khai đa ghế Team & Agency',
+      retail: isEn ? '$96+ / seat' : '$96+ / ghế',
+      aimarket: isEn ? '24/7 Bot Delivery (30s)' : 'Giao tự động 24/7 (30s)',
+      badge: isEn ? 'Scale Ready' : 'Chuẩn Team',
+    },
+  ],
+  creative: [
+    {
+      tool: 'CapCut Pro + Canva Pro + Suno AI',
+      retail: '$35 / mo',
+      aimarket: isEn ? '~70% Ref. Savings • Auto-Bot' : 'Tiết kiệm ~70% • Bot 30s',
+      badge: isEn ? 'Creator Kit' : 'Bộ Dựng Phim',
+    },
+    {
+      tool: 'ElevenLabs Voice + Runway / Kling AI',
+      retail: '$50 / mo',
+      aimarket: isEn ? '1-to-1 Warranty Included' : 'Bảo hành 1 đổi 1 ổn định',
+      badge: 'Voice & Gen-AI',
+    },
+    {
+      tool: 'Adobe All Apps + ChatGPT Plus',
+      retail: '$80 / mo',
+      aimarket: isEn ? 'Instant 30s Bot Checkout' : 'Nhận ngay qua Bot 30 giây',
+      badge: 'Full Studio',
+    },
+  ],
+  mmo: [
+    {
+      tool: 'ChatGPT Plus + Claude Pro + Perplexity',
+      retail: '$60 / mo',
+      aimarket: isEn ? '~70% Ref. Savings • Auto-Bot' : 'Tiết kiệm ~70% • Bot 30s',
+      badge: 'AI Core',
+    },
+    {
+      tool: isEn ? 'Clean Static IPv4 Proxy + Windows VPS' : 'Proxy IPv4 Tĩnh Sạch + Windows VPS',
+      retail: '$45+ / mo',
+      aimarket: isEn ? 'Clean ASN • Dedicated IPv4' : 'IP sạch riêng • Chuẩn MMO',
+      badge: isEn ? 'Infra' : 'Hạ tầng sạch',
+    },
+    {
+      tool: 'GPM-Login Antidetect Browser Profile Key',
+      retail: isEn ? 'Standalone Fee' : 'Mua lẻ theo tháng',
+      aimarket: isEn ? 'Free Trial Key via @willrichus' : 'Tặng Key thử qua @willrichus',
+      badge: isEn ? 'Bonus Gift' : 'Quà tặng Free',
+    },
+  ],
+};
+
+const midCopy = midCopyMap[stack][isEn ? 'en' : 'vi'];
+const endRows = endRowsMap[stack];
+---
+
+{position === 'mid' ? (
+  <aside
+    data-cro-portal="aimarket"
+    data-cro-position="mid"
+    class="banner-card-emerald p-5 sm:p-6 rounded-2xl my-8"
+  >
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <span class="banner-badge-emerald px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider">
+        ⚡ {midCopy.eyebrow}
+      </span>
+      <span class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">
+        84+ Tools • Auto-Bot 30s
+      </span>
+    </div>
+
+    <h3 class="banner-title text-lg sm:text-xl font-extrabold mb-2">
+      {midCopy.heading}
+    </h3>
+    <p class="banner-desc text-xs sm:text-sm leading-relaxed mb-4">
+      {midCopy.desc}
+    </p>
+
+    <div class="flex flex-col sm:flex-row gap-2.5">
+      <a
+        href={calcUrl}
+        class="banner-cta-primary-emerald px-4 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider text-center transition-all flex-1"
+      >
+        {isEn ? '🧮 Calculate Stack Savings & Proxy Budget' : '🧮 Tự Tính Tiền Tiết Kiệm & Số Proxy'}
+      </a>
+      <a
+        href={botOrderUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="banner-cta-secondary px-4 py-2.5 rounded-xl text-xs font-bold text-center transition-all flex-1"
+      >
+        {isEn ? '🤖 Instant 30s Bot (@chatgpsplusbot) →' : '🤖 Mua Tự Động 30s (@chatgpsplusbot) →'}
+      </a>
+    </div>
+  </aside>
+) : (
+  <section
+    data-cro-portal="aimarket"
+    data-cro-position="end"
+    aria-label={isEn ? 'Retail vs Aimarket Cost Comparison & Checkout' : 'Bảng so sánh chi phí AI & Mua tự động 30s'}
+    class="banner-card-emerald p-6 sm:p-7 rounded-3xl mt-10"
+  >
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+      <span class="banner-badge-emerald px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider">
+        💎 {isEn ? 'RETAIL USD VS AIMARKET.WIN COMPARISON' : 'ĐỐI CHIẾU GIÁ HÃNG VS KHO AIMARKET.WIN'}
+      </span>
+      <span class="banner-badge-cyan px-3 py-1 rounded-full text-[11px] font-extrabold">
+        {isEn ? '30s Auto-Delivery • 1-to-1 Warranty' : 'Giao Tự Động 30s • Bảo Hành 1 Đổi 1'}
+      </span>
+    </div>
+
+    <h2 class="banner-title text-xl sm:text-2xl font-extrabold mb-2">
+      {isEn
+        ? 'Optimize Your AI & MMO Operating Cost (~70% Reference Savings*)'
+        : 'Tối Ưu Chi Phí Hệ Sinh Thái AI & MMO (Tiết Kiệm ~70% Tham Chiếu*)'}
+    </h2>
+    <p class="banner-desc text-xs sm:text-sm leading-relaxed mb-5">
+      {isEn
+        ? 'Compare standard solo USD subscriptions against automated access across 84+ verified AI licenses, clean IPv4 proxies, and antidetect infrastructure.'
+        : 'So sánh chi phí đăng ký lẻ từng công cụ USD với giải pháp đồng bộ tại Kho 84+ Tool AI, Proxy IPv4 sạch và trình duyệt Antidetect.'}
+    </p>
+
+    <!-- 3-Row Stack Comparison Strip -->
+    <div class="space-y-2.5 mb-5">
+      {endRows.map((row) => (
+        <div class="banner-meta-box p-3.5 rounded-2xl grid grid-cols-1 sm:grid-cols-12 gap-2 sm:items-center">
+          <div class="sm:col-span-5">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+              {row.badge}
+            </span>
+            <div class="banner-meta-box-val text-xs sm:text-sm font-extrabold mt-0.5">
+              {row.tool}
+            </div>
+          </div>
+          <div class="sm:col-span-3">
+            <div class="banner-meta-box-label text-[10px] font-bold uppercase tracking-wider">
+              {isEn ? 'Retail Ref.' : 'Giá lẻ gốc'}
+            </div>
+            <div class="banner-meta-box-label text-xs font-bold line-through mt-0.5">
+              {row.retail}
+            </div>
+          </div>
+          <div class="sm:col-span-4">
+            <div class="banner-meta-box-label text-[10px] font-bold uppercase tracking-wider">
+              aimarket.win
+            </div>
+            <div class="text-xs sm:text-sm font-extrabold text-emerald-600 dark:text-emerald-400 mt-0.5">
+              {row.aimarket}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Action Row -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-3">
+      <a
+        href={botOrderUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="banner-cta-primary-emerald py-3 px-4 rounded-xl text-xs font-extrabold uppercase tracking-wider text-center transition-all"
+      >
+        {isEn ? '🤖 Open 30s Auto-Bot (@chatgpsplusbot)' : '🤖 Mở Bot Mua Tự Động 30s (@chatgpsplusbot)'}
+      </a>
+      <a
+        href={supportUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="banner-cta-primary-cyan py-3 px-4 rounded-xl text-xs font-extrabold uppercase tracking-wider text-center transition-all"
+      >
+        {isEn ? '🎁 Claim Free GPM Key / Support (@willrichus)' : '🎁 Nhận Key GPM Free & Báo Giá (@willrichus)'}
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4">
+      <a
+        href={storeUrl}
+        class="banner-cta-secondary py-2.5 px-4 rounded-xl text-xs font-bold text-center transition-all"
+      >
+        {isEn ? '⚡ Browse Full 84+ Tool Storefront →' : '⚡ Xem Kho 84+ Công Cụ AI & MMO →'}
+      </a>
+      <a
+        href={calcUrl}
+        class="banner-cta-secondary py-2.5 px-4 rounded-xl text-xs font-bold text-center transition-all"
+      >
+        {isEn ? '🧮 Free AI Stack & Proxy Cost Calculator' : '🧮 Máy Tính Tiết Kiệm Chi Phí AI & Proxy'}
+      </a>
+    </div>
+
+    <p class="banner-micro text-[11px] leading-relaxed">
+      {isEn
+        ? '*Estimated ~70% savings compare standard standalone USD monthly billing against shared/team plans. Check live availability, exact pricing, and 1-to-1 warranty terms inside @chatgpsplusbot.'
+        : '*Mức tiết kiệm ~70% mang tính tham chiếu khi đối chiếu giá niêm yết USD mua lẻ từng công cụ. Vui lòng kiểm tra bảng giá cập nhật theo ngày và điều khoản bảo hành 1 đổi 1 trực tiếp trên Bot @chatgpsplusbot.'}
+    </p>
+  </section>
+)}
