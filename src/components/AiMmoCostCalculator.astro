@@ -65,21 +65,21 @@ const toolsList = [
               data-tool-name={t.name}
               data-tool-price={t.price}
               aria-pressed={defaultSelected ? 'true' : 'false'}
-              class={`tool-card text-left p-3 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between min-h-[78px] ${
+              class={`tool-card text-left p-3 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between min-h-[82px] ${
                 defaultSelected
                   ? 'bg-emerald-950/50 border-emerald-400/70 text-white shadow-md shadow-emerald-500/10'
                   : 'bg-slate-950/70 border-slate-800 text-slate-300 hover:border-slate-600'
               }`}
             >
-              <div class="flex items-center justify-between gap-1">
+              <div class="flex items-center justify-between gap-1.5">
                 <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">{t.cat}</span>
-                <span class={`tool-check w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-black ${defaultSelected ? 'bg-emerald-400 text-slate-950' : 'bg-slate-800 text-slate-500'}`}>
+                <span class={`tool-check w-4 h-4 shrink-0 rounded-full flex items-center justify-center text-[10px] font-black ${defaultSelected ? 'bg-emerald-400 text-slate-950' : 'bg-slate-800 text-slate-500'}`}>
                   ✓
                 </span>
               </div>
-              <div class="mt-2 flex items-baseline justify-between gap-1">
-                <span class="text-xs sm:text-sm font-extrabold truncate">{t.name}</span>
-                <span class="text-[11px] font-mono text-slate-400 shrink-0">${t.price}/mo</span>
+              <div class="mt-1.5">
+                <div class="text-xs sm:text-sm font-extrabold leading-snug">{t.name}</div>
+                <div class="text-[11px] font-mono text-slate-400 mt-0.5">${t.price}/mo</div>
               </div>
             </button>
           );
@@ -105,7 +105,7 @@ const toolsList = [
         <h3 class="text-lg sm:text-xl font-extrabold text-white">
           {isEn ? 'Estimated Annual Savings' : 'Bảng Tính Chi Phí Tiết Kiệm'}
         </h3>
-        <span id="selectedToolCount" class="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-xs font-mono font-bold">
+        <span id="selectedToolCount" class="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-xs font-mono font-bold whitespace-nowrap shrink-0">
           5 {isEn ? 'tools' : 'tool'}
         </span>
       </div>

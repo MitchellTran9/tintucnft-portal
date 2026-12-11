@@ -97,7 +97,7 @@ export const products = [
     tag: "AI Sparkpage",
     tagColor: "bg-rose-500/10 text-rose-400 border-rose-500/20",
     desc: "Tạo trang tổng hợp thông tin tương tác đa chiều, nghiên cứu thị trường tự động hóa không quảng cáo.",
-    icon: "fa-sparkles",
+    icon: "fa-wand-magic-sparkles",
     color: "#f43f5e",
     botCmd: "genspark"
   },
@@ -143,7 +143,7 @@ export const products = [
     tag: "Cloud Dev",
     tagColor: "bg-orange-500/10 text-orange-400 border-orange-500/20",
     desc: "Môi trường code đám mây không cần cài đặt, tích hợp Replit Agent tự build và deploy fullstack app.",
-    icon: "fa-cloud-code",
+    icon: "fa-cloud",
     color: "#f97316",
     botCmd: "replit"
   },
@@ -932,7 +932,7 @@ export const products = [
     tag: "Flashcards Ôn Thi",
     tagColor: "bg-blue-500/10 text-blue-400 border-blue-500/20",
     desc: "Học từ vựng và ghi nhớ kiến thức qua thẻ ghi nhớ AI, bài kiểm tra thực hành không giới hạn và học ngoại tuyến.",
-    icon: "fa-cards",
+    icon: "fa-layer-group",
     color: "#3b82f6",
     botCmd: "quizlet"
   },

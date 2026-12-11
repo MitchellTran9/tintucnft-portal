@@ -394,3 +394,60 @@ html:not(.dark) .banner-bullet {
 html:not(.dark) .banner-micro {
   color: #64748b !important;
 }
+
+/* ========================================================
+   LIGHT MODE STOREFRONT, SEARCH BAR & BUTTON CONTRAST FIXES
+   ======================================================== */
+html:not(.dark) .bg-\[\#0b0f17\]\/95,
+html:not(.dark) .bg-\[\#0b0f17\]\/90 {
+  background-color: rgba(255, 255, 255, 0.96) !important;
+}
+
+html:not(.dark) .bg-slate-950,
+html:not(.dark) .bg-slate-950\/80,
+html:not(.dark) .bg-slate-950\/75,
+html:not(.dark) .bg-slate-950\/70 {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+}
+
+html:not(.dark) .bg-emerald-950\/50,
+html:not(.dark) .bg-emerald-950\/40 {
+  background-color: #ecfdf5 !important;
+  border-color: #10b981 !important;
+  color: #064e3b !important;
+}
+
+html:not(.dark) .product-card a,
+html:not(.dark) a.bg-slate-800:not([class*="banner-"]),
+html:not(.dark) a.bg-slate-800\/80:not([class*="banner-"]),
+html:not(.dark) button.bg-slate-800\/80:not(.active):not([class*="banner-"]),
+html:not(.dark) button.bg-slate-800:not(.active):not([class*="banner-"]) {
+  background-color: #f1f5f9 !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+
+html:not(.dark) .product-card a:hover,
+html:not(.dark) .product-card:hover a,
+html:not(.dark) a.bg-slate-800:not([class*="banner-"]):hover,
+html:not(.dark) a.bg-slate-800\/80:not([class*="banner-"]):hover,
+html:not(.dark) button.bg-slate-800\/80:not(.active):not([class*="banner-"]):hover {
+  background-color: #059669 !important;
+  color: #ffffff !important;
+  border-color: #059669 !important;
+}
+
+html:not(.dark) .store-filter-fade {
+  background: linear-gradient(to left, #f8fafc 20%, rgba(248, 250, 252, 0)) !important;
+}
+
+/* Reduced-motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

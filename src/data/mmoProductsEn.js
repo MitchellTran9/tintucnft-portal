@@ -97,7 +97,7 @@ export const products = [
     tag: "Sparkpage",
     tagColor: "bg-rose-500/10 text-rose-400 border-rose-500/20",
     desc: "Generate comprehensive interactive Sparkpages and automated ad-free market research syntheses.",
-    icon: "fa-sparkles",
+    icon: "fa-wand-magic-sparkles",
     color: "#f43f5e",
     botCmd: "genspark"
   },
@@ -143,7 +143,7 @@ export const products = [
     tag: "Cloud Dev",
     tagColor: "bg-orange-500/10 text-orange-400 border-orange-500/20",
     desc: "Zero-setup cloud collaborative workspace with Replit Agent to build and host fullstack web applications.",
-    icon: "fa-cloud-code",
+    icon: "fa-cloud",
     color: "#f97316",
     botCmd: "replit"
   },
@@ -932,7 +932,7 @@ export const products = [
     tag: "AI Flashcards",
     tagColor: "bg-blue-500/10 text-blue-400 border-blue-500/20",
     desc: "AI-enhanced flashcard study sets, unlimited practice tests, and offline mobile revision.",
-    icon: "fa-cards",
+    icon: "fa-layer-group",
     color: "#3b82f6",
     botCmd: "quizlet"
   },

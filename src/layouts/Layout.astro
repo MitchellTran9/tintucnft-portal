@@ -162,6 +162,12 @@ const navItems = isEn
     </style>
   </head>
   <body class="min-h-screen flex flex-col bg-[#0b0f17] text-slate-200 antialiased selection:bg-emerald-500 selection:text-white">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-xl focus:bg-emerald-500 focus:text-slate-950 focus:font-bold focus:text-xs focus:shadow-xl"
+    >
+      {isEn ? 'Skip to main content' : 'Chuyển tới nội dung chính'}
+    </a>
 
     <!-- Pure AI & MMO Header (Mobile-Safe <= 390px) -->
     <header class="border-b border-slate-800/80 bg-[#0b0f17]/95 backdrop-blur-md sticky top-0 z-50 w-full">
@@ -274,7 +280,7 @@ const navItems = isEn
       </div>
     </header>
 
-    <main class="flex-grow">
+    <main id="main-content" class="flex-grow">
       <slot />
     </main>
 
@@ -356,37 +362,14 @@ const navItems = isEn
       </div>
     </footer>
 
-    <button
-      id="floatingThemeBtn"
-      type="button"
-      title={isEn ? 'Toggle Light / Dark Mode' : 'Chuyển đổi giao diện Sáng / Tối'}
-      class="fixed bottom-6 right-6 z-40 bg-slate-900/90 dark:bg-slate-800/90 hover:bg-emerald-500 text-amber-400 dark:text-amber-300 hover:text-slate-950 w-12 h-12 rounded-full shadow-2xl border border-slate-700/80 hover:border-emerald-400 transition-all duration-200 cursor-pointer flex items-center justify-center backdrop-blur-md"
-      aria-label={isEn ? 'Toggle Light Dark Mode' : 'Chuyển đổi giao diện Sáng Tối'}
-    >
-      <svg class="w-5 h-5 theme-sun-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="12" cy="12" r="5"></circle>
-        <line x1="12" y1="1" x2="12" y2="3"></line>
-        <line x1="12" y1="21" x2="12" y2="23"></line>
-        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-        <line x1="1" y1="12" x2="3" y2="12"></line>
-        <line x1="21" y1="12" x2="23" y2="12"></line>
-        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-      </svg>
-      <svg class="w-5 h-5 theme-moon-icon hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-      </svg>
-    </button>
-
     <script is:inline>
       function syncThemeUI() {
         const isDark = document.documentElement.classList.contains('dark');
-        document.querySelectorAll('#themeSunIcon, .theme-sun-icon').forEach((icon) => {
+        document.querySelectorAll('#themeSunIcon').forEach((icon) => {
           if (isDark) icon.classList.remove('hidden');
           else icon.classList.add('hidden');
         });
-        document.querySelectorAll('#themeMoonIcon, .theme-moon-icon').forEach((icon) => {
+        document.querySelectorAll('#themeMoonIcon').forEach((icon) => {
           if (!isDark) icon.classList.remove('hidden');
           else icon.classList.add('hidden');
         });
@@ -406,9 +389,8 @@ const navItems = isEn
 
       document.addEventListener('DOMContentLoaded', () => {
         syncThemeUI();
-        document.querySelectorAll('#themeToggleBtn, #floatingThemeBtn').forEach((btn) => {
-          btn.addEventListener('click', toggleTheme);
-        });
+        const btn = document.getElementById('themeToggleBtn');
+        if (btn) btn.addEventListener('click', toggleTheme);
       });
     </script>
   </body>

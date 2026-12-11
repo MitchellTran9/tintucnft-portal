@@ -11,10 +11,15 @@ const isEn = lang === 'en';
 
 const textPool = `${title} ${category}`;
 let stack: 'coding' | 'creative' | 'mmo' = 'mmo';
-if (/cursor|claude|code|coding|dev|github|replit|lovable|jetbrains|api|deepseek|openai|chatgpt|o1|o3|sonnet|agent|workflow/i.test(textPool)) {
-  stack = 'coding';
-} else if (/video|capcut|elevenlabs|voice|tts|suno|runway|kling|heygen|canva|adobe|midjourney|flux|ảnh|image|short|tiktok|youtube|reel|muse|seedance/i.test(textPool)) {
+if (/proxy|ipv4|gpm|antidetect|nuôi|nick|via|farm|multi-account|vps|webrtc|telegram premium|x blue|nordvpn/i.test(title)) {
+  stack = 'mmo';
+} else if (/video|capcut|elevenlabs|voice|tts|suno|runway|kling|heygen|canva|adobe|midjourney|flux|ảnh|image|short|tiktok|youtube|reel|muse|seedance/i.test(title)) {
   stack = 'creative';
+} else if (
+  /cursor|claude|code|coding|dev|github|replit|lovable|jetbrains|api|deepseek|openai|chatgpt|o1|o3|sonnet|agent|workflow|gemini|anthropic|google|microsoft|amazon|meta|apple|nvidia|\bai\b/i.test(textPool) ||
+  /thị trường|news|247/i.test(category)
+) {
+  stack = 'coding';
 }
 
 const calcUrl = isEn ? '/en/ai-mmo-cost-calculator/' : '/cong-cu-tinh-chi-phi-ai-mmo/';
@@ -25,14 +30,14 @@ const supportUrl = 'https://t.me/willrichus';
 const midCopyMap = {
   coding: {
     vi: {
-      eyebrow: 'TỐI ƯU NGÂN SÁCH AI CODING',
-      heading: 'Đừng Trả Phí Lẻ Đắt Đỏ Cho Cursor Pro, Claude & ChatGPT Plus',
-      desc: 'Tính ngay mức chênh lệch khi gộp bộ công cụ AI cho lập trình viên cá nhân hoặc team Dev, và kích hoạt bản quyền tự động trong 30 giây.',
+      eyebrow: 'TỐI ƯU NGÂN SÁCH SIÊU AI & CODING',
+      heading: 'Đừng Trả Phí Lẻ Đắt Đỏ Cho ChatGPT Plus, Claude & Cursor Pro',
+      desc: 'Tính ngay mức chênh lệch khi gộp trọn bộ công cụ AI cho công việc, nghiên cứu & lập trình, kích hoạt bản quyền tự động trong 30 giây.',
     },
     en: {
-      eyebrow: 'AI CODING STACK OPTIMIZATION',
-      heading: 'Stop Overpaying Retail Monthly Rates for Cursor Pro, Claude & ChatGPT Plus',
-      desc: 'Benchmark your monthly seat costs with our free calculator or provision verified developer licenses in 30 seconds.',
+      eyebrow: 'FRONTIER AI & DEV STACK SAVINGS',
+      heading: 'Stop Overpaying Retail Monthly Rates for ChatGPT Plus, Claude & Cursor Pro',
+      desc: 'Benchmark your monthly seat costs with our free calculator or provision verified AI & coding licenses in 30 seconds.',
     },
   },
   creative: {
@@ -143,9 +148,9 @@ const endRows = endRowsMap[stack];
       </span>
     </div>
 
-    <h3 class="banner-title text-lg sm:text-xl font-extrabold mb-2">
+    <h2 class="banner-title text-lg sm:text-xl font-extrabold mb-2">
       {midCopy.heading}
-    </h3>
+    </h2>
     <p class="banner-desc text-xs sm:text-sm leading-relaxed mb-4">
       {midCopy.desc}
     </p>
@@ -232,17 +237,17 @@ const endRows = endRowsMap[stack];
         href={botOrderUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="banner-cta-primary-emerald py-3 px-4 rounded-xl text-xs font-extrabold uppercase tracking-wider text-center transition-all"
+        class="banner-cta-primary-emerald py-3 px-4 rounded-xl text-xs font-extrabold uppercase tracking-wider text-center transition-all whitespace-nowrap"
       >
-        {isEn ? '🤖 Open 30s Auto-Bot (@chatgpsplusbot)' : '🤖 Mở Bot Mua Tự Động 30s (@chatgpsplusbot)'}
+        {isEn ? '🤖 30s Auto-Bot (@chatgpsplusbot)' : '🤖 Bot Mua 30s (@chatgpsplusbot)'}
       </a>
       <a
         href={supportUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="banner-cta-primary-cyan py-3 px-4 rounded-xl text-xs font-extrabold uppercase tracking-wider text-center transition-all"
+        class="banner-cta-primary-cyan py-3 px-4 rounded-xl text-xs font-extrabold uppercase tracking-wider text-center transition-all whitespace-nowrap"
       >
-        {isEn ? '🎁 Claim Free GPM Key / Support (@willrichus)' : '🎁 Nhận Key GPM Free & Báo Giá (@willrichus)'}
+        {isEn ? '🎁 Free GPM Key Desk (@willrichus)' : '🎁 Nhận Key GPM (@willrichus)'}
       </a>
     </div>
 
