@@ -1,0 +1,159 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import AiMmoCostCalculator from '../../components/AiMmoCostCalculator.astro';
+
+const calcJsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    '@id': 'https://aimarket.win/en/ai-mmo-cost-calculator/#app',
+    name: 'AI Tool Stack Savings & MMO Proxy Infrastructure Calculator',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web Browser',
+    browserRequirements: 'Requires JavaScript',
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD'
+    },
+    provider: { '@id': 'https://aimarket.win/#organization' },
+    url: 'https://aimarket.win/en/ai-mmo-cost-calculator/',
+    description: 'Estimate annual software savings across ChatGPT Plus, Claude Pro, Cursor Pro, CapCut Pro, and ElevenLabs, plus calculate Static IPv4 proxy & VPS sizing for MMO profiles.'
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'How much can teams save compared to standalone monthly AI subscriptions?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Consolidating multiple subscriptions through Team/Agency license tiers and multi-month plans in the AI Market 84+ Store typically reduces recurring software spend by roughly 70% benchmarked against retail USD billing.'
+        }
+      },
+      {
+        '@type': 'Question',
+        name: 'What Static IPv4 Proxy ratio is safest for scaling 50 to 100 MMO profiles?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'For ad accounts and creator shops, a strict 1 Clean Static/ISP IPv4 Proxy : 1 isolated GPM Login antidetect profile ratio minimizes fingerprint correlation and checkpoints.'
+        }
+      },
+      {
+        '@type': 'Question',
+        name: 'How much RAM does an antidetect Windows VPS need for 100 browser profiles?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Each active Chromium/antidetect instance consumes 350–500 MB RAM. Running concurrent workflows across 50–100 profiles runs smoothly on an 8 vCPU / 16 GB RAM NVMe Windows VPS.'
+        }
+      },
+      {
+        '@type': 'Question',
+        name: 'How are tools and infrastructure delivered when ordering via Telegram Bot?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Orders placed through @chatgpsplusbot are fulfilled automatically within 30 seconds with 1-to-1 warranty coverage and 24/7 engineering support via @willrichus.'
+        }
+      }
+    ]
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://aimarket.win/en/' },
+      { '@type': 'ListItem', position: 2, name: 'AI & MMO Cost Calculator', item: 'https://aimarket.win/en/ai-mmo-cost-calculator/' }
+    ]
+  }
+];
+---
+
+<Layout
+  lang="en"
+  alternateUrl="/cong-cu-tinh-chi-phi-ai-mmo/"
+  activeNav="Cost Calculator"
+  title="AI Tool Stack Savings & MMO Proxy Infrastructure Calculator | AI Market"
+  description="Calculate how much your team saves annually on ChatGPT, Claude, Cursor, ElevenLabs & CapCut, and size exact Static IPv4 Proxy + GPM Antidetect + VPS specs."
+  jsonLd={calcJsonLd}
+>
+  <section class="relative pt-10 pb-4 px-4 sm:px-6 lg:px-8 border-b border-slate-800/70 bg-gradient-to-b from-[#0f172a]/90 to-[#0b0f17]">
+    <div class="max-w-5xl mx-auto text-center">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-4">
+        <span>100% FREE PLANNER • OPTIMIZE AI SOFTWARE &amp; MMO INFRASTRUCTURE</span>
+      </div>
+      <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight mb-4">
+        <span class="text-emerald-400">AI Stack Cost Savings</span> &amp; Proxy Sizing Calculator
+      </h1>
+      <p class="text-slate-300 text-xs sm:text-base max-w-3xl mx-auto leading-relaxed">
+        Select the monthly AI subscriptions your team pays retail for to estimate annual budget savings, and size your exact Static IPv4 Proxy, GPM Antidetect, and Windows VPS hardware footprint.
+      </p>
+    </div>
+  </section>
+
+  <AiMmoCostCalculator lang="en" />
+
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+      <div class="rounded-3xl bg-slate-900/60 border border-slate-800 p-6 sm:p-8 space-y-4">
+        <h2 class="text-xl sm:text-2xl font-extrabold text-white">
+          Why Standalone Monthly AI Subscriptions Drain Agency Margins
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          A modern developer or video creator paying standalone USD rates for ChatGPT Plus ($20), Cursor Pro ($20), Claude Pro ($20), ElevenLabs ($22), and CapCut Pro ($10) spends $92/month ($1,104/year per seat). Scaling to a 5-person team pushes software overhead past $5,500/year.
+        </p>
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          Consolidated team/multi-month sourcing via the <a href="/en/mmo-infrastructure/" class="text-emerald-400 hover:underline font-semibold">84+ AI &amp; MMO Store</a> cuts redundant overhead with automated 30-second fulfillment through <a href="https://t.me/chatgpsplusbot" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline font-semibold">@chatgpsplusbot</a>.
+        </p>
+      </div>
+
+      <div class="rounded-3xl bg-slate-900/60 border border-slate-800 p-6 sm:p-8 space-y-4">
+        <h2 class="text-xl sm:text-2xl font-extrabold text-white">
+          MMO Proxy &amp; VPS Sizing Reference Benchmark
+        </h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 text-slate-400 uppercase">
+                <th class="py-2.5 pr-4">Account Fleet Size</th>
+                <th class="py-2.5 pr-4">Clean Static IPv4</th>
+                <th class="py-2.5">Windows VPS Spec</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800/70 font-mono">
+              <tr><td class="py-2.5 text-white font-bold">10 – 25 accs</td><td class="py-2.5 text-cyan-400">10 – 25 Static IP</td><td class="py-2.5 text-slate-300">4 vCPU • 8 GB RAM</td></tr>
+              <tr><td class="py-2.5 text-white font-bold">50 – 100 accs</td><td class="py-2.5 text-cyan-400">50 – 100 Static IP</td><td class="py-2.5 text-slate-300">8 vCPU • 16 GB RAM</td></tr>
+              <tr><td class="py-2.5 text-white font-bold">150 – 250 accs</td><td class="py-2.5 text-cyan-400">150 – 250 Static IP</td><td class="py-2.5 text-slate-300">16 vCPU • 32 GB RAM</td></tr>
+              <tr><td class="py-2.5 text-white font-bold">300 – 500 accs</td><td class="py-2.5 text-cyan-400">300 – 500 Static IP</td><td class="py-2.5 text-slate-300">2x Nodes 64 GB RAM</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-slate-400">
+          Explore <a href="/en/ai-guides/" class="text-emerald-400 hover:underline font-semibold">AI &amp; Antidetect automation guides</a> for WebRTC isolation and zero-checkpoint workflows.
+        </p>
+      </div>
+    </div>
+
+    <div class="rounded-3xl bg-slate-900/50 border border-slate-800 p-6 sm:p-8">
+      <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-6">Frequently Asked Questions</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs sm:text-sm">
+        <div class="space-y-1.5">
+          <h3 class="font-bold text-emerald-300">How much can teams save vs standalone USD billing?</h3>
+          <p class="text-slate-300 leading-relaxed">Bundled team and multi-month subscriptions via @chatgpsplusbot achieve roughly ~70% average savings benchmarked against retail monthly USD plans.</p>
+        </div>
+        <div class="space-y-1.5">
+          <h3 class="font-bold text-emerald-300">What IPv4 Proxy ratio is safest for 50–100 accounts?</h3>
+          <p class="text-slate-300 leading-relaxed">Use a strict 1 Clean Static Residential/ISP IPv4 : 1 isolated GPM Login profile ratio to isolate fingerprints completely.</p>
+        </div>
+        <div class="space-y-1.5">
+          <h3 class="font-bold text-emerald-300">How much VPS RAM is needed for GPM Login?</h3>
+          <p class="text-slate-300 leading-relaxed">Plan for at least 8 vCPU and 16 GB NVMe RAM on Windows VPS when scaling 50–100 browser profiles concurrently.</p>
+        </div>
+        <div class="space-y-1.5">
+          <h3 class="font-bold text-emerald-300">How do I claim a free GPM License Key and warranty support?</h3>
+          <p class="text-slate-300 leading-relaxed">Message <a href="https://t.me/willrichus" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline">@willrichus</a> directly on Telegram or order 24/7 via <a href="https://t.me/chatgpsplusbot" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:underline">@chatgpsplusbot</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -65,6 +65,7 @@ const navItems = isEn
       { name: 'AI & Tech News 24/7', href: '/en/ai-tech-news-247/' },
       { name: 'AI & MMO Guides', href: '/en/ai-guides/' },
       { name: 'AI & MMO Store', href: '/en/mmo-infrastructure/', isProduct: true },
+      { name: 'Cost Calculator', href: '/en/ai-mmo-cost-calculator/' },
       { name: 'About', href: '/en/about/' }
     ]
   : [
@@ -72,6 +73,7 @@ const navItems = isEn
       { name: 'Thị Trường và AI 247', href: '/thi-truong-va-ai-247/' },
       { name: 'Hướng Dẫn Về AI', href: '/huong-dan-ve-ai/' },
       { name: 'Kho AI & Hạ Tầng MMO', href: '/kho-ai-ha-tang-mmo/', isProduct: true },
+      { name: 'Tính Chi Phí AI', href: '/cong-cu-tinh-chi-phi-ai-mmo/' },
       { name: 'About', href: '/about/' }
     ];
 ---
@@ -314,6 +316,11 @@ const navItems = isEn
               <li>
                 <a href={isEn ? '/en/mmo-infrastructure/' : '/kho-ai-ha-tang-mmo/'} class="inline-block py-1 hover:text-amber-400 transition-colors">
                   {isEn ? '84+ AI & MMO Tools Store' : 'Kho 84+ Tool AI & Hạ Tầng MMO'}
+                </a>
+              </li>
+              <li>
+                <a href={isEn ? '/en/ai-mmo-cost-calculator/' : '/cong-cu-tinh-chi-phi-ai-mmo/'} class="inline-block py-1 hover:text-emerald-400 transition-colors">
+                  {isEn ? 'AI Stack & Proxy Cost Calculator' : 'Máy Tính Tiết Kiệm Chi Phí AI'}
                 </a>
               </li>
               <li>

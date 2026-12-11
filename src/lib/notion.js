@@ -502,6 +502,9 @@ function normalizeHref(rawHref, lang = 'VI') {
     if (pLow === '/huong-dan-ve-ai') {
       return isEn ? '/en/ai-guides/' : '/huong-dan-ve-ai/';
     }
+    if (pLow === '/cong-cu-tinh-chi-phi-ai-mmo' || pLow === '/en/ai-mmo-cost-calculator') {
+      return isEn ? '/en/ai-mmo-cost-calculator/' : '/cong-cu-tinh-chi-phi-ai-mmo/';
+    }
     if (pLow === '/markets-ai-247' || pLow === '/en/ai-tech-news-247') {
       return isEn ? '/en/ai-tech-news-247/' : '/thi-truong-va-ai-247/';
     }

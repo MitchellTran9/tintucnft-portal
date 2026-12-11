@@ -1,0 +1,421 @@
+---
+interface Props {
+  lang?: 'vi' | 'en';
+}
+
+const { lang = 'vi' } = Astro.props;
+const isEn = lang === 'en';
+const storeUrl = isEn ? '/en/mmo-infrastructure/' : '/kho-ai-ha-tang-mmo/';
+const botOrderUrl = 'https://t.me/chatgpsplusbot';
+const supportUrl = 'https://t.me/willrichus';
+
+const toolsList = [
+  { id: 'chatgpt', name: 'ChatGPT Plus', price: 20, cat: isEn ? 'AI Chat' : 'Siêu AI', bot: 'chatgpt' },
+  { id: 'claude', name: 'Claude Pro', price: 20, cat: isEn ? 'AI Chat' : 'Siêu AI', bot: 'claude' },
+  { id: 'cursor', name: 'Cursor Pro', price: 20, cat: isEn ? 'AI Code' : 'Lập Trình', bot: 'cursor' },
+  { id: 'perplexity', name: 'Perplexity Pro', price: 20, cat: isEn ? 'Research' : 'Tìm Kiếm', bot: 'perplexity' },
+  { id: 'grok', name: 'xAI Grok', price: 16, cat: isEn ? 'AI Chat' : 'Dữ Liệu X', bot: 'grok' },
+  { id: 'capcut', name: 'CapCut Pro', price: 10, cat: 'Video AI', bot: 'capcut' },
+  { id: 'elevenlabs', name: 'ElevenLabs', price: 22, cat: 'Voice AI', bot: 'elevenlabs' },
+  { id: 'suno', name: 'Suno AI Pro', price: 10, cat: 'Audio AI', bot: 'suno' },
+  { id: 'runway', name: 'Runway / Kling', price: 28, cat: 'Cinema AI', bot: 'runway' },
+  { id: 'canva', name: 'Canva Pro', price: 15, cat: isEn ? 'Design' : 'Đồ Họa', bot: 'canva' },
+  { id: 'adobe', name: 'Adobe All Apps', price: 60, cat: isEn ? 'Creative' : 'Sáng Tạo', bot: 'adobe' },
+  { id: 'notion', name: 'Notion AI', price: 20, cat: 'Workspace', bot: 'notion' },
+];
+---
+
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8" id="ai-cost-calculator-app">
+  <!-- MODULE 1: AI STACK COST CALCULATOR -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <div class="lg:col-span-7 rounded-3xl bg-slate-900/80 border border-slate-800 p-5 sm:p-8 shadow-2xl">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-5 mb-5 border-b border-slate-800/80">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-400">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            {isEn ? 'MODULE 01 • SOFTWARE LICENSE BUDGET' : 'MÔ-ĐUN 01 • TỐI ƯU CHI PHÍ PHẦN MỀM'}
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1">
+            {isEn ? 'Select Your Monthly AI Tool Stack' : 'Tích Chọn Bộ Công Cụ AI Bạn Đang Dùng'}
+          </h2>
+        </div>
+
+        <!-- Quick Presets -->
+        <div class="flex flex-wrap gap-1.5" id="stackPresets">
+          <button type="button" data-preset="creator" class="preset-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/25 cursor-pointer transition-colors">
+            {isEn ? 'Video Creator' : 'Creator Video AI'}
+          </button>
+          <button type="button" data-preset="coder" class="preset-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-slate-800 border border-slate-700 text-slate-300 hover:border-cyan-400 cursor-pointer transition-colors">
+            {isEn ? 'AI Developer' : 'AI Coder'}
+          </button>
+          <button type="button" data-preset="mmo" class="preset-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-slate-800 border border-slate-700 text-slate-300 hover:border-amber-400 cursor-pointer transition-colors">
+            {isEn ? 'MMO Team' : 'Team MMO'}
+          </button>
+        </div>
+      </div>
+
+      <!-- Tool Grid -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mb-6" id="aiToolGrid">
+        {toolsList.map((t) => {
+          const defaultSelected = ['chatgpt', 'capcut', 'elevenlabs', 'suno', 'canva'].includes(t.id);
+          return (
+            <button
+              type="button"
+              data-tool-id={t.id}
+              data-tool-name={t.name}
+              data-tool-price={t.price}
+              aria-pressed={defaultSelected ? 'true' : 'false'}
+              class={`tool-card text-left p-3 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between min-h-[78px] ${
+                defaultSelected
+                  ? 'bg-emerald-950/50 border-emerald-400/70 text-white shadow-md shadow-emerald-500/10'
+                  : 'bg-slate-950/70 border-slate-800 text-slate-300 hover:border-slate-600'
+              }`}
+            >
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">{t.cat}</span>
+                <span class={`tool-check w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-black ${defaultSelected ? 'bg-emerald-400 text-slate-950' : 'bg-slate-800 text-slate-500'}`}>
+                  ✓
+                </span>
+              </div>
+              <div class="mt-2 flex items-baseline justify-between gap-1">
+                <span class="text-xs sm:text-sm font-extrabold truncate">{t.name}</span>
+                <span class="text-[11px] font-mono text-slate-400 shrink-0">${t.price}/mo</span>
+              </div>
+            </button>
+          );
+        })}
+      </div>
+
+      <!-- Team Size Slider -->
+      <div class="p-4 rounded-2xl bg-slate-950/75 border border-slate-800">
+        <div class="flex items-center justify-between text-xs font-bold mb-2">
+          <span class="text-slate-300">{isEn ? 'Team Size / Number of Seats' : 'Số Lượng Nhân Sự / Tài Khoản Cần Cấp'}</span>
+          <span id="seatsDisplay" class="text-emerald-400 font-mono text-sm font-extrabold">1 {isEn ? 'seat' : 'người'}</span>
+        </div>
+        <input id="seatsSlider" type="range" min="1" max="10" step="1" value="1" class="w-full accent-emerald-400 cursor-pointer" />
+        <div class="flex justify-between text-[10px] text-slate-500 font-mono mt-1">
+          <span>1</span><span>3</span><span>5</span><span>10</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT SUMMARY CARD -->
+    <div class="lg:col-span-5 rounded-3xl bg-gradient-to-b from-slate-900 to-[#0f172a] border border-emerald-500/35 p-5 sm:p-8 shadow-2xl space-y-5">
+      <div class="flex items-center justify-between gap-2 pb-4 border-b border-slate-800">
+        <h3 class="text-lg sm:text-xl font-extrabold text-white">
+          {isEn ? 'Estimated Annual Savings' : 'Bảng Tính Chi Phí Tiết Kiệm'}
+        </h3>
+        <span id="selectedToolCount" class="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-xs font-mono font-bold">
+          5 {isEn ? 'tools' : 'tool'}
+        </span>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div class="p-4 rounded-2xl bg-slate-950/80 border border-slate-800">
+          <span class="text-[11px] font-bold uppercase text-slate-400 block">{isEn ? 'Direct Retail Cost' : 'Mua Lẻ Giá Gốc Hãng'}</span>
+          <div id="outRetailMo" class="text-2xl font-black text-rose-400 font-mono mt-1">$77/mo</div>
+          <div id="outRetailYr" class="text-[11px] text-slate-400 font-mono mt-1">$924 / {isEn ? 'year' : 'năm'}</div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-emerald-950/40 border border-emerald-500/40">
+          <span class="text-[11px] font-bold uppercase text-emerald-300 block">{isEn ? 'Est. Aimarket Bundle' : 'Ước Tính Tại Aimarket'}</span>
+          <div id="outOptMo" class="text-2xl font-black text-emerald-400 font-mono mt-1">~$23/mo</div>
+          <div id="outOptYr" class="text-[11px] text-emerald-200/80 font-mono mt-1">~70% {isEn ? 'benchmark' : 'tiết kiệm'}</div>
+        </div>
+      </div>
+
+      <div class="p-5 rounded-2xl bg-slate-950 border border-emerald-500/30 text-center">
+        <span class="text-xs font-bold uppercase tracking-wider text-slate-400 block">
+          {isEn ? 'Estimated Cash Saved Per Year' : 'Tổng Tiền Tiết Kiệm Dự Kiến / Năm'}
+        </span>
+        <div id="outSavedYrUsd" class="text-4xl font-black text-amber-400 font-mono mt-1">$647</div>
+        <div id="outSavedYrVnd" class="text-sm font-bold text-slate-200 font-mono mt-1">≈ 16,500,000 VNĐ / năm</div>
+      </div>
+
+      <div class="space-y-2.5">
+        <button
+          id="copyOrderBtn"
+          type="button"
+          class="w-full py-3.5 px-5 rounded-xl font-extrabold text-sm bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 shadow-lg shadow-emerald-500/20 transition-all cursor-pointer"
+        >
+          {isEn ? 'Copy Stack & Order via 30s Bot (@chatgpsplusbot)' : 'Copy Danh Sách & Đặt Ngay Qua Bot 30s'}
+        </button>
+        <div id="copyToast" class="hidden text-center text-xs font-bold text-emerald-300 bg-emerald-950/80 border border-emerald-500/35 py-2 px-3 rounded-xl"></div>
+        <div class="grid grid-cols-2 gap-2.5 text-center">
+          <a href={`${storeUrl}#catalog`} class="py-2.5 px-3 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors">
+            {isEn ? 'Browse 84+ Store' : 'Mở Kho 84+ Tool'}
+          </a>
+          <a href={botOrderUrl} target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 transition-colors">
+            @chatgpsplusbot ↗
+          </a>
+        </div>
+      </div>
+
+      <p class="text-[11px] text-slate-400 leading-relaxed">
+        {isEn
+          ? 'Note: Savings reflect ~70% average benchmark vs buying standalone monthly USD plans. Check @chatgpsplusbot for exact live inventory, 1-to-1 warranty terms, and multi-month pricing.'
+          : 'Lưu ý: Mức tiết kiệm ~70% là ước tính tham chiếu so với thanh toán lẻ từng tháng bằng thẻ quốc tế. Kiểm tra giá chính xác từng gói (1 tháng / 3 tháng / 1 năm) và chế độ bảo hành 1 đổi 1 trực tiếp trong @chatgpsplusbot.'}
+      </p>
+    </div>
+  </div>
+
+  <!-- MODULE 2: MMO INFRASTRUCTURE SIZING PLANNER -->
+  <div class="mt-8 rounded-3xl bg-slate-900/80 border border-slate-800 p-5 sm:p-8 shadow-2xl">
+    <div class="pb-5 mb-6 border-b border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-cyan-400">
+          <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+          {isEn ? 'MODULE 02 • MMO INFRASTRUCTURE PLANNER' : 'MÔ-ĐUN 02 • QUY HOẠCH HẠ TẦNG NUÔI ACC'}
+        </span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1">
+          {isEn ? 'Proxy IPv4 & GPM Antidetect Architecture Calculator' : 'Bộ Tính Proxy IPv4 Sạch, Profile GPM Login & Cấu Hình VPS'}
+        </h2>
+      </div>
+      <a href={supportUrl} target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-cyan-500/15 border border-cyan-500/35 text-cyan-300 text-xs font-extrabold hover:bg-cyan-500/25 transition-colors">
+        {isEn ? 'Get Free GPM Key (@willrichus) ↗' : 'Nhận Key GPM Free (@willrichus) ↗'}
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+      <div class="lg:col-span-5 space-y-4">
+        <div>
+          <label for="mmoPlatform" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
+            {isEn ? 'Target Platform' : 'Nền Tảng Đang Vận Hành'}
+          </label>
+          <select id="mmoPlatform" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm font-bold focus:border-cyan-400 focus:outline-none">
+            <option value="fb">{isEn ? 'Facebook Ads / Business Manager / Via' : 'Facebook Ads / Via / BM Cứng'}</option>
+            <option value="tiktok">{isEn ? 'TikTok Shop / Global Creator' : 'TikTok Shop / Creator Global'}</option>
+            <option value="x">{isEn ? 'X (Twitter) Blue / Airdrop Automation' : 'X Blue / Săn Airdrop Tự Động'}</option>
+            <option value="tg">{isEn ? 'Telegram / Social Seeding' : 'Telegram / Seeding Đa Kênh'}</option>
+          </select>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs font-bold mb-1.5">
+            <span class="text-slate-400">{isEn ? 'Target Number of Accounts' : 'Số Lượng Tài Khoản Cần Nuôi'}</span>
+            <span id="mmoAccCountVal" class="text-cyan-400 font-mono text-sm">50 accs</span>
+          </div>
+          <input id="mmoAccCount" type="range" min="10" max="500" step="10" value="50" class="w-full accent-cyan-400 cursor-pointer" />
+          <div class="flex justify-between text-[10px] text-slate-500 font-mono mt-0.5">
+            <span>10</span><span>100</span><span>250</span><span>500</span>
+          </div>
+        </div>
+
+        <div>
+          <span class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
+            {isEn ? 'Proxy Isolation Strictness' : 'Chế Độ Cách Ly IP'}
+          </span>
+          <div class="grid grid-cols-2 gap-2" id="isoButtons">
+            <button type="button" data-iso="1" class="iso-btn py-2.5 px-3 rounded-xl text-xs font-extrabold border bg-cyan-500/20 border-cyan-400 text-cyan-300 cursor-pointer">
+              {isEn ? 'Strict 1 IP : 1 Acc' : 'Chuẩn Cứng 1 IP : 1 Acc'}
+            </button>
+            <button type="button" data-iso="3" class="iso-btn py-2.5 px-3 rounded-xl text-xs font-bold border bg-slate-950 border-slate-700 text-slate-300 hover:border-slate-500 cursor-pointer">
+              {isEn ? 'Balanced 1 IP : 3 Accs' : 'Tiết Kiệm 1 IP : 3 Acc'}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <div class="p-4 rounded-2xl bg-slate-950/85 border border-slate-800">
+          <span class="text-[11px] font-bold uppercase text-slate-400">{isEn ? 'Static IPv4 Proxy Needed' : 'Số Proxy IPv4 Tĩnh Cần Dùng'}</span>
+          <div id="outProxyCount" class="text-2xl sm:text-3xl font-black text-cyan-400 font-mono mt-1">50 IPv4</div>
+          <p id="outProxyType" class="text-[11px] text-slate-400 mt-1.5 leading-relaxed">
+            {isEn ? 'Recommended: Static Residential / ISP Clean IPv4.' : 'Khuyên dùng: Proxy Dân Cư Tĩnh / ISP Sạch quốc gia đích.'}
+          </p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-950/85 border border-slate-800">
+          <span class="text-[11px] font-bold uppercase text-slate-400">{isEn ? 'GPM Antidetect Profiles' : 'Hồ Sơ Antidetect Browser'}</span>
+          <div id="outGpmProfiles" class="text-2xl sm:text-3xl font-black text-emerald-400 font-mono mt-1">50 Profiles</div>
+          <p class="text-[11px] text-slate-400 mt-1.5 leading-relaxed">
+            {isEn ? 'Separate Canvas, WebRTC leak guard & Cookie lock.' : 'Tách riêng Canvas, WebRTC anti-leak và đồng bộ Cookie.'}
+          </p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-950/85 border border-slate-800 sm:col-span-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="text-[11px] font-bold uppercase text-slate-400 block">{isEn ? 'Recommended Server / VPS Spec' : 'Cấu Hình Máy / VPS Windows Đề Xuất'}</span>
+            <strong id="outVpsSpec" class="text-sm sm:text-base font-extrabold text-amber-300 mt-1 block">
+              8 vCPU • 16 GB RAM • NVMe SSD (Windows 10/11)
+            </strong>
+          </div>
+          <a href={botOrderUrl} target="_blank" rel="noopener noreferrer" class="shrink-0 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold text-center transition-colors">
+            {isEn ? 'Order Proxy & VPS ↗' : 'Mua Proxy & VPS 30s ↗'}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline data-is-en={isEn ? '1' : '0'} data-bot-url={botOrderUrl}>
+(function () {
+  const app = document.getElementById('ai-cost-calculator-app');
+  if (!app) return;
+  const sc = document.currentScript;
+  const isEn = sc && sc.getAttribute('data-is-en') === '1';
+  const botUrl = (sc && sc.getAttribute('data-bot-url')) || 'https://t.me/chatgpsplusbot';
+
+  const PRESETS = {
+    creator: ['chatgpt', 'capcut', 'elevenlabs', 'suno', 'canva'],
+    coder: ['cursor', 'claude', 'chatgpt', 'perplexity'],
+    mmo: ['chatgpt', 'capcut', 'canva', 'notion', 'grok'],
+  };
+
+  let seats = 1;
+  let isolationRatio = 1;
+
+  const cards = Array.from(document.querySelectorAll('.tool-card'));
+  const seatsSlider = document.getElementById('seatsSlider');
+  const seatsDisplay = document.getElementById('seatsDisplay');
+  const outCount = document.getElementById('selectedToolCount');
+  const outRetailMo = document.getElementById('outRetailMo');
+  const outRetailYr = document.getElementById('outRetailYr');
+  const outOptMo = document.getElementById('outOptMo');
+  const outOptYr = document.getElementById('outOptYr');
+  const outSavedUsd = document.getElementById('outSavedYrUsd');
+  const outSavedVnd = document.getElementById('outSavedYrVnd');
+  const copyBtn = document.getElementById('copyOrderBtn');
+  const copyToast = document.getElementById('copyToast');
+
+  const mmoPlatform = document.getElementById('mmoPlatform');
+  const mmoAccCount = document.getElementById('mmoAccCount');
+  const mmoAccVal = document.getElementById('mmoAccCountVal');
+  const outProxyCount = document.getElementById('outProxyCount');
+  const outProxyType = document.getElementById('outProxyType');
+  const outGpmProfiles = document.getElementById('outGpmProfiles');
+  const outVpsSpec = document.getElementById('outVpsSpec');
+
+  function syncCardVisual(card, active) {
+    card.setAttribute('aria-pressed', active ? 'true' : 'false');
+    const check = card.querySelector('.tool-check');
+    if (active) {
+      card.className = 'tool-card text-left p-3 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between min-h-[78px] bg-emerald-950/50 border-emerald-400/70 text-white shadow-md shadow-emerald-500/10';
+      if (check) check.className = 'tool-check w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-black bg-emerald-400 text-slate-950';
+    } else {
+      card.className = 'tool-card text-left p-3 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between min-h-[78px] bg-slate-950/70 border-slate-800 text-slate-300 hover:border-slate-600';
+      if (check) check.className = 'tool-check w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-black bg-slate-800 text-slate-500';
+    }
+  }
+
+  function updateStackTotals() {
+    seats = parseInt(seatsSlider.value, 10) || 1;
+    seatsDisplay.textContent = isEn ? `${seats} ${seats > 1 ? 'seats' : 'seat'}` : `${seats} người`;
+
+    let baseMonthly = 0;
+    const pickedNames = [];
+    cards.forEach((c) => {
+      if (c.getAttribute('aria-pressed') === 'true') {
+        baseMonthly += parseFloat(c.getAttribute('data-tool-price') || '0');
+        pickedNames.push(c.getAttribute('data-tool-name') || '');
+      }
+    });
+
+    const retailMo = Math.round(baseMonthly * seats);
+    const retailYr = retailMo * 12;
+    const estOptMo = Math.round(retailMo * 0.30); // ~70% estimated bundle savings
+    const savedYrUsd = Math.max(0, retailYr - estOptMo * 12);
+    const savedYrVnd = savedYrUsd * 25500;
+
+    outCount.textContent = isEn ? `${pickedNames.length} tools` : `${pickedNames.length} tool`;
+    outRetailMo.textContent = `$${retailMo.toLocaleString('en-US')}/mo`;
+    outRetailYr.textContent = `$${retailYr.toLocaleString('en-US')} / ${isEn ? 'year' : 'năm'}`;
+    outOptMo.textContent = `~$${estOptMo.toLocaleString('en-US')}/mo`;
+    outOptYr.textContent = `~$${(estOptMo * 12).toLocaleString('en-US')} / ${isEn ? 'year' : 'năm'}`;
+    outSavedUsd.textContent = `$${savedYrUsd.toLocaleString('en-US')}`;
+    outSavedVnd.textContent = isEn
+      ? `Save ~70% vs standalone USD billing`
+      : `≈ ${savedYrVnd.toLocaleString('en-US')} VNĐ / năm`;
+
+    return { pickedNames, retailMo, savedYrUsd };
+  }
+
+  function updateMmoPlanner() {
+    const plat = mmoPlatform.value || 'fb';
+    const accs = parseInt(mmoAccCount.value, 10) || 50;
+    mmoAccVal.textContent = `${accs} accs`;
+
+    const proxies = Math.max(1, Math.ceil(accs / isolationRatio));
+    outProxyCount.textContent = `${proxies} IPv4`;
+    outGpmProfiles.textContent = `${accs} Profiles`;
+
+    if (plat === 'fb' || plat === 'tiktok') {
+      outProxyType.textContent = isEn
+        ? 'Recommended: Dedicated ISP / Clean Static Residential IPv4 (US/UK/VN matching account geo).'
+        : 'Khuyên dùng: Proxy Dân Cư Tĩnh / ISP Sạch trùng quốc gia Via / TikTok Shop.';
+    } else {
+      outProxyType.textContent = isEn
+        ? 'Recommended: Clean Private IPv4 Proxy with DNS leak block & persistent session lock.'
+        : 'Khuyên dùng: Proxy IPv4 riêng biệt chống trùng dải subnet, bật khóa WebRTC.';
+    }
+
+    if (accs <= 25) {
+      outVpsSpec.textContent = '4 vCPU • 8 GB RAM • NVMe SSD (1–2 threads)';
+    } else if (accs <= 100) {
+      outVpsSpec.textContent = '8 vCPU • 16 GB RAM • NVMe SSD (Windows VPS)';
+    } else if (accs <= 250) {
+      outVpsSpec.textContent = '12–16 vCPU • 32 GB RAM • NVMe RAID (Dedicated Node)';
+    } else {
+      outVpsSpec.textContent = '24+ vCPU • 64 GB RAM • Split 2x Multi-Node Servers';
+    }
+  }
+
+  cards.forEach((c) => {
+    c.addEventListener('click', () => {
+      const next = c.getAttribute('aria-pressed') !== 'true';
+      syncCardVisual(c, next);
+      updateStackTotals();
+    });
+  });
+
+  document.querySelectorAll('.preset-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.getAttribute('data-preset') || 'creator';
+      const setIds = new Set(PRESETS[key] || PRESETS.creator);
+      cards.forEach((c) => syncCardVisual(c, setIds.has(c.getAttribute('data-tool-id'))));
+      document.querySelectorAll('.preset-btn').forEach((b) => {
+        b.className = 'preset-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-slate-800 border border-slate-700 text-slate-300 hover:border-emerald-400 cursor-pointer transition-colors';
+      });
+      btn.className = 'preset-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/25 cursor-pointer transition-colors';
+      updateStackTotals();
+    });
+  });
+
+  seatsSlider.addEventListener('input', updateStackTotals);
+  mmoPlatform.addEventListener('change', updateMmoPlanner);
+  mmoAccCount.addEventListener('input', updateMmoPlanner);
+
+  document.querySelectorAll('.iso-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      isolationRatio = parseInt(btn.getAttribute('data-iso') || '1', 10);
+      document.querySelectorAll('.iso-btn').forEach((b) => {
+        b.className = 'iso-btn py-2.5 px-3 rounded-xl text-xs font-bold border bg-slate-950 border-slate-700 text-slate-300 hover:border-slate-500 cursor-pointer';
+      });
+      btn.className = 'iso-btn py-2.5 px-3 rounded-xl text-xs font-extrabold border bg-cyan-500/20 border-cyan-400 text-cyan-300 cursor-pointer';
+      updateMmoPlanner();
+    });
+  });
+
+  if (copyBtn) {
+    copyBtn.addEventListener('click', () => {
+      const { pickedNames, retailMo, savedYrUsd } = updateStackTotals();
+      const msg = isEn
+        ? `AI Market Stack (${seats} seat(s)): ${pickedNames.join(', ') || 'Custom'} | Retail $${retailMo}/mo -> Est. Annual Savings ~$${savedYrUsd}. Order via ${botUrl}`
+        : `Combo AI Market (${seats} người): ${pickedNames.join(', ') || 'Tùy chọn'} | Giá gốc $${retailMo}/tháng -> Dự kiến tiết kiệm ~$${savedYrUsd}/năm. Đặt tự động tại ${botUrl}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(msg).catch(() => {});
+      }
+      copyToast.textContent = isEn
+        ? 'Stack copied! Opening @chatgpsplusbot in a new tab...'
+        : 'Đã copy danh sách! Đang mở Bot đặt hàng @chatgpsplusbot...';
+      copyToast.classList.remove('hidden');
+      window.open(botUrl, '_blank', 'noopener,noreferrer');
+      setTimeout(() => copyToast.classList.add('hidden'), 4000);
+    });
+  }
+
+  updateStackTotals();
+  updateMmoPlanner();
+})();
+</script>

@@ -1,0 +1,161 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AiMmoCostCalculator from '../components/AiMmoCostCalculator.astro';
+
+const calcJsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    '@id': 'https://aimarket.win/cong-cu-tinh-chi-phi-ai-mmo/#app',
+    name: 'Máy Tính Tiết Kiệm Chi Phí Công Cụ AI & Quy Hoạch Hạ Tầng MMO',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web Browser',
+    browserRequirements: 'Requires JavaScript',
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD'
+    },
+    provider: { '@id': 'https://aimarket.win/#organization' },
+    url: 'https://aimarket.win/cong-cu-tinh-chi-phi-ai-mmo/',
+    description: 'Ước tính chi phí tiết kiệm khi dùng combo ChatGPT Plus, Claude Pro, Cursor Pro, CapCut Pro, ElevenLabs và quy hoạch số Proxy IPv4, profile GPM Login, cấu hình VPS Windows.'
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'Làm sao tiết kiệm ~70% chi phí khi dùng nhiều tài khoản AI cùng lúc?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Thay vì trả lẻ $20/tháng cho từng nền tảng qua thẻ quốc tế, bạn có thể gộp theo gói Team/Agency và chu kỳ 3–12 tháng tại Kho 84+ Tool AI của AIMARKET.WIN qua @chatgpsplusbot (bảo hành 1 đổi 1).'
+        }
+      },
+      {
+        '@type': 'Question',
+        name: 'Nuôi 50 đến 100 nick MMO cần tỷ lệ Proxy IPv4 như thế nào để tránh checkpoint?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Với Facebook Ads, BM hoặc TikTok Shop, mức an toàn nhất là 1 Proxy IPv4 tĩnh sạch : 1 Profile Antidetect GPM Login (khóa WebRTC & Canvas riêng biệt).'
+        }
+      },
+      {
+        '@type': 'Question',
+        name: 'Tôi cần cấu hình VPS Windows bao nhiêu RAM để chạy đồng thời nhiều profile GPM Login?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Mỗi trình duyệt Chromium/GPM mở đồng thời ngốn khoảng 350–500 MB RAM. Đội nhóm dưới 100 nick mở xoay vòng nên dùng Windows VPS tối thiểu 8 vCPU và 16 GB RAM ổ NVMe.'
+        }
+      },
+      {
+        '@type': 'Question',
+        name: 'Mua công cụ AI và Proxy qua Telegram Bot có được bảo hành không?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Mọi tài khoản và key tại @chatgpsplusbot đều giao tự động trong 30 giây, kèm bảo hành 1 đổi 1 suốt thời hạn gói và hỗ trợ kỹ thuật trực tiếp qua @willrichus.'
+        }
+      }
+    ]
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: 'https://aimarket.win/' },
+      { '@type': 'ListItem', position: 2, name: 'Tính Chi Phí AI & Hạ Tầng MMO', item: 'https://aimarket.win/cong-cu-tinh-chi-phi-ai-mmo/' }
+    ]
+  }
+];
+---
+
+<Layout
+  lang="vi"
+  alternateUrl="/en/ai-mmo-cost-calculator/"
+  activeNav="Tính Chi Phí AI"
+  title="Máy Tính Tiết Kiệm Chi Phí AI & Quy Hoạch Proxy MMO | AI Market"
+  description="Ước tính ngay số tiền tiết kiệm mỗi năm khi dùng combo ChatGPT, Claude, Cursor, CapCut và tính chuẩn số Proxy IPv4, profile GPM Login, cấu hình VPS Windows cho team MMO."
+  jsonLd={calcJsonLd}
+>
+  <section class="relative pt-10 pb-4 px-4 sm:px-6 lg:px-8 border-b border-slate-800/70 bg-gradient-to-b from-[#0f172a]/90 to-[#0b0f17]">
+    <div class="max-w-5xl mx-auto text-center">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-4">
+        <span>CÔNG CỤ MIỄN PHÍ 100% • TỐI ƯU NGÂN SÁCH AI &amp; HẠ TẦNG MMO</span>
+      </div>
+      <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight mb-4">
+        Máy Tính <span class="text-emerald-400">Chi Phí Tool AI</span> &amp; Hạ Tầng Proxy MMO
+      </h1>
+      <p class="text-slate-300 text-xs sm:text-base max-w-3xl mx-auto leading-relaxed">
+        Tích chọn các công cụ bạn đang thuê lẻ hàng tháng để biết ngay số tiền tiết kiệm dự kiến mỗi năm, đồng thời tính chính xác số lượng Proxy IPv4 sạch và cấu hình VPS chạy GPM Login mượt mà.
+      </p>
+    </div>
+  </section>
+
+  <AiMmoCostCalculator lang="vi" />
+
+  <!-- Static SEO Reference Section -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+      <div class="rounded-3xl bg-slate-900/60 border border-slate-800 p-6 sm:p-8 space-y-4">
+        <h2 class="text-xl sm:text-2xl font-extrabold text-white">
+          Vì Sao Chi Phí Mua Lẻ AI &amp; Hạ Tầng Đội Nhóm Dễ Vọt Lên Hàng Chục Triệu/Năm?
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          Một Creator hoặc Dev sử dụng bộ cơ bản gồm ChatGPT Plus ($20), Cursor Pro ($20), Claude Pro ($20), ElevenLabs ($22) và CapCut Pro ($10) nếu thanh toán lẻ sẽ tốn $92/tháng (hơn $1,100/năm cho 1 người). Khi nhân lên cho team 5 người, chi phí bản quyền chạm mốc $5,500/năm chưa tính phí chuyển đổi ngoại tệ.
+        </p>
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          Chuẩn hóa qua <a href="/kho-ai-ha-tang-mmo/" class="text-emerald-400 hover:underline font-semibold">Kho 84+ Công Cụ AI Bản Quyền</a> giúp gom trọn gói theo nhu cầu thực tế, thanh toán tự động 30 giây bằng VNĐ qua <a href="https://t.me/chatgpsplusbot" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline font-semibold">@chatgpsplusbot</a> và được bảo hành 1 đổi 1 suốt thời gian sử dụng.
+        </p>
+      </div>
+
+      <div class="rounded-3xl bg-slate-900/60 border border-slate-800 p-6 sm:p-8 space-y-4">
+        <h2 class="text-xl sm:text-2xl font-extrabold text-white">
+          Chuẩn Tham Chiếu Hạ Tầng Antidetect &amp; Proxy IPv4 Cho Team MMO
+        </h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 text-slate-400 uppercase">
+                <th class="py-2.5 pr-4">Quy Mô Tài Khoản</th>
+                <th class="py-2.5 pr-4">Proxy IPv4 Sạch</th>
+                <th class="py-2.5">Cấu Hình Windows / VPS</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800/70 font-mono">
+              <tr><td class="py-2.5 text-white font-bold">10 – 25 accs</td><td class="py-2.5 text-cyan-400">10 – 25 Static IP</td><td class="py-2.5 text-slate-300">4 vCPU • 8 GB RAM</td></tr>
+              <tr><td class="py-2.5 text-white font-bold">50 – 100 accs</td><td class="py-2.5 text-cyan-400">50 – 100 Static IP</td><td class="py-2.5 text-slate-300">8 vCPU • 16 GB RAM</td></tr>
+              <tr><td class="py-2.5 text-white font-bold">150 – 250 accs</td><td class="py-2.5 text-cyan-400">150 – 250 Static IP</td><td class="py-2.5 text-slate-300">16 vCPU • 32 GB RAM</td></tr>
+              <tr><td class="py-2.5 text-white font-bold">300 – 500 accs</td><td class="py-2.5 text-cyan-400">300 – 500 Static IP</td><td class="py-2.5 text-slate-300">2x Nodes 64 GB RAM</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-slate-400">
+          Xem thêm <a href="/huong-dan-ve-ai/" class="text-emerald-400 hover:underline font-semibold">cẩm nang triển khai AI &amp; chống checkpoint GPM Login</a> để cấu hình môi trường tách biệt chuẩn ngay từ ngày đầu.
+        </p>
+      </div>
+    </div>
+
+    <!-- Visible FAQ Block -->
+    <div class="rounded-3xl bg-slate-900/50 border border-slate-800 p-6 sm:p-8">
+      <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-6">Câu Hỏi Thường Gặp Về Chi Phí Tool AI &amp; Hạ Tầng MMO</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs sm:text-sm">
+        <div class="space-y-1.5">
+          <h3 class="font-bold text-emerald-300">Làm sao tiết kiệm ~70% chi phí khi dùng nhiều công cụ AI?</h3>
+          <p class="text-slate-300 leading-relaxed">Chọn các gói bản quyền theo nhóm/năm tại Kho 84+ Tool AI qua @chatgpsplusbot thay vì gia hạn lẻ từng tháng bằng thẻ quốc tế.</p>
+        </div>
+        <div class="space-y-1.5">
+          <h3 class="font-bold text-emerald-300">Nuôi 50–100 nick Facebook/TikTok cần tỷ lệ Proxy như thế nào?</h3>
+          <p class="text-slate-300 leading-relaxed">Khuyến nghị chuẩn 1 Proxy IPv4 tĩnh sạch : 1 Profile GPM Login để cách ly hoàn toàn dấu vân tay trình duyệt và dải IP.</p>
+        </div>
+        <div class="space-y-1.5">
+          <h3 class="font-bold text-emerald-300">Cần VPS cấu hình bao nhiêu RAM để chạy GPM Login mượt?</h3>
+          <p class="text-slate-300 leading-relaxed">Team nuôi từ 50 đến 100 nick nên dùng VPS Windows NVMe từ 8 vCPU / 16 GB RAM trở lên để mở đồng thời nhiều luồng ổn định.</p>
+        </div>
+        <div class="space-y-1.5">
+          <h3 class="font-bold text-emerald-300">Làm sao nhận Key GPM Login miễn phí và bảo hành tài khoản?</h3>
+          <p class="text-slate-300 leading-relaxed">Nhắn trực tiếp admin kỹ thuật <a href="https://t.me/willrichus" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline">@willrichus</a> hoặc đặt tự động trong <a href="https://t.me/chatgpsplusbot" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:underline">@chatgpsplusbot</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
