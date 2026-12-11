@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://tintucnft.com',
+  site: 'https://aimarket.win',
   trailingSlash: 'always',
   output: 'static',
   integrations: [

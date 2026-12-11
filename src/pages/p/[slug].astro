@@ -60,7 +60,7 @@ const alternateUrl = article.alternateSlug
 const emitHreflang = Boolean(article.alternateSlug);
 
 function buildSeoTitle(rawTitle: string, customSeoTitle: string) {
-  const suffix = ' | Tin Tức NFT';
+  const suffix = ' | AI Market';
   const maxCoreLen = 46;
   const source = (customSeoTitle || rawTitle || '').trim();
   if (source.length <= maxCoreLen) return `${source}${suffix}`;
@@ -71,10 +71,10 @@ function buildSeoTitle(rawTitle: string, customSeoTitle: string) {
 }
 
 const pageTitle = buildSeoTitle(article.title, article.seoTitle);
-const canonicalArticleUrl = `https://tintucnft.com/p/${article.slug}/`;
+const canonicalArticleUrl = `https://aimarket.win/p/${article.slug}/`;
 const absoluteImage = article.featuredImage
-  ? (article.featuredImage.startsWith('http') ? article.featuredImage : `https://tintucnft.com${article.featuredImage}`)
-  : 'https://tintucnft.com/banner.jpg';
+  ? (article.featuredImage.startsWith('http') ? article.featuredImage : `https://aimarket.win${article.featuredImage}`)
+  : 'https://aimarket.win/banner.jpg';
 const datePublishedIso = article.date ? `${article.date}T08:00:00+07:00` : new Date().toISOString();
 const dateModifiedIso = article.dateModified ? `${article.dateModified}T08:00:00+07:00` : datePublishedIso;
 
@@ -98,8 +98,8 @@ const articleJsonLd = [
     author: {
       '@type': 'Organization',
       name: 'Mitch Capital Global',
-      alternateName: 'Tin Tức NFT',
-      url: 'https://tintucnft.com/about/#tac-gia',
+      alternateName: 'AI Market',
+      url: 'https://aimarket.win/about/#tac-gia',
       sameAs: [
         'https://t.me/channelmcg',
         'https://t.me/chatgpsplusbot'
@@ -107,11 +107,11 @@ const articleJsonLd = [
     },
     publisher: {
       '@type': 'Organization',
-      '@id': 'https://tintucnft.com/#organization',
-      name: 'Tin Tức NFT',
+      '@id': 'https://aimarket.win/#organization',
+      name: 'AI Market',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://tintucnft.com/banner.jpg'
+        url: 'https://aimarket.win/banner.jpg'
       }
     }
   },
@@ -119,8 +119,8 @@ const articleJsonLd = [
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: 'https://tintucnft.com/' },
-      { '@type': 'ListItem', position: 2, name: categoryLabel, item: `https://tintucnft.com${categoryUrl}` },
+      { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: 'https://aimarket.win/' },
+      { '@type': 'ListItem', position: 2, name: categoryLabel, item: `https://aimarket.win${categoryUrl}` },
       { '@type': 'ListItem', position: 3, name: article.title, item: canonicalArticleUrl }
     ]
   }
@@ -221,7 +221,7 @@ const articleJsonLd = [
         <div class="mt-8 p-6 rounded-2xl bg-slate-900/80 border border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
           <div>
             <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Hồ Sơ Tác Giả &amp; Kiểm Duyệt</span>
-            <h2 class="text-base sm:text-lg font-extrabold text-white mt-1">Mitch Capital Global (TINTUCNFT.COM)</h2>
+            <h2 class="text-base sm:text-lg font-extrabold text-white mt-1">Mitch Capital Global (AIMARKET.WIN)</h2>
             <p class="text-xs text-slate-400 mt-1.5 leading-relaxed max-w-xl">
               Đội ngũ nghiên cứu công cụ AI, hạ tầng Antidetect Browser, Proxy IPv4 và quy trình tự động hóa MMO cho team &amp; doanh nghiệp.
             </p>

@@ -30,8 +30,8 @@ const {
 const isEn = lang === 'en';
 const pageTitle = title || (
   isEn
-    ? 'AI & Tech News 24/7, AI Guides & MMO Infrastructure | Tin Tuc NFT'
-    : 'Hạ Tầng MMO, Kho 84+ Tool AI & Tin Công Nghệ 24/7 | Tin Tức NFT'
+    ? 'AI & Tech News 24/7, AI Guides & MMO Infrastructure | AI Market'
+    : 'Hạ Tầng MMO, Kho 84+ Tool AI & Tin Công Nghệ 24/7 | AI Market'
 );
 const pageDescription = description || (
   isEn
@@ -39,7 +39,7 @@ const pageDescription = description || (
     : 'Cổng thông tin chuyên sâu về AI & Hạ tầng MMO bởi Mitch Capital Global: Tin tức AI 24/7, hướng dẫn tự động hóa và Kho 84+ tài khoản AI/MMO bản quyền tự động 30 giây.'
 );
 
-const siteBase = (Astro.site?.toString() || 'https://tintucnft.com').replace(/\/$/, '');
+const siteBase = (Astro.site?.toString() || 'https://aimarket.win').replace(/\/$/, '');
 const rawPath = Astro.url.pathname || '/';
 const canonicalPath = rawPath === '/' ? '/' : (rawPath.endsWith('/') ? rawPath : `${rawPath}/`);
 const canonicalURL = `${siteBase}${canonicalPath}`;
@@ -97,7 +97,7 @@ const navItems = isEn
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content={ogType} />
     <meta property="og:locale" content={isEn ? 'en_US' : 'vi_VN'} />
-    <meta property="og:site_name" content="Tin Tức NFT" />
+    <meta property="og:site_name" content="AI Market" />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDescription} />
@@ -167,9 +167,9 @@ const navItems = isEn
         <!-- Top bar -->
         <div class="relative flex items-center justify-between gap-1 sm:gap-2 py-2.5 sm:py-3 border-b border-slate-800/60 min-h-[52px]">
           <div class="flex items-center shrink-0">
-            <a href={isEn ? '/en/' : '/'} aria-label={isEn ? 'Tin Tuc NFT English Home' : 'Trang chủ Tin Tức NFT'} class="inline-flex items-center min-h-[36px] group">
+            <a href={isEn ? '/en/' : '/'} aria-label={isEn ? 'AI Market English Home' : 'Trang chủ AI Market'} class="inline-flex items-center min-h-[36px] group">
               <span class="text-[10px] sm:text-[11px] font-bold tracking-wide sm:tracking-wider text-emerald-400 bg-emerald-950/60 border border-emerald-800/60 px-2 sm:px-2.5 py-1.5 rounded uppercase">
-                TINTUCNFT.COM
+                AIMARKET.WIN
               </span>
             </a>
           </div>
@@ -281,7 +281,7 @@ const navItems = isEn
       <div class="max-w-7xl mx-auto px-4 sm:px-6">
         <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
           <div class="space-y-3">
-            <p class="text-white font-bold text-base">TINTUCNFT.COM</p>
+            <p class="text-white font-bold text-base">AIMARKET.WIN</p>
             <p class="text-slate-400 text-xs leading-relaxed">
               {isEn
                 ? 'Dedicated AI breakthroughs, automation tutorials, clean static proxies, and turnkey 84+ digital AI/MMO licenses operating 24/7.'
@@ -342,9 +342,9 @@ const navItems = isEn
           <p class="text-[11px] text-slate-500 max-w-4xl mx-auto leading-relaxed">
             {isEn
               ? 'Editorial & tool comparisons are based on transparent pricing and real deployment latency benchmarks. Some software and infrastructure links are partner referrals.'
-              : 'Mọi hướng dẫn ứng dụng AI, so sánh công cụ và bảng giá hạ tầng MMO trên TINTUCNFT.COM do Mitch Capital Global kiểm duyệt minh bạch theo chi phí & hiệu năng thực tế.'}
+              : 'Mọi hướng dẫn ứng dụng AI, so sánh công cụ và bảng giá hạ tầng MMO trên AIMARKET.WIN do Mitch Capital Global kiểm duyệt minh bạch theo chi phí & hiệu năng thực tế.'}
           </p>
-          <p>© 2026 TINTUCNFT.COM • Mitch Capital Global. All Rights Reserved.</p>
+          <p>© 2026 AIMARKET.WIN • Mitch Capital Global. All Rights Reserved.</p>
         </div>
       </div>
     </footer>

@@ -37,7 +37,7 @@ const NOTION_HEADERS = {
   'Content-Type': 'application/json'
 };
 
-// Categories owned strictly by tintucnft.com
+// Categories owned strictly by aimarket.win
 export const PORTAL_CATEGORIES = new Set([
   'Thị Trường và AI 247',
   'Hướng Dẫn Về AI'
@@ -361,7 +361,7 @@ async function fetchAllPublishedArticlesOnce() {
 
   const viCount = articles.filter((a) => a.language === 'VI' || a.language === 'BOTH').length;
   const enCount = articles.filter((a) => a.language === 'EN' || a.language === 'BOTH').length;
-  console.log(`[Notion Cache] Loaded ${articles.length} tintucnft articles (VI=${viCount}, EN=${enCount}); indexed ${crossPortalSlugMap.size} cross-portal routes.`);
+  console.log(`[Notion Cache] Loaded ${articles.length} aimarket.win articles (VI=${viCount}, EN=${enCount}); indexed ${crossPortalSlugMap.size} cross-portal routes.`);
   return articles;
 }
 
@@ -463,7 +463,7 @@ function normalizeHref(rawHref, lang = 'VI') {
   }
 
   let pathOnly = null;
-  const domainMatch = href.match(/^https?:\/\/(?:www\.)?(tintucnft\.com|smarttrader\.vip)(\/[^?#]*)?([?#].*)?$/i);
+  const domainMatch = href.match(/^https?:\/\/(?:www\.)?(aimarket\.win|tintucnft\.com|smarttrader\.vip)(\/[^?#]*)?([?#].*)?$/i);
   if (domainMatch) {
     pathOnly = (domainMatch[2] || '/').replace(/\/+$/, '') || '/';
   } else if (href.startsWith('/')) {
@@ -489,7 +489,7 @@ function normalizeHref(rawHref, lang = 'VI') {
     if (pLow === '/financial-news') return 'https://smarttrader.vip/financial-news/';
     if (pLow === '/vi/tin-tuc-thi-truong-tai-chinh') return 'https://smarttrader.vip/vi/tin-tuc-thi-truong-tai-chinh/';
 
-    // AI & MMO Store canonical bilingual routes on tintucnft.com
+    // AI & MMO Store canonical bilingual routes on aimarket.win
     if (pLow === '/mmo-infrastructure' || pLow === '/en/mmo-infrastructure') {
       return isEn ? '/en/mmo-infrastructure/' : '/kho-ai-ha-tang-mmo/';
     }
@@ -537,8 +537,8 @@ function normalizeHref(rawHref, lang = 'VI') {
       }
     }
 
-    // Other internal links on tintucnft.com
-    if (!href.startsWith('http') || href.includes('tintucnft.com')) {
+    // Other internal links on aimarket.win (also rewrite legacy tintucnft.com links)
+    if (!href.startsWith('http') || href.includes('aimarket.win') || href.includes('tintucnft.com')) {
       return pathOnly === '/' ? '/' : `${pathOnly}/`;
     }
   }
@@ -556,9 +556,9 @@ export function renderRichText(richTextArray, options = {}) {
     if (t.annotations?.code) text = `<code class="bg-slate-800 text-emerald-400 px-1 py-0.5 rounded text-xs font-mono">${text}</code>`;
     if (t.href) {
       const cleanHref = normalizeHref(t.href, lang);
-      const isInternal = cleanHref.startsWith('/') || cleanHref.startsWith('https://tintucnft.com/');
+      const isInternal = cleanHref.startsWith('/') || cleanHref.startsWith('https://aimarket.win/') || cleanHref.startsWith('https://tintucnft.com/');
       if (isInternal) {
-        const relHref = cleanHref.replace(/^https:\/\/tintucnft\.com/, '');
+        const relHref = cleanHref.replace(/^https:\/\/(?:aimarket\.win|tintucnft\.com)/, '');
         text = `<a href="${relHref}" class="text-emerald-400 underline hover:text-emerald-300 transition-colors">${text}</a>`;
       } else {
         text = `<a href="${cleanHref}" target="_blank" rel="noopener noreferrer" class="text-emerald-400 underline hover:text-emerald-300 transition-colors">${text}</a>`;
