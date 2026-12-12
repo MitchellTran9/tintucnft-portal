@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import ArticleCroAiMmo from '../../components/ArticleCroAiMmo.astro';
+import AiStoreTerminalSidebar from '../../components/AiStoreTerminalSidebar.astro';
 import {
   getPublishedArticles,
   getArticleBySlug,
@@ -285,46 +286,7 @@ const articleJsonLd = [
       </article>
 
       <!-- PURE AI & MMO SIDEBAR -->
-      <aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
-        <div class="banner-card-emerald p-6 rounded-3xl">
-          <div class="flex items-center justify-between mb-4">
-            <span class="banner-badge-emerald px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider">⚡ TOP SẢN PHẨM</span>
-            <span class="text-xs text-emerald-600 dark:text-emerald-400 font-extrabold">84+ Tools</span>
-          </div>
-          <h2 class="banner-title text-lg font-extrabold mb-2">Kho MMO &amp; 84+ Tool AI 2026</h2>
-          <p class="banner-desc text-xs leading-relaxed mb-5">
-            ChatGPT Plus, Claude Pro, Cursor AI, Proxy IPv4 sạch và GPM-Login giá tối ưu, nhận tự động 24/7 qua Bot trong 30 giây.
-          </p>
-          <div class="space-y-2.5">
-            <a href="https://t.me/chatgpsplusbot" target="_blank" rel="noopener noreferrer" class="banner-cta-primary-emerald w-full py-3 px-4 rounded-xl font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2">
-              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="10" rx="3"/><path d="M12 8V4m-3 9h.01M15 13h.01"/></svg>
-              <span>MUA QUA BOT (@chatgpsplusbot)</span>
-            </a>
-            <a href="/kho-ai-ha-tang-mmo/" class="banner-cta-secondary w-full py-2 px-4 rounded-xl text-xs text-center block font-bold">
-              Xem Kho 84+ Sản Phẩm →
-            </a>
-          </div>
-        </div>
-
-        <div class="banner-card-cyan p-6 rounded-3xl">
-          <div class="flex items-center justify-between mb-4">
-            <span class="banner-badge-cyan px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider">💬 HỖ TRỢ 1-1</span>
-            <span class="text-xs text-cyan-600 dark:text-cyan-400 font-extrabold">24/7 Desk</span>
-          </div>
-          <h2 class="banner-title text-lg font-extrabold mb-2">Tư Vấn Hạ Tầng MMO &amp; Agency</h2>
-          <p class="banner-desc text-xs leading-relaxed mb-5">
-            Hỗ trợ báo giá số lượng cho team, bảo hành 1-1 nhanh chóng qua Telegram Admin.
-          </p>
-          <div class="space-y-2.5">
-            <a href="https://t.me/willrichus" target="_blank" rel="noopener noreferrer" class="banner-cta-primary-cyan w-full py-3 px-4 rounded-xl font-extrabold text-xs uppercase tracking-wider flex items-center justify-center">
-              INBOX ADMIN (@willrichus)
-            </a>
-            <a href="/cong-cu-tinh-chi-phi-ai-mmo/" class="banner-cta-secondary w-full py-2 px-4 rounded-xl text-xs text-center block font-bold">
-              🧮 Máy Tính Tiết Kiệm Chi Phí AI →
-            </a>
-          </div>
-        </div>
-      </aside>
+      <AiStoreTerminalSidebar lang="vi" />
     </div>
   </div>
 </Layout>

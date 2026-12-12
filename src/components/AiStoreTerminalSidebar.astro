@@ -1,0 +1,232 @@
+---
+interface Props {
+  lang?: 'vi' | 'en';
+}
+
+const { lang = 'vi' } = Astro.props;
+const isEn = lang === 'en';
+
+const storeUrl = isEn ? '/en/mmo-infrastructure/' : '/kho-ai-ha-tang-mmo/';
+const calcUrl = isEn ? '/en/ai-mmo-cost-calculator/' : '/cong-cu-tinh-chi-phi-ai-mmo/';
+const botBaseUrl = 'https://t.me/chatgpsplusbot';
+
+const topTools = [
+  { name: 'ChatGPT Plus / Team', retail: '$20', cmd: 'chatgpt' },
+  { name: 'Claude Pro (Sonnet/Opus)', retail: '$20', cmd: 'claude' },
+  { name: 'Cursor Pro AI IDE', retail: '$20', cmd: 'cursor' },
+  { name: 'CapCut Pro + ElevenLabs', retail: '$32', cmd: 'capcut' },
+];
+---
+
+<aside
+  data-sidebar-kind="aimarket-terminal"
+  aria-label={isEn ? '84+ AI Store & Cost Estimator' : 'Bảng giá Kho 84+ Tool AI & Ước tính chi phí'}
+  class="lg:col-span-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-5 lg:sticky lg:top-24"
+>
+  <!-- WIDGET 1: LIVE PRICE-COMPARE TERMINAL -->
+  <section data-widget="ai-price-tape" class="terminal-widget p-6 flex flex-col justify-between">
+    <div>
+      <div class="flex items-center justify-between gap-2 text-[11px] font-mono tabular-nums text-slate-400 mb-3">
+        <span class="inline-flex items-center gap-2 font-semibold tracking-wide text-slate-300">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
+          <span>AUTO-BOT 24/7 · 84+ TOOLS</span>
+        </span>
+        <span>~30s</span>
+      </div>
+
+      <h2 class="text-lg font-bold text-white tracking-tight leading-snug">
+        {isEn ? 'Licensed AI & MMO Store' : 'Kho Bản Quyền AI & MMO'}
+      </h2>
+      <p class="text-[13px] text-slate-400 leading-relaxed mt-1 mb-4">
+        {isEn
+          ? 'Select any tool to activate instantly on Telegram with 1-to-1 warranty.'
+          : 'Chọn nhanh công cụ để nhận tài khoản sau 30 giây, bảo hành 1 đổi 1.'}
+      </p>
+
+      <!-- Recessed Price-Compare Screen -->
+      <div class="terminal-panel divide-y terminal-divider overflow-hidden mb-4" data-visual>
+        {topTools.map((item) => (
+          <a
+            href={`${botBaseUrl}?start=buy_${item.cmd}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="terminal-row-hover px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs group block"
+          >
+            <span class="font-semibold text-white group-hover:text-emerald-400 transition-colors truncate">
+              {item.name}
+            </span>
+            <span class="font-mono tabular-nums shrink-0 flex items-center gap-2">
+              <span class="text-[11px] text-slate-500 line-through">{item.retail}</span>
+              <span class="text-[11px] font-bold text-emerald-400">
+                {isEn ? '~70% off* ↗' : '-70%* ↗'}
+              </span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <div>
+      <a
+        href={storeUrl}
+        class="terminal-btn-primary w-full py-2.5 px-4 rounded-xl text-[13px] flex items-center justify-between group"
+      >
+        <span>{isEn ? 'Browse all 84+ tools & proxies' : 'Xem trọn bộ kho 84+ công cụ'}</span>
+        <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
+      </a>
+
+      <div class="mt-3 pt-2.5 border-t terminal-divider flex items-center justify-between gap-2 text-[11.5px] text-slate-400">
+        <span>{isEn ? 'Instant 30s checkout' : 'Mua tự động 24/7'}</span>
+        <a
+          href={botBaseUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-white transition-colors font-mono text-[11px]"
+        >
+          @chatgpsplusbot ↗
+        </a>
+      </div>
+      <p class="text-[10.5px] text-slate-500 mt-1.5 leading-snug">
+        {isEn
+          ? '*Reference savings vs solo monthly USD plans; see live prices in Bot.'
+          : '*Mức tiết kiệm tham chiếu so với mua lẻ USD; xem giá thực tế trong Bot.'}
+      </p>
+    </div>
+  </section>
+
+  <!-- WIDGET 2: INTERACTIVE QUICK STACK & PROXY ESTIMATOR -->
+  <section data-widget="ai-quick-calc" class="terminal-widget p-6 flex flex-col justify-between" data-mini-calc-root>
+    <div>
+      <div class="flex items-center justify-between gap-2 text-[11px] font-mono tabular-nums text-slate-400 mb-3">
+        <span class="inline-flex items-center gap-2 font-semibold tracking-wide text-slate-300">
+          <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0"></span>
+          <span>{isEn ? 'STACK & PROXY ESTIMATOR' : 'ƯỚC TÍNH CHI PHÍ & HẠ TẦNG'}</span>
+        </span>
+        <span>{isEn ? '1-on-1 Desk' : 'Hỗ trợ 1-1'}</span>
+      </div>
+
+      <h2 class="text-lg font-bold text-white tracking-tight leading-snug">
+        {isEn ? 'Preview Annual Savings' : 'Tính Nhanh Ngân Sách Năm'}
+      </h2>
+      <p class="text-[13px] text-slate-400 leading-relaxed mt-1 mb-4">
+        {isEn
+          ? 'Switch workflow profile to inspect annual reference savings.'
+          : 'Chuyển cấu hình làm việc để xem mức chi phí tiết kiệm dự kiến.'}
+      </p>
+
+      <!-- Recessed Interactive Switcher Screen -->
+      <div class="terminal-panel p-3 mb-4" data-visual>
+        <div class="grid grid-cols-3 gap-1 mb-3 font-mono text-[11px]" role="tablist" aria-label={isEn ? 'Workflow preset' : 'Nhóm nhu cầu'}>
+          <button
+            type="button"
+            data-mcalc-tab="solo"
+            class="terminal-tab is-active py-1.5 px-2 rounded-lg font-bold cursor-pointer text-center"
+          >
+            Solo AI
+          </button>
+          <button
+            type="button"
+            data-mcalc-tab="creator"
+            class="terminal-tab py-1.5 px-2 rounded-lg font-semibold cursor-pointer text-center"
+          >
+            Creator
+          </button>
+          <button
+            type="button"
+            data-mcalc-tab="mmo"
+            class="terminal-tab py-1.5 px-2 rounded-lg font-semibold cursor-pointer text-center"
+          >
+            Team MMO
+          </button>
+        </div>
+
+        <div class="px-1 pt-1 space-y-2">
+          <div class="text-xs text-slate-300 font-medium leading-snug" data-mcalc-stack>
+            ChatGPT Plus + Claude Pro + Cursor
+          </div>
+          <div class="pt-2 border-t terminal-divider flex items-baseline justify-between gap-2 font-mono tabular-nums">
+            <div>
+              <span class="text-[10px] uppercase tracking-wider text-slate-500 block">
+                {isEn ? 'Retail / yr' : 'Giá hãng / năm'}
+              </span>
+              <span class="text-xs text-slate-400 line-through" data-mcalc-retail>$720/yr</span>
+            </div>
+            <div class="text-right">
+              <span class="text-[10px] uppercase tracking-wider text-slate-500 block">
+                {isEn ? 'Est. Saved' : 'Tiết kiệm ước tính'}
+              </span>
+              <span class="text-sm font-bold text-emerald-400" data-mcalc-saved>
+                {isEn ? '~$500 / yr' : '~12,7tr / năm'}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <a
+        href={calcUrl}
+        class="terminal-btn-primary w-full py-2.5 px-4 rounded-xl text-[13px] flex items-center justify-between group"
+      >
+        <span>{isEn ? 'Customize your tool & proxy stack' : 'Tự chọn tool & tính số Proxy'}</span>
+        <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
+      </a>
+
+      <div class="mt-3 pt-2.5 border-t terminal-divider flex items-center justify-between gap-2 text-[11.5px] text-slate-400">
+        <span>{isEn ? 'Free GPM Login trial key' : 'Tặng Key GPM Login thử'}</span>
+        <a
+          href="https://t.me/willrichus"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-white transition-colors font-mono text-[11px]"
+        >
+          @willrichus ↗
+        </a>
+      </div>
+    </div>
+  </section>
+</aside>
+
+<script is:inline define:vars={{ isEn }}>
+  (function initAiMiniCalculators() {
+    const presets = {
+      solo: {
+        stack: 'ChatGPT Plus + Claude Pro + Cursor',
+        retail: isEn ? '$720 / yr' : '$720 / năm',
+        saved: isEn ? '~$500 / yr' : '~12,7tr / năm',
+      },
+      creator: {
+        stack: 'CapCut Pro + ElevenLabs + Runway + Suno',
+        retail: isEn ? '$840 / yr' : '$840 / năm',
+        saved: isEn ? '~$585 / yr' : '~14,9tr / năm',
+      },
+      mmo: {
+        stack: isEn
+          ? '5 AI seats + 50 clean IPv4 proxies + GPM'
+          : '5 ghế AI + 50 Proxy IPv4 sạch + GPM Login',
+        retail: isEn ? '$2,400+ / yr' : '$2,400+ / năm',
+        saved: isEn ? '~$1,650+ / yr' : '~42tr+ / năm',
+      },
+    };
+
+    document.querySelectorAll('[data-mini-calc-root]').forEach((root) => {
+      const tabs = root.querySelectorAll('[data-mcalc-tab]');
+      const stackEl = root.querySelector('[data-mcalc-stack]');
+      const retailEl = root.querySelector('[data-mcalc-retail]');
+      const savedEl = root.querySelector('[data-mcalc-saved]');
+
+      tabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-mcalc-tab') || 'solo';
+          const info = presets[key] || presets.solo;
+          tabs.forEach((t) => t.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          if (stackEl) stackEl.textContent = info.stack;
+          if (retailEl) retailEl.textContent = info.retail;
+          if (savedEl) savedEl.textContent = info.saved;
+        });
+      });
+    });
+  })();
+</script>
