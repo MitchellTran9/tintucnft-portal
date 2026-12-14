@@ -1,7 +1,11 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import AiStoreTerminalSidebar from '../components/AiStoreTerminalSidebar.astro';
+import AdSlot from '../components/AdSlot.astro';
 import { getPublishedArticles, getCategoryUrl, getCategoryLabel } from '../lib/notion.js';
+import { getSponsoredSpotlightItems } from '../data/adInventory.js';
+
+const sponsoredItems = getSponsoredSpotlightItems('vi');
 
 const allArticles = await getPublishedArticles(null, 'VI');
 const heroArticle = allArticles[0] || null;
@@ -28,6 +32,7 @@ const homeJsonLd = [
       url: 'https://aimarket.win/banner.jpg'
     },
     sameAs: [
+      'https://t.me/aihub2027',
       'https://t.me/willrichus',
       'https://t.me/chatgpsplusbot'
     ]
@@ -168,7 +173,7 @@ const homeJsonLd = [
       </div>
 
       <!-- RIGHT SIDEBAR (100% AI & MMO STORE) -->
-      <AiStoreTerminalSidebar lang="vi" />
+      <AiStoreTerminalSidebar lang="vi" mode="home" />
     </div>
   </section>
 
@@ -210,6 +215,9 @@ const homeJsonLd = [
     </div>
   </section>
 
+  <!-- BETWEEN-SECTION HORIZONTAL AD STRIP (1200x90) -->
+  <AdSlot placement="home-mid-strip" lang="vi" campaignId="home-mid-community" />
+
   <!-- SECTION 3: HƯỚNG DẪN VỀ AI & HẠ TẦNG MMO -->
   <section class="max-w-7xl mx-auto px-4 sm:px-6 py-10 border-t border-slate-800/80">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
@@ -222,7 +230,7 @@ const homeJsonLd = [
       </a>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
       {guideArticles.map((art) => (
         <article class="p-4 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-emerald-500/40 transition-all flex flex-col justify-between group">
           <div>
@@ -246,23 +254,60 @@ const homeJsonLd = [
         </article>
       ))}
     </div>
+  </section>
 
-    <!-- Bottom Conversion Banner (Kho 84+ Tool AI) -->
-    <div class="banner-card-lead p-6 sm:p-8 rounded-3xl flex flex-col md:flex-row items-center justify-between gap-6">
-      <div>
-        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">HẠ TẦNG ĐA TÀI KHOẢN &amp; TOOL AI</span>
-        <h3 class="banner-title text-xl font-extrabold mt-1">🎁 Nâng Cấp Toàn Bộ Tool AI &amp; Proxy IPv4 Giá Tối Ưu Tại Kho MMO</h3>
-        <p class="banner-desc text-xs sm:text-sm mt-1">
-          Giao dịch hoàn toàn tự động 24/7 trong ~30 giây qua Telegram Bot @chatgpsplusbot với chính sách bảo hành 1-1 minh bạch.
-        </p>
+  <!-- NATIVE SPONSORED SPOTLIGHT BAND (BITCOIN.COM STYLE) -->
+  <section class="ed-sponsored-band py-10 mt-2" aria-label="Tài nguyên đối tác & giải pháp nổi bật">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+        <div class="flex flex-wrap items-center gap-3">
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
+            Hệ Sinh Thái Công Cụ &amp; Cộng Đồng
+          </h2>
+          <span class="ed-sponsored-pill px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider">
+            Được tài trợ
+          </span>
+        </div>
+        <a href="/kho-ai-ha-tang-mmo/" class="text-xs font-bold text-emerald-400 hover:underline">
+          Xem toàn bộ 84+ công cụ →
+        </a>
       </div>
-      <div class="flex flex-wrap gap-3 shrink-0">
-        <a href="/kho-ai-ha-tang-mmo/" class="banner-cta-primary-emerald px-6 py-3 rounded-xl font-extrabold text-xs uppercase tracking-wider">
-          Mở Kho 84+ Công Cụ
-        </a>
-        <a href="https://t.me/chatgpsplusbot" target="_blank" rel="noopener noreferrer" class="banner-cta-secondary px-5 py-3 rounded-xl font-bold text-xs">
-          Mua Ngay @chatgpsplusbot →
-        </a>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        {sponsoredItems.map((item) => (
+          <a
+            href={item.href}
+            {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            class="ed-sponsored-card p-4 flex flex-col justify-between group"
+          >
+            <div>
+              <div class="overflow-hidden rounded-xl aspect-video bg-[#0d1117] mb-3.5 border border-slate-800/80 relative">
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  width="960"
+                  height="420"
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                />
+                <span class="ed-ad-badge">{item.tag}</span>
+              </div>
+              <span class="text-[11px] font-mono font-semibold text-emerald-400">
+                {item.sponsor}
+              </span>
+              <h3 class="text-sm sm:text-[15px] font-extrabold text-white group-hover:text-emerald-400 transition-colors leading-snug mt-1 mb-2">
+                {item.title}
+              </h3>
+              <p class="text-xs text-slate-400 leading-relaxed mb-3 line-clamp-2">
+                {item.summary}
+              </p>
+            </div>
+            <span class="pt-2.5 border-t terminal-divider text-xs font-bold text-emerald-400 group-hover:underline">
+              {item.cta}
+            </span>
+          </a>
+        ))}
       </div>
     </div>
   </section>

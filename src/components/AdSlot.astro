@@ -1,0 +1,225 @@
+---
+import { resolveCampaign } from '../data/adInventory.js';
+
+interface Props {
+  placement: 'top-billboard' | 'home-mid-strip' | 'article-mid' | 'sidebar-mrec';
+  lang?: 'vi' | 'en';
+  campaignId?: string;
+  contextText?: string;
+  sticky?: boolean;
+}
+
+const {
+  placement,
+  lang = 'vi',
+  campaignId,
+  contextText = '',
+  sticky = false,
+} = Astro.props;
+
+const isEn = lang === 'en';
+const ad = resolveCampaign({ slot: placement, lang, campaignId, contextText });
+const linkProps = ad.external
+  ? { target: '_blank', rel: 'noopener noreferrer' }
+  : {};
+const accentClass = ad.accent === 'cyan' ? 'ed-ad-eyebrow-cyan' : 'ed-ad-eyebrow-emerald';
+---
+
+{placement === 'top-billboard' ? (
+  <aside
+    data-ad-slot="top-billboard"
+    data-ad-campaign={ad.id}
+    aria-label={isEn ? 'Sponsored promotion' : 'Quảng cáo tài trợ'}
+    class="ed-ad-well"
+  >
+    <div class="max-w-[970px] mx-auto px-3 sm:px-4">
+      <div class="flex items-center justify-between mb-1">
+        <span class="ed-ad-well-label">
+          {isEn ? 'ADVERTISEMENT · AIMARKET.WIN' : 'QUẢNG CÁO · AIMARKET.WIN'}
+        </span>
+      </div>
+
+      <a
+        href={ad.href}
+        {...linkProps}
+        class="ed-ad-unit ed-ad-billboard group block relative overflow-hidden"
+      >
+        <span class="ed-ad-badge" aria-label={isEn ? 'Advertisement' : 'Quảng cáo'}>Ad</span>
+
+        <div class="relative z-10 flex items-center justify-between gap-3 sm:gap-5 px-4 sm:px-6 py-3 sm:py-0 sm:h-[96px]">
+          <div class="min-w-0 max-w-full sm:max-w-[54%]">
+            <p class={`ed-ad-eyebrow ${accentClass}`}>{ad.eyebrow}</p>
+            <p class="ed-ad-title text-[14px] sm:text-[17px] leading-snug truncate">
+              {ad.headline}
+            </p>
+            <p class="ed-ad-sub text-[11px] sm:text-xs truncate mt-0.5">
+              {ad.subline}
+            </p>
+          </div>
+
+          <div class="shrink-0 flex items-center gap-3 relative z-10 sm:pr-10">
+            <span class="ed-ad-cta whitespace-nowrap text-xs sm:text-[13px] px-3.5 sm:px-4 py-2 rounded-lg">
+              {ad.cta} <span aria-hidden="true">→</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="ed-ad-media hidden sm:block" aria-hidden="true">
+          <img
+            src={ad.image}
+            alt=""
+            width="960"
+            height="420"
+            loading="eager"
+            decoding="async"
+            class="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-300"
+          />
+        </div>
+      </a>
+    </div>
+  </aside>
+) : placement === 'home-mid-strip' ? (
+  <aside
+    data-ad-slot="home-mid-strip"
+    data-ad-campaign={ad.id}
+    aria-label={isEn ? 'Sponsored promotion' : 'Quảng cáo tài trợ'}
+    class="max-w-7xl mx-auto px-4 sm:px-6 my-4"
+  >
+    <a
+      href={ad.href}
+      {...linkProps}
+      class="ed-ad-unit ed-ad-strip group block max-w-[1200px] mx-auto relative overflow-hidden"
+    >
+      <span class="ed-ad-badge" aria-label={isEn ? 'Advertisement' : 'Quảng cáo'}>Ad</span>
+
+      <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-4 sm:px-7 py-4 sm:py-0 sm:h-[92px]">
+        <div class="min-w-0 sm:max-w-[56%]">
+          <p class={`ed-ad-eyebrow ${accentClass}`}>{ad.eyebrow}</p>
+          <p class="ed-ad-title text-[15px] sm:text-[18px] leading-snug sm:truncate">
+            {ad.headline}
+          </p>
+          <p class="ed-ad-sub text-xs truncate mt-0.5">
+            {ad.subline}
+          </p>
+        </div>
+
+        <div class="shrink-0 sm:pr-10">
+          <span class="ed-ad-cta inline-flex items-center gap-1.5 whitespace-nowrap text-xs sm:text-[13px] px-4 py-2 rounded-lg">
+            <span>{ad.cta}</span>
+            <span aria-hidden="true">{ad.external ? '↗' : '→'}</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="ed-ad-media ed-ad-media-wide hidden md:block" aria-hidden="true">
+        <img
+          src={ad.image}
+          alt=""
+          width="960"
+          height="420"
+          loading="lazy"
+          decoding="async"
+          class="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-300"
+        />
+      </div>
+    </a>
+  </aside>
+) : placement === 'article-mid' ? (
+  <aside
+    data-ad-slot="article-mid"
+    data-ad-campaign={ad.id}
+    aria-label={isEn ? 'Sponsored promotion' : 'Quảng cáo tài trợ'}
+    class="max-w-[728px] mx-auto my-8"
+  >
+    <a
+      href={ad.href}
+      {...linkProps}
+      class="ed-ad-unit ed-ad-leaderboard group block relative overflow-hidden"
+    >
+      <span class="ed-ad-badge" aria-label={isEn ? 'Advertisement' : 'Quảng cáo'}>Ad</span>
+
+      <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-4 sm:px-6 py-4 sm:py-0 sm:min-h-[92px]">
+        <div class="min-w-0 sm:max-w-[58%] py-2">
+          <p class={`ed-ad-eyebrow ${accentClass}`}>{ad.eyebrow}</p>
+          <p class="ed-ad-title text-[14px] sm:text-[16px] leading-snug">
+            {ad.headline}
+          </p>
+          <p class="ed-ad-sub text-[11px] sm:text-xs leading-snug mt-0.5">
+            {ad.subline}
+          </p>
+        </div>
+
+        <div class="shrink-0 sm:pr-9">
+          <span class="ed-ad-cta inline-flex items-center gap-1.5 whitespace-nowrap text-xs px-3.5 py-2 rounded-lg">
+            <span>{ad.cta}</span>
+            <span aria-hidden="true">{ad.external ? '↗' : '→'}</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="ed-ad-media hidden sm:block" aria-hidden="true">
+        <img
+          src={ad.image}
+          alt=""
+          width="960"
+          height="420"
+          loading="lazy"
+          decoding="async"
+          class="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-300"
+        />
+      </div>
+    </a>
+  </aside>
+) : (
+  <aside
+    data-ad-slot="sidebar-mrec"
+    data-ad-campaign={ad.id}
+    aria-label={isEn ? 'Sponsored promotion' : 'Quảng cáo tài trợ'}
+    class={sticky ? 'lg:sticky lg:top-24' : ''}
+  >
+    <a
+      href={ad.href}
+      {...linkProps}
+      class="ed-ad-unit ed-ad-mrec group grid grid-cols-12 relative overflow-hidden min-h-[250px]"
+    >
+      <span class="ed-ad-badge" aria-label={isEn ? 'Advertisement' : 'Quảng cáo'}>Ad</span>
+
+      <!-- Left Typographic Panel (Bloomberg Businessweek Sidebar Style) -->
+      <div class="col-span-7 p-5 flex flex-col justify-between relative z-10">
+        <div>
+          <p class={`ed-ad-eyebrow ${accentClass}`}>{ad.eyebrow}</p>
+          <p class="ed-ad-title text-[19px] sm:text-[21px] leading-[1.15] tracking-tight mt-1.5">
+            {ad.headline}
+          </p>
+          <p class="ed-ad-sub text-[11.5px] leading-snug mt-2">
+            {ad.subline}
+          </p>
+        </div>
+
+        <div class="pt-4">
+          <span class="ed-ad-cta inline-flex items-center gap-1.5 text-xs px-3.5 py-2 rounded-lg whitespace-nowrap">
+            <span>{ad.cta}</span>
+            <span aria-hidden="true">{ad.external ? '↗' : '→'}</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Right Magazine Cover Artwork -->
+      <div class="col-span-5 relative overflow-hidden bg-[#090d16] min-h-[250px] h-full" aria-hidden="true">
+        <img
+          src={ad.image}
+          alt=""
+          width="640"
+          height="640"
+          loading="lazy"
+          decoding="async"
+          class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-[1.04] transition-transform duration-300"
+        />
+        <div
+          class="absolute inset-0 pointer-events-none"
+          style="background: linear-gradient(90deg, #0d1117 0%, rgba(13,17,23,0.18) 28%, rgba(13,17,23,0) 65%);"
+        ></div>
+      </div>
+    </a>
+  </aside>
+)}

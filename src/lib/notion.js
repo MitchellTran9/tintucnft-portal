@@ -474,6 +474,9 @@ function sanitizeText(rawText) {
     .replace(/Smart Trader VIP\s*(?:&|và|and)\s*Tin Tức NFT/gi, 'AI Market')
     .replace(/https?:\/\/(?:www\.)?tintucnft\.com/gi, 'https://aimarket.win')
     .replace(/\btintucnft\.com\b/gi, 'aimarket.win')
+    .replace(/https?:\/\/t\.me\/channelmcg\/?/gi, 'https://t.me/aihub2027')
+    .replace(/@channelmcg\b/gi, '@aihub2027')
+    .replace(/\bchannelmcg\b/gi, 'aihub2027')
     .replace(/Tin Tức NFT/gi, 'AI Market');
 }
 
@@ -484,6 +487,9 @@ function normalizeHref(rawHref, lang = 'VI') {
 
   if (/^https?:\/\/t\.me\/willrich\/?$/i.test(href)) {
     return 'https://t.me/willrichus';
+  }
+  if (/^https?:\/\/t\.me\/channelmcg\/?$/i.test(href)) {
+    return 'https://t.me/aihub2027';
   }
 
   let pathOnly = null;

@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import AdSlot from '../components/AdSlot.astro';
 
 interface Props {
   title?: string;
@@ -11,6 +12,8 @@ interface Props {
   emitHreflang?: boolean;
   ogType?: string;
   noindex?: boolean;
+  hideTopAd?: boolean;
+  topAdCampaign?: string;
   jsonLd?: Record<string, any> | Record<string, any>[];
 }
 
@@ -24,6 +27,8 @@ const {
   emitHreflang,
   ogType = 'website',
   noindex = false,
+  hideTopAd = false,
+  topAdCampaign,
   jsonLd
 } = Astro.props;
 
@@ -168,6 +173,8 @@ const navItems = isEn
     >
       {isEn ? 'Skip to main content' : 'Chuyển tới nội dung chính'}
     </a>
+
+    {!hideTopAd && <AdSlot placement="top-billboard" lang={lang} campaignId={topAdCampaign} />}
 
     <!-- Pure AI & MMO Header (Mobile-Safe <= 390px) -->
     <header class="border-b border-slate-800/80 bg-[#0b0f17]/95 backdrop-blur-md sticky top-0 z-50 w-full">
@@ -342,6 +349,7 @@ const navItems = isEn
               {isEn ? 'Operated by' : 'Biên tập & vận hành:'} <strong class="text-slate-200">Mitch Capital Global</strong>.
             </p>
             <div class="flex flex-col gap-1.5 text-xs">
+              <a href="https://t.me/aihub2027" target="_blank" rel="noopener noreferrer" class="inline-block py-0.5 text-cyan-400 hover:underline">✈️ {isEn ? 'AI HUB Channel' : 'Kênh Cộng Đồng'} (@aihub2027)</a>
               <a href="https://t.me/chatgpsplusbot" target="_blank" rel="noopener noreferrer" class="inline-block py-0.5 text-emerald-400 hover:underline">🤖 Auto-Bot 24/7 (@chatgpsplusbot)</a>
               <a href="https://t.me/willrichus" target="_blank" rel="noopener noreferrer" class="inline-block py-0.5 text-emerald-400 hover:underline">💬 {isEn ? '24/7 Support' : 'Hỗ Trợ 24/7'} (@willrichus)</a>
               <a href={isEn ? '/en/about/' : '/about/'} class="inline-block py-0.5 text-slate-300 hover:text-emerald-400 transition-colors">{isEn ? 'About Us' : 'Giới Thiệu'}</a>

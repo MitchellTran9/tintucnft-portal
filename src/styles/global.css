@@ -547,6 +547,188 @@ html:not(.dark) .terminal-btn-primary:hover span {
   color: #ffffff !important;
 }
 
+/* ========================================================
+   EDITORIAL DISPLAY AD SYSTEM (BLOOMBERG + BITCOIN.COM STYLE)
+   Placed AFTER light-mode overrides so dark display units
+   never lose contrast when Light Mode is active.
+   ======================================================== */
+.ed-ad-well {
+  background-color: #070a10;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 10px 0 12px;
+}
+html:not(.dark) .ed-ad-well {
+  background-color: #eef1f5 !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+}
+
+.ed-ad-well-label {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #64748b !important;
+}
+
+.ed-ad-unit {
+  background-color: #0d1117 !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 12px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 8px 20px -10px rgba(0, 0, 0, 0.55);
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+  text-decoration: none;
+}
+.ed-ad-unit.ed-ad-mrec {
+  border-radius: 14px;
+}
+.ed-ad-unit:hover {
+  border-color: rgba(255, 255, 255, 0.24) !important;
+  transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 14px 28px -10px rgba(0, 0, 0, 0.65);
+}
+html:not(.dark) .ed-ad-unit {
+  box-shadow: 0 6px 18px -6px rgba(15, 23, 42, 0.18) !important;
+  border-color: rgba(15, 23, 42, 0.16) !important;
+}
+html:not(.dark) .ed-ad-unit:hover {
+  border-color: rgba(15, 23, 42, 0.3) !important;
+  box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.24) !important;
+}
+
+.ed-ad-badge {
+  position: absolute;
+  top: 7px;
+  right: 8px;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 19px;
+  padding: 0 6px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  background-color: rgba(24, 24, 27, 0.84) !important;
+  color: #e2e8f0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  backdrop-filter: blur(4px);
+}
+
+.ed-ad-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+.ed-ad-eyebrow-emerald {
+  color: #34d399 !important;
+}
+.ed-ad-eyebrow-cyan {
+  color: #38bdf8 !important;
+}
+
+.ed-ad-title {
+  color: #ffffff !important;
+  font-weight: 800;
+}
+
+.ed-ad-sub {
+  color: #cbd5e1 !important;
+  font-weight: 500;
+}
+
+.ed-ad-cta {
+  background-color: #ffffff !important;
+  color: #090d16 !important;
+  border: 1px solid #ffffff !important;
+  font-weight: 700;
+  transition: background-color 0.15s ease, transform 0.12s ease;
+}
+.ed-ad-unit:hover .ed-ad-cta {
+  background-color: #e2e8f0 !important;
+  color: #090d16 !important;
+}
+
+.ed-ad-media {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 52%;
+  pointer-events: none;
+  z-index: 1;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.85) 28%, #000000 58%);
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.85) 28%, #000000 58%);
+}
+.ed-ad-media-wide {
+  width: 48%;
+}
+
+/* Bitcoin.com News-style contrasting Sponsored Spotlight band */
+.ed-sponsored-band {
+  background-color: #0f1522;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+html:not(.dark) .ed-sponsored-band {
+  background-color: #f1f5f9 !important;
+  border-top: 1px solid #e2e8f0 !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+}
+
+.ed-sponsored-pill {
+  background-color: rgba(16, 185, 129, 0.14);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+html:not(.dark) .ed-sponsored-pill {
+  background-color: #ffffff !important;
+  color: #047857 !important;
+  border: 1px solid #cbd5e1 !important;
+}
+
+.ed-sponsored-card {
+  background-color: #111622;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 16px;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.ed-sponsored-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+html:not(.dark) .ed-sponsored-card {
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+}
+html:not(.dark) .ed-sponsored-card:hover {
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 10px 20px -8px rgba(15, 23, 42, 0.08) !important;
+}
+
+/* Compact editorial right-rail Latest Briefings card */
+.ed-latest-card {
+  background-color: #111622;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 16px;
+}
+html:not(.dark) .ed-latest-card {
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+}
+html:not(.dark) .terminal-widget .text-white,
+html:not(.dark) .ed-latest-card .text-white,
+html:not(.dark) .ed-sponsored-card .text-white {
+  color: #0f172a !important;
+}
+
 /* Reduced-motion accessibility */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
