@@ -233,7 +233,7 @@ export function isCrossEcosystemTradingBlock(block) {
   }
   const combined = extractBlockTextAndHrefs(block);
   if (!combined) return false;
-  return /myfxbook|12317041|12317050|bot-ea-trading|automated-bot-trading|trading-signal-vip|vip-trading-signals|\bbot\s*ea\b|trading\s+signal\s+vip/i.test(combined);
+  return /myfxbook|12317041|12317050|12367128|bot-ea-trading|automated-bot-trading|trading-signal-vip|vip-trading-signals|\bbot\s*ea\b|trading\s+signal\s+vip/i.test(combined);
 }
 
 export function cleanArticleBlocks(blocks) {
