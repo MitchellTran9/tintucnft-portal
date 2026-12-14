@@ -21,6 +21,7 @@ const isArticle = mode === 'article';
 
 const storeUrl = isEn ? '/en/mmo-infrastructure/' : '/kho-ai-ha-tang-mmo/';
 const botBaseUrl = 'https://t.me/chatgpsplusbot';
+const binanceRefUrl = 'https://www.binance.com/register?ref=I2YXFQRI';
 const articleHrefPrefix = isEn ? '/en/p/' : '/p/';
 
 const topTools = [
@@ -100,6 +101,17 @@ const topTools = [
           class="hover:text-white transition-colors font-mono text-[11px]"
         >
           @chatgpsplusbot ↗
+        </a>
+      </div>
+      <div class="mt-2 pt-2 border-t terminal-divider flex items-center justify-between gap-2 text-[11px] text-slate-400">
+        <span>{isEn ? 'Pay via USDT / Binance Pay' : 'Thanh toán USDT / Binance Pay'}</span>
+        <a
+          href={binanceRefUrl}
+          target="_blank"
+          rel="noopener noreferrer sponsored"
+          class="text-amber-400 hover:underline font-semibold whitespace-nowrap"
+        >
+          {isEn ? 'Create Binance ↗' : 'Tạo acc Binance ↗'}
         </a>
       </div>
       <p class="text-[10.5px] text-slate-500 mt-1.5 leading-snug">

@@ -256,6 +256,9 @@ const homeJsonLd = [
     </div>
   </section>
 
+  <!-- CROSS-NETWORK PARTNER ANIMATED BANNER (SMARTTRADER.VIP) -->
+  <AdSlot placement="partner-cross-promo" lang="vi" campaignId="partner-smarttrader" />
+
   <!-- NATIVE SPONSORED SPOTLIGHT BAND (BITCOIN.COM STYLE) -->
   <section class="ed-sponsored-band py-10 mt-2" aria-label="Tài nguyên đối tác & giải pháp nổi bật">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
@@ -277,7 +280,7 @@ const homeJsonLd = [
         {sponsoredItems.map((item) => (
           <a
             href={item.href}
-            {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            {...(item.external ? { target: '_blank', rel: item.sponsored ? 'noopener noreferrer sponsored' : 'noopener noreferrer' } : {})}
             class="ed-sponsored-card p-4 flex flex-col justify-between group"
           >
             <div>

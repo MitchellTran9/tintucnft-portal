@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import { categories, products } from '../../data/mmoProductsEn.js';
 
 const TELEGRAM_BOT_URL = 'https://t.me/chatgpsplusbot';
+const BINANCE_REF_URL = 'https://www.binance.com/register?ref=I2YXFQRI';
 
 const storeJsonLd = [
   {
@@ -67,9 +68,12 @@ const storeJsonLd = [
           </a>
         </div>
 
-        <div class="mt-4 flex justify-center">
+        <div class="mt-4 flex flex-wrap items-center justify-center gap-2.5">
           <a href="/en/ai-mmo-cost-calculator/" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900/80 border border-slate-700 hover:border-emerald-400 text-xs font-bold text-slate-300 hover:text-emerald-300 transition-colors">
             <span>🧮 Estimate annual AI stack savings &amp; IPv4 proxy footprint →</span>
+          </a>
+          <a href={BINANCE_REF_URL} target="_blank" rel="noopener noreferrer sponsored" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/40 hover:bg-amber-500/20 text-xs font-bold text-amber-400 transition-colors">
+            <span>💳 Pay globally with USDT / Binance Pay · Create Binance Account ↗</span>
           </a>
         </div>
       </div>

@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import { categories, products } from '../data/mmoProducts.js';
 
 const TELEGRAM_BOT_URL = "https://t.me/chatgpsplusbot";
+const BINANCE_REF_URL = "https://www.binance.com/register?ref=I2YXFQRI";
 
 const khoMmoJsonLd = [
   {
@@ -91,9 +92,12 @@ const khoMmoJsonLd = [
           </a>
         </div>
 
-        <div class="mb-5 flex justify-center">
+        <div class="mb-5 flex flex-wrap items-center justify-center gap-2.5">
           <a href="/cong-cu-tinh-chi-phi-ai-mmo/" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900/80 border border-slate-700 hover:border-emerald-400 text-xs font-bold text-slate-300 hover:text-emerald-300 transition-colors">
             <span>🧮 Tính chi phí tiết kiệm AI &amp; số Proxy cần dùng →</span>
+          </a>
+          <a href={BINANCE_REF_URL} target="_blank" rel="noopener noreferrer sponsored" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/40 hover:bg-amber-500/20 text-xs font-bold text-amber-400 transition-colors">
+            <span>💳 Chưa có ví USDT? Tạo tài khoản Binance để mua nhanh trên Bot ↗</span>
           </a>
         </div>
 
@@ -141,8 +145,13 @@ const khoMmoJsonLd = [
 
             <div class="bg-slate-800/50 border border-slate-700/60 p-4 rounded-xl text-left">
               <div class="w-7 h-7 rounded-full bg-cyan-500/20 text-cyan-400 font-bold text-xs flex items-center justify-center mb-2">2</div>
-              <div class="text-xs font-bold text-white mb-1">Bấm Start & Chọn Gói</div>
-              <div class="text-[11px] text-slate-400">Chọn thời hạn (1 tháng, 3 tháng, vĩnh viễn) và quét mã QR chuyển khoản.</div>
+              <div class="text-xs font-bold text-white mb-1">Bấm Start &amp; Thanh Toán</div>
+              <div class="text-[11px] text-slate-400">
+                Chọn gói và thanh toán QR ngân hàng hoặc USDT / Binance Pay.{' '}
+                <a href={BINANCE_REF_URL} target="_blank" rel="noopener noreferrer sponsored" class="text-amber-400 font-semibold hover:underline">
+                  Tạo acc Binance ↗
+                </a>
+              </div>
             </div>
 
             <div class="bg-slate-800/50 border border-slate-700/60 p-4 rounded-xl text-left">

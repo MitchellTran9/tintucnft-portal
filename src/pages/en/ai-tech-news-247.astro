@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import AdSlot from '../../components/AdSlot.astro';
 import { getPublishedArticles } from '../../lib/notion.js';
 
 const articles = await getPublishedArticles('Thị Trường và AI 247', 'EN');
@@ -70,6 +71,10 @@ const categoryJsonLd = [
           </div>
         </article>
       ))}
+    </div>
+
+    <div class="mt-10 -mx-4 sm:-mx-6">
+      <AdSlot placement="partner-cross-promo" lang="en" campaignId="partner-smarttrader" />
     </div>
 
     <div class="banner-card-emerald p-6 sm:p-8 rounded-3xl mt-12 flex flex-col md:flex-row items-center justify-between gap-6">
