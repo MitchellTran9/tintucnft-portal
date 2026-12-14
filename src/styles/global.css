@@ -97,11 +97,13 @@ html:not(.dark) .bg-slate-900\/70:not([class*="banner-"]),
 html:not(.dark) .bg-slate-900\/80:not([class*="banner-"]),
 html:not(.dark) .bg-slate-900\/90:not([class*="banner-"]),
 html:not(.dark) .bg-slate-900\/60:not([class*="banner-"]),
+html:not(.dark) .bg-slate-900\/50:not([class*="banner-"]),
 html:not(.dark) .bg-slate-900:not([class*="banner-"]) {
   background-color: #ffffff !important;
 }
 
 html:not(.dark) .bg-slate-800:not([class*="banner-"]):not(a):not(button),
+html:not(.dark) .bg-slate-800\/90:not([class*="banner-"]):not(a):not(button),
 html:not(.dark) .bg-slate-800\/80:not([class*="banner-"]):not(a):not(button),
 html:not(.dark) .bg-slate-800\/70:not([class*="banner-"]):not(a):not(button),
 html:not(.dark) .bg-slate-800\/50:not([class*="banner-"]):not(a):not(button) {
@@ -117,28 +119,104 @@ html:not(.dark) .border-slate-700\/60:not([class*="banner-"]) {
   border-color: #e2e8f0 !important;
 }
 
-/* 4. Text Contrast (Excluding buttons and colorful badges) */
-html:not(.dark) h1.text-white,
-html:not(.dark) h2.text-white,
-html:not(.dark) h3.text-white,
-html:not(.dark) h4.text-white,
-html:not(.dark) p.text-white,
-html:not(.dark) span.text-white:not([class*="banner-cta"]):not([class*="bg-emerald-"]):not([class*="bg-cyan-"]):not([class*="bg-blue-"]) {
+/* 4. Text Contrast — Comprehensive WCAG AA Light Mode Mapping */
+html:not(.dark) :where(.text-white):not(:is([class*="banner-cta"], [class*="bg-emerald-"], [class*="bg-cyan-"], [class*="bg-blue-"], [class*="bg-amber-"], [class*="ed-ad-"])) {
   color: #0f172a !important;
 }
 
-html:not(.dark) .text-slate-100:not([class*="banner-cta"]),
-html:not(.dark) .text-slate-200:not([class*="banner-cta"]) {
-  color: #1e293b !important;
+html:not(.dark) :where(.text-slate-100, .text-slate-200):not(:is([class*="banner-cta"], [class*="ed-ad-"])) {
+  color: #0f172a !important;
 }
-html:not(.dark) .text-slate-300:not([class*="banner-cta"]) {
+html:not(.dark) :where(.text-slate-300):not(:is([class*="banner-cta"], [class*="ed-ad-"])) {
   color: #334155 !important;
 }
-html:not(.dark) .text-slate-400:not([class*="banner-cta"]) {
-  color: #64748b !important;
+html:not(.dark) :where(.text-slate-400, .text-slate-500):not(:is([class*="banner-cta"], [class*="ed-ad-"])) {
+  color: #475569 !important;
 }
-html:not(.dark) .text-slate-500:not([class*="banner-cta"]) {
-  color: #94a3b8 !important;
+
+/* Accent colors darkened from pastel -300/-400 to readable -700 on light surfaces */
+html:not(.dark) .text-emerald-200,
+html:not(.dark) .text-emerald-200\/80,
+html:not(.dark) .text-emerald-300,
+html:not(.dark) .text-emerald-400 {
+  color: #047857 !important;
+}
+html:not(.dark) .text-teal-300,
+html:not(.dark) .text-teal-400 {
+  color: #0f766e !important;
+}
+html:not(.dark) .text-cyan-300,
+html:not(.dark) .text-cyan-400 {
+  color: #0e7490 !important;
+}
+html:not(.dark) .text-sky-300,
+html:not(.dark) .text-sky-400 {
+  color: #0369a1 !important;
+}
+html:not(.dark) .text-blue-300,
+html:not(.dark) .text-blue-400 {
+  color: #1d4ed8 !important;
+}
+html:not(.dark) .text-indigo-300,
+html:not(.dark) .text-indigo-400 {
+  color: #4338ca !important;
+}
+html:not(.dark) .text-violet-300,
+html:not(.dark) .text-violet-400,
+html:not(.dark) .text-purple-300,
+html:not(.dark) .text-purple-400 {
+  color: #6d28d9 !important;
+}
+html:not(.dark) .text-fuchsia-300,
+html:not(.dark) .text-fuchsia-400,
+html:not(.dark) .text-pink-300,
+html:not(.dark) .text-pink-400 {
+  color: #be185d !important;
+}
+html:not(.dark) .text-rose-300,
+html:not(.dark) .text-rose-400,
+html:not(.dark) .text-red-300,
+html:not(.dark) .text-red-400 {
+  color: #be123c !important;
+}
+html:not(.dark) .text-amber-200,
+html:not(.dark) .text-amber-300,
+html:not(.dark) .text-amber-400,
+html:not(.dark) .text-yellow-300,
+html:not(.dark) .text-yellow-400,
+html:not(.dark) .text-orange-300,
+html:not(.dark) .text-orange-400 {
+  color: #b45309 !important;
+}
+html:not(.dark) .text-lime-300,
+html:not(.dark) .text-lime-400 {
+  color: #4d7c0f !important;
+}
+
+/* Deepen gradient clip text so it stays crisp on white backgrounds */
+html:not(.dark) .bg-clip-text.text-transparent {
+  background-image: linear-gradient(90deg, #047857 0%, #0f766e 50%, #0369a1 100%) !important;
+}
+
+/* Article prose & code readability in Light Mode */
+html:not(.dark) .prose {
+  color: #1e293b !important;
+}
+html:not(.dark) .prose strong {
+  color: #0f172a !important;
+}
+html:not(.dark) .prose pre {
+  background-color: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+html:not(.dark) .prose code {
+  background-color: #e2e8f0 !important;
+  color: #065f46 !important;
+}
+html:not(.dark) .prose pre code {
+  background-color: transparent !important;
+  color: #0f172a !important;
 }
 
 /* 5. Product & Conversion Hub Cards */
@@ -155,14 +233,15 @@ html:not(.dark) a.group.rounded-2xl:hover {
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04) !important;
 }
 
-/* 6. Form Inputs & Search Bar */
-html:not(.dark) input {
+/* 6. Form Inputs, Selects & Search Bar */
+html:not(.dark) input,
+html:not(.dark) select {
   background-color: #ffffff !important;
   border-color: #cbd5e1 !important;
   color: #0f172a !important;
 }
 html:not(.dark) input::placeholder {
-  color: #94a3b8 !important;
+  color: #64748b !important;
 }
 
 /* 7. Footer */
@@ -404,6 +483,7 @@ html:not(.dark) .bg-\[\#0b0f17\]\/90 {
 }
 
 html:not(.dark) .bg-slate-950,
+html:not(.dark) .bg-slate-950\/85,
 html:not(.dark) .bg-slate-950\/80,
 html:not(.dark) .bg-slate-950\/75,
 html:not(.dark) .bg-slate-950\/70 {
@@ -411,11 +491,37 @@ html:not(.dark) .bg-slate-950\/70 {
   border-color: #e2e8f0 !important;
 }
 
+html:not(.dark) .bg-emerald-950\/80,
+html:not(.dark) .bg-emerald-950\/60,
 html:not(.dark) .bg-emerald-950\/50,
 html:not(.dark) .bg-emerald-950\/40 {
   background-color: #ecfdf5 !important;
-  border-color: #10b981 !important;
-  color: #064e3b !important;
+  border-color: #6ee7b7 !important;
+  color: #065f46 !important;
+}
+
+html:not(.dark) .bg-blue-950\/60 {
+  background-color: #eff6ff !important;
+  border-color: #93c5fd !important;
+  color: #1d4ed8 !important;
+}
+
+html:not(.dark) .bg-amber-950\/60,
+html:not(.dark) .bg-amber-950\/20 {
+  background-color: #fffbeb !important;
+  border-color: #fcd34d !important;
+  color: #92400e !important;
+}
+
+html:not(.dark) .border-emerald-800\/80,
+html:not(.dark) .border-emerald-800\/60 {
+  border-color: #6ee7b7 !important;
+}
+html:not(.dark) .border-blue-800\/60 {
+  border-color: #93c5fd !important;
+}
+html:not(.dark) .border-amber-800\/60 {
+  border-color: #fcd34d !important;
 }
 
 html:not(.dark) .product-card a,

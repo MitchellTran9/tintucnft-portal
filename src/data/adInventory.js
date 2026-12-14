@@ -51,7 +51,7 @@ export const AD_CAMPAIGNS = {
     motionPreset: 'store',
     vi: {
       eyebrow: 'KHO 84+ TOOL AI · AUTO-BOT 30S',
-      headline: 'Mua Bản Quyền AI Tiết Kiệm ~70%* Ngay Trên Bot',
+      headline: '84+ Công Cụ AI · Tiết Kiệm ~70%* Trên Bot',
       subline: 'ChatGPT Plus · Claude Pro · Cursor · Thanh toán VNĐ hoặc USDT (Binance Pay)',
       cta: 'Mua qua Bot 30s',
     },
