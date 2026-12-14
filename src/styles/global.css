@@ -196,6 +196,13 @@ html:not(.dark) .text-lime-400 {
 /* Deepen gradient clip text so it stays crisp on white backgrounds */
 html:not(.dark) .bg-clip-text.text-transparent {
   background-image: linear-gradient(90deg, #047857 0%, #0f766e 50%, #0369a1 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+}
+html:not(.dark) .prose h2:not(.bg-clip-text) {
+  color: #0f172a !important;
 }
 
 /* Article prose & code readability in Light Mode */
@@ -750,15 +757,14 @@ html:not(.dark) .ed-ad-unit:hover {
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.03em;
-  background-color: rgba(24, 24, 27, 0.84) !important;
-  color: #e2e8f0 !important;
-  border: 1px solid rgba(255, 255, 255, 0.16) !important;
-  backdrop-filter: blur(4px);
+  background-color: rgba(15, 23, 42, 0.95) !important;
+  color: #f1f5f9 !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
 }
 .ed-ad-badge-gold {
-  background-color: rgba(45, 31, 8, 0.88) !important;
+  background-color: #2b1e07 !important;
   color: #fcd34d !important;
-  border-color: rgba(251, 191, 36, 0.35) !important;
+  border-color: rgba(251, 191, 36, 0.45) !important;
 }
 
 .ed-ad-eyebrow {
@@ -868,7 +874,6 @@ html:not(.dark) .ed-ad-unit:hover {
   display: inline-block;
   flex-shrink: 0;
   animation: edDotPulse 2.2s ease-in-out infinite;
-  will-change: transform, opacity;
 }
 .ed-dot-emerald { background-color: #34d399; }
 .ed-dot-cyan { background-color: #38bdf8; }
@@ -885,7 +890,6 @@ html:not(.dark) .ed-ad-unit:hover {
   pointer-events: none;
   z-index: 0;
   animation: edAmbientDrift 9s ease-in-out infinite;
-  will-change: transform, opacity;
 }
 .ed-ad-unit-cyan .ed-ambient-orb {
   background: radial-gradient(circle, rgba(6, 182, 212, 0.18) 0%, rgba(16, 185, 129, 0.05) 45%, transparent 72%);
@@ -904,7 +908,6 @@ html:not(.dark) .ed-ad-unit:hover {
   pointer-events: none;
   z-index: 15;
   animation: edScanlineSlide 5.5s ease-in-out infinite;
-  will-change: transform, opacity;
 }
 .ed-ad-unit-cyan .ed-scanline-top {
   background: linear-gradient(90deg, transparent 0%, rgba(56, 189, 248, 0.75) 50%, transparent 100%);
@@ -920,7 +923,6 @@ html:not(.dark) .ed-ad-unit:hover {
   background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.7) 50%, transparent 100%);
   pointer-events: none;
   animation: edSheenSweep 4.2s ease-in-out infinite;
-  will-change: transform, opacity;
 }
 .ed-ad-cta:not(.ed-ad-cta-gold) .ed-cta-sheen {
   background: linear-gradient(90deg, transparent 0%, rgba(16, 185, 129, 0.25) 50%, transparent 100%);
@@ -1043,7 +1045,6 @@ html:not(.dark) .ed-ad-unit:hover {
   background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.45) 50%, transparent 100%);
   pointer-events: none;
   animation: edCoverGlint 5.2s ease-in-out infinite;
-  will-change: transform, opacity;
 }
 
 /* Pause animations off-screen for zero idle GPU drain */
