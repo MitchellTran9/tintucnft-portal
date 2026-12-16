@@ -97,6 +97,7 @@ const homeJsonLd = [
                     height="675"
                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     loading="eager"
+                    fetchpriority="high"
                     decoding="async"
                   />
                   <div class="absolute inset-0 bg-gradient-to-t from-slate-950/40 to-transparent"></div>
@@ -289,7 +290,7 @@ const homeJsonLd = [
                   src={item.image}
                   alt={item.title}
                   width="960"
-                  height="420"
+                  height="540"
                   loading="lazy"
                   decoding="async"
                   class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"

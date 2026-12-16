@@ -1,4 +1,19 @@
 ---
+import {
+  BOT_BASE_URL,
+  SUPPORT_URL,
+  COMMUNITY_URL,
+  BINANCE_REF_URL,
+  REF_PRICE_SHORT_VI,
+  REF_PRICE_SHORT_EN,
+  REF_PRICE_MONTH_VI,
+  REF_PRICE_MONTH_EN,
+  buildBotUrl,
+  matchProductFromText,
+} from '../data/botLinks';
+import { products as viProducts } from '../data/mmoProducts';
+import { products as enProducts } from '../data/mmoProductsEn';
+
 interface Props {
   lang?: 'vi' | 'en';
   position: 'mid' | 'end';
@@ -24,11 +39,16 @@ if (/proxy|ipv4|gpm|antidetect|nuôi|nick|via|farm|multi-account|vps|webrtc|tele
 
 const calcUrl = isEn ? '/en/ai-mmo-cost-calculator/' : '/cong-cu-tinh-chi-phi-ai-mmo/';
 const storeUrl = isEn ? '/en/mmo-infrastructure/' : '/kho-ai-ha-tang-mmo/';
-const botOrderUrl = 'https://t.me/chatgpsplusbot';
-const supportUrl = 'https://t.me/willrichus';
+const botOrderUrl = BOT_BASE_URL;
+const supportUrl = SUPPORT_URL;
+const communityUrl = COMMUNITY_URL;
+const binanceRefUrl = BINANCE_REF_URL;
 
-const communityUrl = 'https://t.me/aihub2027';
-const binanceRefUrl = 'https://www.binance.com/register?ref=I2YXFQRI';
+const matchedProduct = matchProductFromText(textPool, isEn ? enProducts : viProducts, lang);
+const matchedDetailUrl = isEn ? `/en/buy/${matchedProduct.id}/` : `/mua/${matchedProduct.id}/`;
+const matchedBotUrl = buildBotUrl(matchedProduct.botCmd);
+const refPriceShort = isEn ? REF_PRICE_SHORT_EN : REF_PRICE_SHORT_VI;
+const refPriceMonth = isEn ? REF_PRICE_MONTH_EN : REF_PRICE_MONTH_VI;
 
 const midCopyMap = {
   coding: {
@@ -147,7 +167,7 @@ const endRows = endRowsMap[stack];
         ⚡ {midCopy.eyebrow}
       </span>
       <span class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">
-        84+ Tools • Auto-Bot 30s
+        {matchedProduct.name} • {refPriceShort}
       </span>
     </div>
 
@@ -158,22 +178,37 @@ const endRows = endRowsMap[stack];
       {midCopy.desc}
     </p>
 
-    <div class="flex flex-col sm:flex-row gap-2.5">
+    <div class="flex flex-col sm:flex-row gap-2.5 mb-2.5">
       <a
-        href={calcUrl}
-        class="banner-cta-primary-emerald px-4 py-2.5 rounded-xl text-xs font-extrabold uppercase tracking-wider text-center transition-all flex-1"
-      >
-        {isEn ? '🧮 Calculate Stack Savings & Proxy Budget' : '🧮 Tự Tính Tiền Tiết Kiệm & Số Proxy'}
-      </a>
-      <a
-        href={botOrderUrl}
+        href={matchedBotUrl}
         target="_blank"
         rel="noopener noreferrer"
+        data-bot-track="bot"
+        data-bot-source="article_mid_cta"
+        data-bot-product={matchedProduct.id}
+        class="banner-cta-primary-emerald px-4 py-2.5 rounded-xl text-xs font-extrabold tracking-wide text-center transition-all flex-1"
+      >
+        {isEn
+          ? `🤖 Open Bot · Select "${matchedProduct.name}" (${refPriceShort}) ↗`
+          : `🤖 Mở Bot Mua ${matchedProduct.name} (${refPriceShort}) ↗`}
+      </a>
+      <a
+        href={matchedDetailUrl}
         class="banner-cta-secondary px-4 py-2.5 rounded-xl text-xs font-bold text-center transition-all flex-1"
       >
-        {isEn ? '🤖 Instant 30s Bot (@chatgpsplusbot) →' : '🤖 Mua Tự Động 30s (@chatgpsplusbot) →'}
+        {isEn ? `Details: ${matchedProduct.name} →` : `Xem chi tiết gói ${matchedProduct.name} →`}
       </a>
     </div>
+    <p class="text-[11px] text-slate-400 flex flex-wrap items-center justify-between gap-2">
+      <span>
+        {isEn
+          ? `3 steps: Open @chatgpsplusbot → Tap Start → Pick "${matchedProduct.name}"`
+          : `3 bước: Mở @chatgpsplusbot → Bấm Start → Chọn "${matchedProduct.name}"`}
+      </span>
+      <a href={calcUrl} class="text-emerald-400 font-semibold hover:underline">
+        {isEn ? 'Cost Calculator →' : 'Máy tính chi phí →'}
+      </a>
+    </p>
   </aside>
 ) : (
   <section
@@ -236,33 +271,57 @@ const endRows = endRowsMap[stack];
     </div>
 
     <!-- Single Crisp Primary CTA + Clean Hairline Footer Links -->
+    <div class="rounded-xl bg-emerald-950/40 border border-emerald-500/25 px-4 py-3 mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div class="text-xs">
+        <span class="font-bold text-emerald-400">{isEn ? 'Recommended for this article:' : 'Công cụ gợi ý cho bài viết:'}</span>{' '}
+        <a href={matchedDetailUrl} class="font-extrabold text-white hover:text-emerald-400 underline underline-offset-2">
+          {matchedProduct.name}
+        </a>{' '}
+        <span class="text-slate-400">({refPriceMonth})</span>
+      </div>
+      <span class="text-[11px] font-mono text-slate-400">
+        {isEn ? 'Open Bot → Start → Select Tool' : 'Mở Bot → Start → Chọn Tool'}
+      </span>
+    </div>
+
     <div class="flex flex-col sm:flex-row gap-3 mb-3">
       <a
-        href={storeUrl}
+        href={matchedBotUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-bot-track="bot"
+        data-bot-source="article_end_cta"
+        data-bot-product={matchedProduct.id}
         class="terminal-btn-primary py-3 px-5 rounded-xl text-[13px] flex items-center justify-center gap-2 group flex-1"
       >
-        <span>{isEn ? 'Browse full 84+ tool storefront' : 'Xem trọn bộ kho 84+ công cụ'}</span>
-        <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
+        <span>{isEn ? `Order ${matchedProduct.name} on Bot` : `Mua ${matchedProduct.name} trên Bot`}</span>
+        <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">↗</span>
+      </a>
+      <a
+        href={storeUrl}
+        class="terminal-tab is-active py-3 px-4 rounded-xl text-xs font-bold text-center whitespace-nowrap"
+      >
+        {isEn ? 'Browse 84+ Tools' : 'Xem Kho 84+ Tool'}
       </a>
       <a
         href={calcUrl}
-        class="terminal-tab is-active py-3 px-4 rounded-xl text-xs font-bold text-center whitespace-nowrap"
+        class="terminal-tab py-3 px-4 rounded-xl text-xs font-bold text-center whitespace-nowrap"
       >
-        {isEn ? 'Free AI Stack Calculator' : 'Máy tính chi phí AI & Proxy'}
+        {isEn ? 'Cost Calculator' : 'Tính chi phí'}
       </a>
     </div>
 
     <div class="mt-3 pt-2.5 border-t terminal-divider flex flex-wrap items-center justify-between gap-3 text-[11.5px] text-slate-400 font-mono">
-      <a href={botOrderUrl} target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors">
+      <a href={botOrderUrl} target="_blank" rel="noopener noreferrer" data-bot-track="bot" data-bot-source="article_end_link" data-bot-product="catalog" class="hover:text-emerald-400 transition-colors">
         {isEn ? 'Auto-Bot @chatgpsplusbot ↗' : 'Bot mua 30s @chatgpsplusbot ↗'}
       </a>
-      <a href={binanceRefUrl} target="_blank" rel="noopener noreferrer sponsored" class="text-amber-400 hover:underline font-semibold">
-        {isEn ? 'Create Binance (USDT) ↗' : 'Tạo ví Binance mua Bot ↗'}
+      <a href={binanceRefUrl} target="_blank" rel="noopener noreferrer sponsored" data-bot-track="binance_ref" data-bot-source="article_end_link" class="text-amber-400 hover:underline font-semibold">
+        {isEn ? 'Create Binance (USDT) ↗' : 'VietQR / Binance Pay (USDT) ↗'}
       </a>
-      <a href={communityUrl} target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition-colors">
+      <a href={communityUrl} target="_blank" rel="noopener noreferrer" data-bot-track="community" data-bot-source="article_end_link" class="hover:text-cyan-400 transition-colors">
         {isEn ? 'AI HUB Channel @aihub2027 ↗' : 'Kênh @aihub2027 ↗'}
       </a>
-      <a href={supportUrl} target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">
+      <a href={supportUrl} target="_blank" rel="noopener noreferrer" data-bot-track="support" data-bot-source="article_end_link" class="hover:text-white transition-colors">
         {isEn ? 'Free GPM Key @willrichus ↗' : 'Nhận Key GPM @willrichus ↗'}
       </a>
     </div>

@@ -43,6 +43,19 @@ export const PORTAL_CATEGORIES = new Set([
   'Hướng Dẫn Về AI'
 ]);
 
+const QUARANTINED_SLUGS = new Set([
+  'chi',
+  'chi-institutional-guide-ai-solutions',
+  'static-ipv4-proxy-vps-automation-guide',
+  'huong-dan-ha-tang-nuoi-100-acc-proxy-vps',
+  'configure-low-latency-windows-vps-sniper-bots-automation',
+  'generating-viral-animated-videos-runway-gen3-kling-ai',
+]);
+
+export function isQuarantinedSlug(slug = '') {
+  return QUARANTINED_SLUGS.has(String(slug || '').trim());
+}
+
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 let notionQueueChain = Promise.resolve();
@@ -385,7 +398,7 @@ async function fetchAllPublishedArticlesOnce() {
   return articles;
 }
 
-export async function getPublishedArticles(category = null, lang = 'VI') {
+export async function getPublishedArticles(category = null, lang = 'VI', options = {}) {
   if (!cachedAllArticlesPromise) {
     cachedAllArticlesPromise = fetchAllPublishedArticlesOnce().catch((err) => {
       cachedAllArticlesPromise = null;
@@ -393,7 +406,11 @@ export async function getPublishedArticles(category = null, lang = 'VI') {
     });
   }
 
+  const { includeQuarantined = false } = options || {};
   let result = await cachedAllArticlesPromise;
+  if (!includeQuarantined) {
+    result = result.filter((a) => !isQuarantinedSlug(a.slug));
+  }
   if (lang && lang.toUpperCase() !== 'ALL') {
     const upper = lang.toUpperCase();
     result = result.filter((a) => a.language === upper || a.language === 'BOTH');
@@ -601,23 +618,50 @@ export function renderRichText(richTextArray, options = {}) {
   }).join('');
 }
 
+function getBlockAnchorId(block) {
+  const rawId = String(block?.id || '').replace(/[^a-zA-Z0-9]/g, '').slice(0, 8);
+  return rawId ? `sec-${rawId}` : '';
+}
+
+export function extractTocHeadings(blocks = []) {
+  if (!Array.isArray(blocks)) return [];
+  const headings = [];
+  for (const b of blocks) {
+    if (!b || !['heading_1', 'heading_2', 'heading_3'].includes(b.type)) continue;
+    const rich = b?.[b.type]?.rich_text;
+    const text = Array.isArray(rich) ? rich.map((t) => t.plain_text || '').join('').trim() : '';
+    const id = getBlockAnchorId(b);
+    if (text && id) {
+      headings.push({
+        id,
+        level: b.type === 'heading_3' ? 3 : 2,
+        text: sanitizeText(text),
+      });
+    }
+  }
+  return headings;
+}
+
 export function renderBlockToHtml(block, options = {}) {
   if (isMetadataBlock(block)) {
     return '';
   }
 
   const type = block.type;
+  const anchorId = getBlockAnchorId(block);
+  const idAttr = anchorId ? ` id="${anchorId}"` : '';
+
   switch (type) {
     case 'paragraph': {
       const pText = renderRichText(block.paragraph?.rich_text, options);
       return pText ? `<p class="mb-5 text-slate-300 leading-relaxed text-base">${pText}</p>` : '';
     }
     case 'heading_1':
-      return `<h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-10 mb-4 border-b border-slate-800 pb-3">${renderRichText(block.heading_1?.rich_text, options)}</h2>`;
+      return `<h2${idAttr} class="scroll-mt-28 text-2xl sm:text-3xl font-extrabold text-white mt-10 mb-4 border-b border-slate-800 pb-3">${renderRichText(block.heading_1?.rich_text, options)}</h2>`;
     case 'heading_2':
-      return `<h2 class="text-xl sm:text-2xl font-bold mt-8 mb-3 bg-gradient-to-r from-emerald-400 to-teal-300 bg-clip-text text-transparent">${renderRichText(block.heading_2?.rich_text, options)}</h2>`;
+      return `<h2${idAttr} class="scroll-mt-28 text-xl sm:text-2xl font-bold mt-8 mb-3 bg-gradient-to-r from-emerald-400 to-teal-300 bg-clip-text text-transparent">${renderRichText(block.heading_2?.rich_text, options)}</h2>`;
     case 'heading_3':
-      return `<h3 class="text-lg sm:text-xl font-bold text-amber-300 mt-6 mb-2">${renderRichText(block.heading_3?.rich_text, options)}</h3>`;
+      return `<h3${idAttr} class="scroll-mt-28 text-lg sm:text-xl font-bold text-amber-300 mt-6 mb-2">${renderRichText(block.heading_3?.rich_text, options)}</h3>`;
     case 'bulleted_list_item':
       return `<li class="ml-6 list-disc text-slate-300 mb-2.5 leading-relaxed">${renderRichText(block.bulleted_list_item?.rich_text, options)}</li>`;
     case 'numbered_list_item':
@@ -636,7 +680,7 @@ export function renderBlockToHtml(block, options = {}) {
       const src = resolveLocalArticleImage(rawSrc) || rawSrc;
       const caption = block.image?.caption?.[0]?.plain_text || '';
       const safeAlt = (caption || 'Minh họa công cụ AI & MMO').replace(/"/g, '&quot;');
-      return `<figure class="my-8"><img src="${src}" alt="${safeAlt}" width="1200" height="675" class="w-full rounded-2xl shadow-xl border border-slate-800 object-cover max-h-[550px]" loading="lazy" decoding="async" />${caption ? `<figcaption class="text-center text-xs text-slate-400 mt-2 italic">${caption}</figcaption>` : ''}</figure>`;
+      return `<figure class="my-8"><img src="${src}" alt="${safeAlt}" width="1200" height="675" onerror="this.closest('figure')?.remove()" class="w-full rounded-2xl shadow-xl border border-slate-800 object-cover max-h-[550px]" loading="lazy" decoding="async" />${caption ? `<figcaption class="text-center text-xs text-slate-400 mt-2 italic">${caption}</figcaption>` : ''}</figure>`;
     }
     case 'divider':
       return `<hr class="my-10 border-slate-800" />`;

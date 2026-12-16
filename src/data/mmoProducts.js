@@ -19,7 +19,7 @@ export const products = [
     category: "ai_chat",
     tag: "Bestseller",
     tagColor: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
-    desc: "Mở khóa GPT-4o, o1 reasoning, Canvas, phân tích dữ liệu chuyên sâu và tạo hình ảnh DALL-E 3 không giới hạn.",
+    desc: "Mở khóa mô hình OpenAI thế hệ mới, Deep Research, Canvas, phân tích dữ liệu chuyên sâu và tạo ảnh tích hợp.",
     icon: "fa-robot",
     color: "#10b981",
     botCmd: "chatgpt"
@@ -30,14 +30,14 @@ export const products = [
     category: "ai_chat",
     tag: "Top Rated",
     tagColor: "bg-amber-500/10 text-amber-400 border-amber-500/20",
-    desc: "Đỉnh cao tư duy logic và lập trình với Claude 3.5 Sonnet & Opus, ngữ cảnh 200k tokens siêu dài.",
+    desc: "Đỉnh cao tư duy logic và lập trình với Claude Sonnet & Opus thế hệ mới, ngữ cảnh 200k+ tokens siêu dài.",
     icon: "fa-brain",
     color: "#f59e0b",
     botCmd: "claude"
   },
   {
     id: "grok",
-    name: "xAI Grok 2 / Premium",
+    name: "xAI Grok / SuperGrok",
     category: "ai_chat",
     tag: "Hot Trend",
     tagColor: "bg-blue-500/10 text-blue-400 border-blue-500/20",
@@ -63,7 +63,7 @@ export const products = [
     category: "ai_chat",
     tag: "Reasoning AI",
     tagColor: "bg-indigo-500/10 text-indigo-400 border-indigo-500/20",
-    desc: "Mô hình suy luận toán học và thuật toán cực mạnh, tối ưu chi phí cực thấp cho dân kỹ thuật & trader.",
+    desc: "Mô hình suy luận toán học và thuật toán cực mạnh, tối ưu chi phí cực thấp cho lập trình viên & kỹ sư dữ liệu.",
     icon: "fa-microchip",
     color: "#6366f1",
     botCmd: "deepseek"
@@ -74,7 +74,7 @@ export const products = [
     category: "ai_chat",
     tag: "Long Context",
     tagColor: "bg-purple-500/10 text-purple-400 border-purple-500/20",
-    desc: "Xử lý văn bản siêu dài hàng triệu từ, đọc tài liệu tài chính, sách và hợp đồng trong tích tắc.",
+    desc: "Xử lý văn bản siêu dài hàng triệu từ, đọc tài liệu kỹ thuật, sách và hợp đồng trong tích tắc.",
     icon: "fa-file-lines",
     color: "#a855f7",
     botCmd: "kimi"
@@ -131,7 +131,7 @@ export const products = [
     category: "ai_code",
     tag: "Top 1 Coder",
     tagColor: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
-    desc: "IDE lập trình AI đỉnh nhất hiện nay, tự động viết code, fix bug toàn bộ dự án với Claude 3.5 Sonnet.",
+    desc: "IDE lập trình AI đỉnh nhất hiện nay, tự động viết code, fix bug toàn bộ dự án đa tác vụ.",
     icon: "fa-terminal",
     color: "#10b981",
     botCmd: "cursor"
@@ -175,7 +175,7 @@ export const products = [
     category: "ai_code",
     tag: "High Uptime",
     tagColor: "bg-blue-500/10 text-blue-400 border-blue-500/20",
-    desc: "Hạ tầng Cloud PaaS siêu tốc cho bot Telegram, EA trading backend, API server và database 24/7.",
+    desc: "Hạ tầng Cloud PaaS siêu tốc cho bot Telegram, automation worker, API server và database 24/7.",
     icon: "fa-server",
     color: "#3b82f6",
     botCmd: "railway"
@@ -228,7 +228,7 @@ export const products = [
   },
   {
     id: "runway",
-    name: "Runway Gen-2 / Gen-3 Alpha",
+    name: "Runway Gen-3 / Gen-4",
     category: "ai_media",
     tag: "Top 1 Video AI",
     tagColor: "bg-violet-500/10 text-violet-400 border-violet-500/20",
@@ -564,7 +564,7 @@ export const products = [
     category: "mmo_infra",
     tag: "Tập Đoàn An Ninh",
     tagColor: "bg-yellow-500/10 text-yellow-400 border-yellow-500/20",
-    desc: "Bảo vệ kết nối Wi-Fi công cộng khỏi tin tặc, cảnh báo trang web giả mạo và lừa đảo tài chính.",
+    desc: "Bảo vệ kết nối Wi-Fi công cộng khỏi tin tặc, cảnh báo trang web giả mạo và đánh cắp dữ liệu.",
     icon: "fa-shield-virus",
     color: "#eab308",
     botCmd: "nortonvpn"
@@ -786,7 +786,7 @@ export const products = [
     category: "digital_acc",
     tag: "Sóng Não Tập Trung",
     tagColor: "bg-purple-500/10 text-purple-400 border-purple-500/20",
-    desc: "Âm nhạc kích thích sóng não được chứng minh khoa học giúp duy trì trạng thái tập trung sâu khi code và trade.",
+    desc: "Âm nhạc kích thích sóng não được chứng minh khoa học giúp duy trì trạng thái tập trung sâu khi code và làm việc.",
     icon: "fa-headphones",
     color: "#a855f7",
     botCmd: "brainfm"

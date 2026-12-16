@@ -57,7 +57,7 @@ const tickerDoubled = [...ad.tickerRows, ...ad.tickerRows];
     data-ad-campaign={ad.id}
     data-in-view="true"
     aria-label={isEn ? 'Sponsored promotion' : 'Quảng cáo tài trợ'}
-    class="ed-ad-well"
+    class="ed-ad-well hidden md:block"
   >
     <div class="max-w-[970px] mx-auto px-3 sm:px-4">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
@@ -65,11 +65,13 @@ const tickerDoubled = [...ad.tickerRows, ...ad.tickerRows];
           {isEn ? 'ADVERTISEMENT · AIMARKET.WIN' : 'QUẢNG CÁO · AIMARKET.WIN'}
         </span>
         <span class="ed-ad-well-helper">
-          <span>{isEn ? 'Need USDT for Bot checkout?' : 'Chưa có USDT mua trên Bot?'}</span>
+          <span>{isEn ? 'Need USDT for Bot checkout?' : 'Hỗ trợ VietQR / MoMo · Hoặc USDT:'}</span>
           <a
             href={BINANCE_REF_URL}
             target="_blank"
             rel="noopener noreferrer sponsored"
+            data-bot-track="binance_ref"
+            data-bot-source="ad_top_helper"
             class="ed-ad-binance-link"
           >
             {isEn ? 'Create Binance Account ↗' : 'Tạo tài khoản Binance ↗'}
@@ -80,6 +82,9 @@ const tickerDoubled = [...ad.tickerRows, ...ad.tickerRows];
       <a
         href={ad.href}
         {...linkProps}
+        data-bot-track={ad.href.includes('chatgpsplusbot') ? 'bot' : ad.href.includes('aihub2027') ? 'community' : 'partner'}
+        data-bot-source="ad_top_billboard"
+        data-bot-product={ad.id}
         class={`ed-ad-unit ed-ad-billboard ${unitVariantClass} group block relative overflow-hidden`}
       >
         <div class="ed-ambient-orb" aria-hidden="true"></div>
@@ -140,6 +145,9 @@ const tickerDoubled = [...ad.tickerRows, ...ad.tickerRows];
     <a
       href={ad.href}
       {...linkProps}
+      data-bot-track={ad.href.includes('chatgpsplusbot') ? 'bot' : ad.href.includes('aihub2027') ? 'community' : 'partner'}
+      data-bot-source="ad_home_mid_strip"
+      data-bot-product={ad.id}
       class={`ed-ad-unit ed-ad-strip ${unitVariantClass} group block max-w-[1200px] mx-auto relative overflow-hidden`}
     >
       <div class="ed-ambient-orb" aria-hidden="true"></div>
@@ -198,6 +206,9 @@ const tickerDoubled = [...ad.tickerRows, ...ad.tickerRows];
     <a
       href={ad.href}
       {...linkProps}
+      data-bot-track="partner"
+      data-bot-source="ad_partner_cross_promo"
+      data-bot-product={ad.id}
       class="ed-ad-unit ed-ad-unit-gold ed-ad-partner group block max-w-[1200px] mx-auto relative overflow-hidden"
     >
       <div class="ed-ambient-orb ed-ambient-orb-gold" aria-hidden="true"></div>
@@ -276,6 +287,9 @@ const tickerDoubled = [...ad.tickerRows, ...ad.tickerRows];
     <a
       href={ad.href}
       {...linkProps}
+      data-bot-track={ad.href.includes('chatgpsplusbot') ? 'bot' : 'internal'}
+      data-bot-source="ad_article_mid"
+      data-bot-product={ad.id}
       class={`ed-ad-unit ed-ad-leaderboard ${unitVariantClass} group block relative overflow-hidden`}
     >
       <div class="ed-ambient-orb" aria-hidden="true"></div>
@@ -331,6 +345,9 @@ const tickerDoubled = [...ad.tickerRows, ...ad.tickerRows];
     <a
       href={ad.href}
       {...linkProps}
+      data-bot-track={ad.href.includes('chatgpsplusbot') ? 'bot' : ad.href.includes('aihub2027') ? 'community' : 'partner'}
+      data-bot-source="ad_sidebar_mrec"
+      data-bot-product={ad.id}
       class={`ed-ad-unit ed-ad-mrec ${unitVariantClass} group grid grid-cols-12 relative overflow-hidden min-h-[250px]`}
     >
       <div class="ed-ambient-orb" aria-hidden="true"></div>

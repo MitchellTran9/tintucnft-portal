@@ -1,5 +1,12 @@
 ---
 import AdSlot from './AdSlot.astro';
+import {
+  BOT_BASE_URL,
+  BINANCE_REF_URL,
+  REF_PRICE_SHORT_VI,
+  REF_PRICE_SHORT_EN,
+  buildBotUrl,
+} from '../data/botLinks';
 
 interface LatestItem {
   slug: string;
@@ -20,8 +27,8 @@ const isEn = lang === 'en';
 const isArticle = mode === 'article';
 
 const storeUrl = isEn ? '/en/mmo-infrastructure/' : '/kho-ai-ha-tang-mmo/';
-const botBaseUrl = 'https://t.me/chatgpsplusbot';
-const binanceRefUrl = 'https://www.binance.com/register?ref=I2YXFQRI';
+const botBaseUrl = BOT_BASE_URL;
+const binanceRefUrl = BINANCE_REF_URL;
 const articleHrefPrefix = isEn ? '/en/p/' : '/p/';
 
 const topTools = [
@@ -64,9 +71,12 @@ const topTools = [
       <div class="terminal-panel divide-y terminal-divider overflow-hidden mb-4" data-visual>
         {topTools.map((item) => (
           <a
-            href={`${botBaseUrl}?start=buy_${item.cmd}`}
+            href={buildBotUrl(item.cmd)}
             target="_blank"
             rel="noopener noreferrer"
+            data-bot-track="bot"
+            data-bot-source="sidebar_top_tools"
+            data-bot-product={item.cmd}
             class="terminal-row-hover px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs group block"
           >
             <span class="font-semibold text-white group-hover:text-emerald-400 transition-colors truncate">
@@ -75,7 +85,7 @@ const topTools = [
             <span class="font-mono tabular-nums shrink-0 flex items-center gap-2">
               <span class="text-[11px] text-slate-500 line-through">{item.retail}</span>
               <span class="text-[11px] font-bold text-emerald-400">
-                {isEn ? '~70% off* ↗' : '-70%* ↗'}
+                {isEn ? `${REF_PRICE_SHORT_EN} ↗` : `${REF_PRICE_SHORT_VI} ↗`}
               </span>
             </span>
           </a>
@@ -98,20 +108,25 @@ const topTools = [
           href={botBaseUrl}
           target="_blank"
           rel="noopener noreferrer"
+          data-bot-track="bot"
+          data-bot-source="sidebar_footer_bot"
+          data-bot-product="catalog"
           class="hover:text-white transition-colors font-mono text-[11px]"
         >
           @chatgpsplusbot ↗
         </a>
       </div>
       <div class="mt-2 pt-2 border-t terminal-divider flex items-center justify-between gap-2 text-[11px] text-slate-400">
-        <span>{isEn ? 'Pay via USDT / Binance Pay' : 'Thanh toán USDT / Binance Pay'}</span>
+        <span>{isEn ? 'Pay via USDT / Binance Pay' : 'Hỗ trợ VietQR / Binance Pay'}</span>
         <a
           href={binanceRefUrl}
           target="_blank"
           rel="noopener noreferrer sponsored"
+          data-bot-track="binance_ref"
+          data-bot-source="sidebar_helper"
           class="text-amber-400 hover:underline font-semibold whitespace-nowrap"
         >
-          {isEn ? 'Create Binance ↗' : 'Tạo acc Binance ↗'}
+          {isEn ? 'Create Binance ↗' : 'Tạo ví Binance ↗'}
         </a>
       </div>
       <p class="text-[10.5px] text-slate-500 mt-1.5 leading-snug">
@@ -181,7 +196,7 @@ const topTools = [
     <AdSlot
       placement="sidebar-mrec"
       lang={lang}
-      campaignId={isArticle ? 'sidebar-mrec-community' : 'sidebar-mrec-store'}
+      campaignId="sidebar-mrec-store"
       sticky={false}
     />
   </div>

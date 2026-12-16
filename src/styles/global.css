@@ -531,7 +531,7 @@ html:not(.dark) .border-amber-800\/60 {
   border-color: #fcd34d !important;
 }
 
-html:not(.dark) .product-card a,
+html:not(.dark) .product-card a.product-bot-cta,
 html:not(.dark) a.bg-slate-800:not([class*="banner-"]),
 html:not(.dark) a.bg-slate-800\/80:not([class*="banner-"]),
 html:not(.dark) button.bg-slate-800\/80:not(.active):not([class*="banner-"]),
@@ -541,14 +541,26 @@ html:not(.dark) button.bg-slate-800:not(.active):not([class*="banner-"]) {
   border-color: #cbd5e1 !important;
 }
 
-html:not(.dark) .product-card a:hover,
-html:not(.dark) .product-card:hover a,
+html:not(.dark) .product-card a.product-bot-cta:hover,
+html:not(.dark) .product-card:hover a.product-bot-cta,
 html:not(.dark) a.bg-slate-800:not([class*="banner-"]):hover,
 html:not(.dark) a.bg-slate-800\/80:not([class*="banner-"]):hover,
 html:not(.dark) button.bg-slate-800\/80:not(.active):not([class*="banner-"]):hover {
   background-color: #059669 !important;
   color: #ffffff !important;
   border-color: #059669 !important;
+}
+
+html:not(.dark) a.bg-emerald-500,
+html:not(.dark) button.bg-emerald-500,
+html:not(.dark) span.bg-emerald-500 {
+  background-color: #059669 !important;
+  color: #ffffff !important;
+}
+html:not(.dark) a.bg-emerald-500:hover,
+html:not(.dark) button.bg-emerald-500:hover {
+  background-color: #047857 !important;
+  color: #ffffff !important;
 }
 
 html:not(.dark) .store-filter-fade {

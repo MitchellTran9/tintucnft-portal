@@ -1,6 +1,14 @@
 ---
 import '../styles/global.css';
 import AdSlot from '../components/AdSlot.astro';
+import {
+  BOT_BASE_URL,
+  SUPPORT_URL,
+  COMMUNITY_URL,
+  REF_PRICE_SHORT_VI,
+  REF_PRICE_SHORT_EN,
+  buildBotUrl,
+} from '../data/botLinks';
 
 interface Props {
   title?: string;
@@ -14,6 +22,8 @@ interface Props {
   noindex?: boolean;
   hideTopAd?: boolean;
   topAdCampaign?: string;
+  hideMobileStickyBar?: boolean;
+  stickyCtaProduct?: { id?: string; name?: string; botCmd?: string };
   jsonLd?: Record<string, any> | Record<string, any>[];
 }
 
@@ -29,8 +39,13 @@ const {
   noindex = false,
   hideTopAd = false,
   topAdCampaign,
+  hideMobileStickyBar = false,
+  stickyCtaProduct,
   jsonLd
 } = Astro.props;
+
+const gaId = import.meta.env.PUBLIC_GA4_ID || '';
+const cfBeaconToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN || '';
 
 const isEn = lang === 'en';
 const pageTitle = title || (
@@ -67,17 +82,17 @@ const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 const navItems = isEn
   ? [
       { name: 'Home', href: '/en/' },
+      { name: 'AI & MMO Store', href: '/en/mmo-infrastructure/', isProduct: true },
       { name: 'AI & Tech News 24/7', href: '/en/ai-tech-news-247/' },
       { name: 'AI & MMO Guides', href: '/en/ai-guides/' },
-      { name: 'AI & MMO Store', href: '/en/mmo-infrastructure/', isProduct: true },
       { name: 'Cost Calculator', href: '/en/ai-mmo-cost-calculator/' },
       { name: 'About', href: '/en/about/' }
     ]
   : [
       { name: 'Home', href: '/' },
+      { name: 'Kho AI & Hạ Tầng MMO', href: '/kho-ai-ha-tang-mmo/', isProduct: true },
       { name: 'Thị Trường và AI 247', href: '/thi-truong-va-ai-247/' },
       { name: 'Hướng Dẫn Về AI', href: '/huong-dan-ve-ai/' },
-      { name: 'Kho AI & Hạ Tầng MMO', href: '/kho-ai-ha-tang-mmo/', isProduct: true },
       { name: 'Tính Chi Phí AI', href: '/cong-cu-tinh-chi-phi-ai-mmo/' },
       { name: 'About', href: '/about/' }
     ];
@@ -89,6 +104,7 @@ const navItems = isEn
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title={isEn ? 'AI Market RSS Feed' : 'AI Market RSS Tin AI 24/7'} href="/rss.xml" />
     {!noindex && <link rel="canonical" href={canonicalURL} />}
     {noindex && <meta name="robots" content="noindex, follow" />}
     {shouldEmitHreflang && (
@@ -127,6 +143,25 @@ const navItems = isEn
     {jsonLdList.map((schema) => (
       <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     ))}
+
+    <script is:inline define:vars={{ gaId }}>
+      window.dataLayer = window.dataLayer || [];
+      if (gaId) {
+        window.gtag = function gtag() {
+          window.dataLayer.push(arguments);
+        };
+        window.gtag('js', new Date());
+        window.gtag('config', gaId, { send_page_view: true });
+      }
+    </script>
+    {gaId && <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} />}
+    {cfBeaconToken && (
+      <script
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={`{"token":"${cfBeaconToken}"}`}
+      />
+    )}
 
     <script is:inline>
       const savedTheme = localStorage.getItem('theme');
@@ -193,9 +228,11 @@ const navItems = isEn
           <!-- Right Controls (Compact Support, Bot/Telegram, VI|EN, Theme) -->
           <div class="flex items-center gap-1 sm:gap-2 shrink-0">
             <a
-              href="https://t.me/willrichus"
+              href={SUPPORT_URL}
               target="_blank"
               rel="noopener noreferrer"
+              data-bot-track="support"
+              data-bot-source="header_nav"
               title={isEn ? '24/7 Technical Support on Telegram' : 'Hỗ trợ kỹ thuật 24/7 qua Telegram'}
               aria-label={isEn ? '24/7 Technical Support' : 'Hỗ trợ kỹ thuật 24/7'}
               class="inline-flex items-center justify-center gap-1 text-[11px] font-semibold text-slate-300 hover:text-emerald-400 bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700/80 px-2 sm:px-2.5 min-h-[34px] sm:min-h-[36px] rounded-full transition-all"
@@ -208,17 +245,21 @@ const navItems = isEn
             </a>
 
             <a
-              href="https://t.me/chatgpsplusbot"
+              href={buildBotUrl()}
               target="_blank"
               rel="noopener noreferrer"
+              data-bot-track="bot"
+              data-bot-source="header_nav"
+              data-bot-product="catalog"
               title={isEn ? '24/7 Automated AI Store Bot @chatgpsplusbot' : 'Bot Mua Tool AI Tự Động 30s @chatgpsplusbot'}
               aria-label="Telegram Bot @chatgpsplusbot"
-              class="inline-flex items-center justify-center gap-1.5 text-[11px] font-bold text-slate-950 bg-emerald-500 hover:bg-emerald-400 w-[34px] sm:w-auto px-0 sm:px-3 min-h-[34px] sm:min-h-[36px] rounded-full transition-all shadow-sm shadow-emerald-500/20 whitespace-nowrap"
+              class="inline-flex items-center justify-center gap-1 text-[11px] font-bold text-slate-950 bg-emerald-500 hover:bg-emerald-400 px-2 sm:px-3 min-h-[34px] sm:min-h-[36px] rounded-full transition-all shadow-sm shadow-emerald-500/20 whitespace-nowrap"
             >
               <svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.121l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.832.942z"/>
               </svg>
-              <span class="hidden md:inline">{isEn ? '30s AI Bot' : 'Bot Mua 30s'}</span>
+              <span class="sm:hidden">{isEn ? 'Bot' : 'Mua Bot'}</span>
+              <span class="hidden sm:inline">{isEn ? '30s AI Bot' : 'Bot Mua 30s'}</span>
             </a>
 
             <!-- Compact VI | EN Switcher -->
@@ -262,8 +303,8 @@ const navItems = isEn
         </div>
 
         <!-- Main Navigation Bar (5 Pure AI & MMO Tabs) -->
-        <nav aria-label={isEn ? 'Primary Navigation' : 'Điều hướng chính'} class="flex items-center overflow-x-auto scrollbar-none text-xs sm:text-sm font-medium">
-          <div class="flex items-center space-x-5 sm:space-x-8 whitespace-nowrap pt-1">
+        <nav aria-label={isEn ? 'Primary Navigation' : 'Điều hướng chính'} class="flex items-center overflow-x-auto scrollbar-none text-[11.5px] sm:text-sm font-medium">
+          <div class="flex items-center space-x-4 sm:space-x-7 whitespace-nowrap pt-1">
             {navItems.map((item) => {
               const isActive = activeNav === item.name;
               return (
@@ -292,7 +333,7 @@ const navItems = isEn
     </main>
 
     <!-- Pure AI & MMO Footer (Zero heading tags) -->
-    <footer class="border-t border-slate-800 bg-[#080d14] text-slate-400 py-12 mt-16 text-xs sm:text-sm">
+    <footer class="border-t border-slate-800 bg-[#080d14] text-slate-400 pt-12 pb-24 lg:pb-12 mt-16 text-xs sm:text-sm">
       <div class="max-w-7xl mx-auto px-4 sm:px-6">
         <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
           <div class="space-y-3">
@@ -337,7 +378,7 @@ const navItems = isEn
                 </a>
               </li>
               <li>
-                <a href="https://t.me/chatgpsplusbot" target="_blank" rel="noopener noreferrer" class="inline-block py-1 text-emerald-400 hover:underline">
+                <a href={buildBotUrl()} target="_blank" rel="noopener noreferrer" data-bot-track="bot" data-bot-source="footer_store" data-bot-product="catalog" class="inline-block py-1 text-emerald-400 hover:underline">
                   🤖 Order 24/7 Bot (@chatgpsplusbot)
                 </a>
               </li>
@@ -349,9 +390,9 @@ const navItems = isEn
               {isEn ? 'Operated by' : 'Biên tập & vận hành:'} <strong class="text-slate-200">Mitch Capital Global</strong>.
             </p>
             <div class="flex flex-col gap-1.5 text-xs">
-              <a href="https://t.me/aihub2027" target="_blank" rel="noopener noreferrer" class="inline-block py-0.5 text-cyan-400 hover:underline">✈️ {isEn ? 'AI HUB Channel' : 'Kênh Cộng Đồng'} (@aihub2027)</a>
-              <a href="https://t.me/chatgpsplusbot" target="_blank" rel="noopener noreferrer" class="inline-block py-0.5 text-emerald-400 hover:underline">🤖 Auto-Bot 24/7 (@chatgpsplusbot)</a>
-              <a href="https://t.me/willrichus" target="_blank" rel="noopener noreferrer" class="inline-block py-0.5 text-emerald-400 hover:underline">💬 {isEn ? '24/7 Support' : 'Hỗ Trợ 24/7'} (@willrichus)</a>
+              <a href={COMMUNITY_URL} target="_blank" rel="noopener noreferrer" data-bot-track="community" data-bot-source="footer" class="inline-block py-0.5 text-cyan-400 hover:underline">✈️ {isEn ? 'AI HUB Channel' : 'Kênh Cộng Đồng'} (@aihub2027)</a>
+              <a href={BOT_BASE_URL} target="_blank" rel="noopener noreferrer" data-bot-track="bot" data-bot-source="footer" data-bot-product="catalog" class="inline-block py-0.5 text-emerald-400 hover:underline">🤖 Auto-Bot 24/7 (@chatgpsplusbot)</a>
+              <a href={SUPPORT_URL} target="_blank" rel="noopener noreferrer" data-bot-track="support" data-bot-source="footer" class="inline-block py-0.5 text-emerald-400 hover:underline">💬 {isEn ? '24/7 Support' : 'Hỗ Trợ 24/7'} (@willrichus)</a>
               <a href={isEn ? '/en/about/' : '/about/'} class="inline-block py-0.5 text-slate-300 hover:text-emerald-400 transition-colors">{isEn ? 'About Us' : 'Giới Thiệu'}</a>
               <a href={isEn ? '/en/contact/' : '/lien-he/'} class="inline-block py-0.5 text-slate-300 hover:text-emerald-400 transition-colors">{isEn ? 'Contact' : 'Liên Hệ Chính Thức'}</a>
               <a href={isEn ? '/en/disclaimer/' : '/mien-tru-trach-nhiem/'} class="inline-block py-0.5 text-slate-300 hover:text-amber-400 transition-colors">{isEn ? 'Disclaimer & Affiliate' : 'Miễn Trừ Trách Nhiệm & Affiliate'}</a>
@@ -369,6 +410,40 @@ const navItems = isEn
         </div>
       </div>
     </footer>
+
+    {!hideMobileStickyBar && (
+      <div
+        id="mobileStickyBotBar"
+        class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-[#0b0f17]/95 backdrop-blur-md border-t border-slate-800/90 px-3 py-2.5 shadow-2xl"
+      >
+        <div class="max-w-xl mx-auto flex items-center justify-between gap-2.5">
+          <div class="min-w-0">
+            <p class="text-[11px] font-bold text-white truncate">
+              {stickyCtaProduct?.name
+                ? `${stickyCtaProduct.name} · ${isEn ? REF_PRICE_SHORT_EN : REF_PRICE_SHORT_VI}`
+                : isEn
+                ? `84+ AI Tools · ${REF_PRICE_SHORT_EN}`
+                : `Kho 84+ Tool AI · ${REF_PRICE_SHORT_VI}`}
+            </p>
+            <p class="text-[10px] text-slate-400 truncate">
+              {isEn ? '30s Auto-Bot · 1-to-1 Warranty' : 'Giao 30s qua @chatgpsplusbot · Bảo hành 1-1'}
+            </p>
+          </div>
+          <a
+            href={buildBotUrl(stickyCtaProduct?.botCmd)}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-bot-track="bot"
+            data-bot-source={stickyCtaProduct?.id ? 'mobile_sticky_product' : 'mobile_sticky_bar'}
+            data-bot-product={stickyCtaProduct?.id || 'catalog'}
+            class="shrink-0 inline-flex items-center gap-1 px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-[11px] whitespace-nowrap shadow-md shadow-emerald-500/20"
+          >
+            <span>{isEn ? 'Order in Bot' : 'Mở Bot Mua Ngay'}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    )}
 
     <script is:inline>
       function syncThemeUI() {
@@ -399,6 +474,39 @@ const navItems = isEn
         syncThemeUI();
         const btn = document.getElementById('themeToggleBtn');
         if (btn) btn.addEventListener('click', toggleTheme);
+
+        document.addEventListener('click', (event) => {
+          const anchor = event.target?.closest?.(
+            'a[data-bot-track], a[href*="t.me/chatgpsplusbot"], a[href*="t.me/willrichus"], a[href*="t.me/aihub2027"], a[href*="binance.com/register"]'
+          );
+          if (!anchor) return;
+          const href = anchor.getAttribute('href') || '';
+          const ctaType =
+            anchor.getAttribute('data-bot-track') ||
+            (href.includes('chatgpsplusbot')
+              ? 'bot'
+              : href.includes('willrichus')
+              ? 'support'
+              : href.includes('aihub2027')
+              ? 'community'
+              : href.includes('binance.com')
+              ? 'binance_ref'
+              : 'outbound');
+          const payload = {
+            event: 'outbound_cta_click',
+            cta_type: ctaType,
+            cta_source: anchor.getAttribute('data-bot-source') || 'unknown',
+            cta_product: anchor.getAttribute('data-bot-product') || 'general',
+            cta_href: href,
+            page_path: window.location.pathname,
+            page_lang: document.documentElement.lang || 'vi',
+          };
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push(payload);
+          if (typeof window.gtag === 'function') {
+            window.gtag('event', 'outbound_cta_click', payload);
+          }
+        });
       });
     </script>
   </body>

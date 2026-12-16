@@ -1,0 +1,393 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import AiStoreTerminalSidebar from '../../components/AiStoreTerminalSidebar.astro';
+import { categories, products } from '../../data/mmoProducts.js';
+import { getPublishedArticles } from '../../lib/notion.js';
+import {
+  BOT_BASE_URL,
+  SUPPORT_URL,
+  BINANCE_REF_URL,
+  REF_PRICE_SHORT_VI,
+  REF_PRICE_MONTH_VI,
+  REF_PRICE_NUMERIC_VND,
+  buildBotUrl,
+} from '../../data/botLinks';
+
+export async function getStaticPaths() {
+  const allViArticles = await getPublishedArticles(null, 'VI');
+
+  return products.map((product) => {
+    const categoryObj = categories.find((c) => c.id === product.category) || {
+      id: product.category,
+      name: 'Kho AI & Hạ Tầng MMO',
+    };
+    const siblings = products
+      .filter((p) => p.category === product.category && p.id !== product.id)
+      .slice(0, 6);
+
+    const kwTokens = `${product.id} ${product.name}`
+      .toLowerCase()
+      .split(/[\s/()+,.-]+/)
+      .filter((w) => w.length > 2 && !['pro', 'plus', 'team', 'max', 'app', 'tool', 'plan'].includes(w));
+
+    const scoredArticles = allViArticles
+      .map((art, idx) => {
+        const hay = `${art.title} ${art.summary} ${art.slug}`.toLowerCase();
+        let score = 0;
+        if (hay.includes(product.id.toLowerCase())) score += 8;
+        for (const t of kwTokens) {
+          if (hay.includes(t)) score += 3;
+        }
+        return { art, score, idx };
+      })
+      .sort((a, b) => b.score - a.score || a.idx - b.idx)
+      .slice(0, 3)
+      .map((x) => x.art);
+
+    return {
+      params: { slug: product.id },
+      props: {
+        product,
+        categoryName: categoryObj.name,
+        siblings,
+        relatedArticles: scoredArticles,
+      },
+    };
+  });
+}
+
+const { product, categoryName, siblings = [], relatedArticles = [] } = Astro.props;
+const canonicalUrl = `https://aimarket.win/mua/${product.id}/`;
+const alternateUrl = `/en/buy/${product.id}/`;
+const botUrl = buildBotUrl(product.botCmd);
+
+const productFaqs = [
+  {
+    q: `Gói ${product.name} có giá từ bao nhiêu và xem bảng giá ở đâu?`,
+    a: `Gói ${product.name} có mức giá tham khảo chỉ từ ${REF_PRICE_MONTH_VI} tùy gói chia sẻ hay tài khoản cấp riêng và thời hạn 1–12 tháng. Bạn mở Bot @chatgpsplusbot và chọn đúng mục "${product.name}" để xem giá cập nhật theo ngày.`
+  },
+  {
+    q: `Cách mua ${product.name} tự động trong 30 giây qua Telegram?`,
+    a: `Bấm nút "Mở Bot Mua Ngay" để mở @chatgpsplusbot → Chạm Start → Chọn "${product.name}" → Thanh toán qua mã VietQR ngân hàng nội địa, MoMo hoặc USDT Binance Pay. Hệ thống gửi thông tin kích hoạt sau ~30 giây.`
+  },
+  {
+    q: `Mua ${product.name} tại AIMARKET.WIN có được bảo hành không?`,
+    a: `Có. Toàn bộ gói ${product.name} đi kèm bảo hành 1 đổi 1 suốt thời gian sử dụng và hỗ trợ kỹ thuật trực tiếp 24/7 qua @willrichus.`
+  },
+  {
+    q: `Có hỗ trợ thanh toán VNĐ không cần thẻ Visa hay không?`,
+    a: `Có. Người dùng Việt Nam thanh toán trực tiếp bằng VietQR chuyển khoản ngân hàng 24/7 hoặc ví MoMo. Người dùng chạy MMO cũng có thể dùng USDT / Binance Pay với 0đ phí giao dịch.`
+  }
+];
+
+function buildSeoTitle(name: string) {
+  const full = `Mua ${name} Giá Rẻ Từ 80k* · Bảo Hành 1-1 | AI Market`;
+  if (full.length <= 63) return full;
+  return `Mua ${name} Từ 80k/tháng* | AI Market`;
+}
+
+const pageTitle = buildSeoTitle(product.name);
+const pageDescription = `Mua ${product.name} bản quyền chỉ từ ${REF_PRICE_MONTH_VI}. ${product.desc} Kích hoạt tự động 30 giây qua Bot @chatgpsplusbot, bảo hành 1 đổi 1, hỗ trợ VietQR & USDT.`;
+
+const productJsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    '@id': `${canonicalUrl}#product`,
+    name: product.name,
+    description: `${product.desc} Kích hoạt tự động trong 30 giây qua Bot @chatgpsplusbot, bảo hành 1 đổi 1.`,
+    category: categoryName,
+    brand: {
+      '@type': 'Brand',
+      name: product.name.split(/[/(]/)[0].trim()
+    },
+    seller: {
+      '@id': 'https://aimarket.win/#organization'
+    },
+    offers: {
+      '@type': 'AggregateOffer',
+      url: canonicalUrl,
+      priceCurrency: 'VND',
+      lowPrice: REF_PRICE_NUMERIC_VND,
+      offerCount: '3',
+      availability: 'https://schema.org/InStock',
+      seller: {
+        '@id': 'https://aimarket.win/#organization'
+      }
+    }
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: productFaqs.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a
+      }
+    }))
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: 'https://aimarket.win/' },
+      { '@type': 'ListItem', position: 2, name: 'Kho AI & Hạ Tầng MMO', item: 'https://aimarket.win/kho-ai-ha-tang-mmo/' },
+      { '@type': 'ListItem', position: 3, name: product.name, item: canonicalUrl }
+    ]
+  }
+];
+---
+
+<Layout
+  lang="vi"
+  alternateUrl={alternateUrl}
+  emitHreflang={true}
+  title={pageTitle}
+  description={pageDescription}
+  activeNav="Kho AI & Hạ Tầng MMO"
+  stickyCtaProduct={product}
+  jsonLd={productJsonLd}
+>
+  <Fragment slot="head">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" /></noscript>
+  </Fragment>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+    <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-xs text-slate-400 mb-6">
+      <a href="/" class="hover:text-emerald-400 transition-colors">Trang chủ</a>
+      <span>/</span>
+      <a href="/kho-ai-ha-tang-mmo/" class="hover:text-emerald-400 transition-colors">Kho 84+ Tool AI &amp; MMO</a>
+      <span>/</span>
+      <span class="text-emerald-400 font-semibold">{product.name}</span>
+    </nav>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-8 space-y-8">
+        <!-- Hero Product Terminal Card -->
+        <section class="terminal-widget p-6 sm:p-8">
+          <div class="flex flex-wrap items-start justify-between gap-4 mb-5">
+            <div class="flex items-center gap-4">
+              <div
+                class="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl border shadow-lg shrink-0"
+                style={`background: ${product.color}18; color: ${product.color}; border-color: ${product.color}35;`}
+              >
+                <i class={`fa-solid ${product.icon}`}></i>
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                  <span class={`px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${product.tagColor}`}>
+                    {product.tag}
+                  </span>
+                  <span class="text-xs text-slate-400 font-medium">{categoryName}</span>
+                </div>
+                <span class="text-xs font-mono font-bold text-emerald-400">
+                  ● AUTO-BOT 30S · BẢO HÀNH 1 ĐỔI 1
+                </span>
+              </div>
+            </div>
+
+            <div class="terminal-panel px-4 py-2.5 text-right shrink-0">
+              <span class="block text-[10px] uppercase tracking-wider text-slate-400">Giá tham khảo</span>
+              <span class="text-base sm:text-lg font-extrabold font-mono text-emerald-400">
+                Chỉ từ {REF_PRICE_MONTH_VI}
+              </span>
+            </div>
+          </div>
+
+          <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-tight mb-3">
+            Mua {product.name} Bản Quyền — {REF_PRICE_SHORT_VI}
+          </h1>
+
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">
+            {product.desc} Kích hoạt hoàn toàn tự động qua Bot Telegram <strong class="text-white">@chatgpsplusbot</strong> trong khoảng 30 giây, hỗ trợ thanh toán VietQR ngân hàng, MoMo và USDT (Binance Pay).
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-3 mb-4">
+            <a
+              href={botUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-bot-track="bot"
+              data-bot-source="bofu_hero_vi"
+              data-bot-product={product.id}
+              class="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-emerald-500/20 transition-all"
+            >
+              <i class="fa-brands fa-telegram text-lg"></i>
+              <span>Mở Bot Mua Ngay (@chatgpsplusbot) ↗</span>
+            </a>
+
+            <button
+              type="button"
+              id="copyToolNameBtn"
+              data-copy-text={product.name}
+              class="px-4 py-3.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 text-slate-200 border border-slate-700 text-xs font-bold transition-all whitespace-nowrap cursor-pointer"
+            >
+              📋 Copy tên: "{product.name}"
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-800/80 text-xs text-slate-400">
+            <div class="flex flex-wrap items-center gap-4">
+              <a href={SUPPORT_URL} target="_blank" rel="noopener noreferrer" data-bot-track="support" data-bot-source="bofu_hero_vi" class="text-emerald-400 hover:underline font-semibold">
+                💬 Tư vấn &amp; hỗ trợ 24/7 (@willrichus) ↗
+              </a>
+              <a href="/cong-cu-tinh-chi-phi-ai-mmo/" class="hover:text-white transition-colors">
+                🧮 Tính chi phí combo AI →
+              </a>
+            </div>
+            <a href={BINANCE_REF_URL} target="_blank" rel="noopener noreferrer sponsored" data-bot-track="binance_ref" data-bot-source="bofu_hero_vi" class="text-amber-400 hover:underline font-semibold">
+              Tạo ví Binance Pay (USDT 0% phí) ↗
+            </a>
+          </div>
+
+          <p class="text-[11px] text-slate-500 mt-3 leading-relaxed">
+            *Mức giá "từ 80.000đ/tháng" là giá tham khảo theo chu kỳ/loại gói. Bấm nút Mở Bot phía trên, chạm <strong>Start</strong> và chọn đúng <strong>"{product.name}"</strong> để xem báo giá trực tiếp theo ngày.
+          </p>
+        </section>
+
+        <!-- 3-Step Flow -->
+        <section class="terminal-widget p-6 sm:p-7">
+          <h2 class="text-lg sm:text-xl font-extrabold text-white mb-4">
+            Quy Trình 3 Bước Nhận {product.name} Trong 30 Giây
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="terminal-panel p-4">
+              <span class="text-xs font-mono font-bold text-emerald-400">BƯỚC 01</span>
+              <h3 class="text-sm font-bold text-white mt-1 mb-1">Mở Bot &amp; Bấm Start</h3>
+              <p class="text-xs text-slate-400 leading-relaxed">Chạm nút Mở Bot để vào <code>@chatgpsplusbot</code> và bấm <strong>Start</strong> trên Telegram.</p>
+            </div>
+            <div class="terminal-panel p-4">
+              <span class="text-xs font-mono font-bold text-cyan-400">BƯỚC 02</span>
+              <h3 class="text-sm font-bold text-white mt-1 mb-1">Chọn "{product.name}"</h3>
+              <p class="text-xs text-slate-400 leading-relaxed">Chọn thời hạn phù hợp và quét mã VietQR ngân hàng, ví MoMo hoặc USDT Binance Pay.</p>
+            </div>
+            <div class="terminal-panel p-4">
+              <span class="text-xs font-mono font-bold text-amber-400">BƯỚC 03</span>
+              <h3 class="text-sm font-bold text-white mt-1 mb-1">Nhận Tài Khoản 30s</h3>
+              <p class="text-xs text-slate-400 leading-relaxed">Bot gửi tự động thông tin đăng nhập/key kèm chế độ bảo hành 1 đổi 1 suốt kỳ.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Comparison Table -->
+        <section class="terminal-widget p-6 sm:p-7">
+          <h2 class="text-lg sm:text-xl font-extrabold text-white mb-4">
+            So Sánh Mua Lẻ Trực Tiếp vs Bot @chatgpsplusbot
+          </h2>
+          <div class="terminal-panel overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="border-b border-slate-800 text-[11px] font-mono uppercase text-slate-400">
+                <tr>
+                  <th class="px-4 py-3">Tiêu chí</th>
+                  <th class="px-4 py-3">Mua lẻ USD chính hãng</th>
+                  <th class="px-4 py-3 text-emerald-400">Bot @chatgpsplusbot (AIMARKET.WIN)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800/80 text-slate-300">
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-white">Chi phí tham khảo</td>
+                  <td class="px-4 py-3 text-slate-400">Thu ngoại tệ theo gói lẻ hàng tháng</td>
+                  <td class="px-4 py-3 font-bold text-emerald-400">Chỉ từ {REF_PRICE_MONTH_VI}</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-white">Phương thức thanh toán</td>
+                  <td class="px-4 py-3 text-slate-400">Yêu cầu thẻ Visa/Mastercard quốc tế</td>
+                  <td class="px-4 py-3">VietQR Ngân hàng VNĐ, MoMo &amp; USDT Binance Pay</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-white">Thời gian nhận hàng</td>
+                  <td class="px-4 py-3 text-slate-400">Tự cấu hình thủ công</td>
+                  <td class="px-4 py-3">Giao tự động 24/7 trong ~30 giây</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-white">Hỗ trợ &amp; Bảo hành</td>
+                  <td class="px-4 py-3 text-slate-400">Ticket email tiếng Anh</td>
+                  <td class="px-4 py-3">Bảo hành 1 đổi 1 + Hỗ trợ Việt/Anh @willrichus</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Product FAQ -->
+        <section class="terminal-widget p-6 sm:p-7">
+          <h2 class="text-lg sm:text-xl font-extrabold text-white mb-4">
+            Câu Hỏi Thường Gặp Về {product.name}
+          </h2>
+          <div class="space-y-3">
+            {productFaqs.map((faq) => (
+              <div class="terminal-panel p-4">
+                <h3 class="text-xs sm:text-sm font-bold text-white mb-1.5">{faq.q}</h3>
+                <p class="text-xs text-slate-400 leading-relaxed">{faq.a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <!-- Related Articles -->
+        {relatedArticles.length > 0 && (
+          <section class="terminal-widget p-6 sm:p-7">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <h2 class="text-lg font-extrabold text-white">Hướng Dẫn &amp; Tin Liên Quan</h2>
+              <a href="/huong-dan-ve-ai/" class="text-xs font-bold text-emerald-400 hover:underline">Xem tất cả →</a>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {relatedArticles.map((art) => (
+                <a href={`/p/${art.slug}/`} class="terminal-panel p-3.5 hover:border-emerald-500/40 transition-colors block group">
+                  <p class="text-xs font-bold text-white group-hover:text-emerald-400 line-clamp-2 mb-1.5">{art.title}</p>
+                  <span class="text-[11px] text-slate-400">{art.date || 'Mới cập nhật'}</span>
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <!-- Sibling Tools in Same Category -->
+        {siblings.length > 0 && (
+          <section class="terminal-widget p-6 sm:p-7">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <h2 class="text-lg font-extrabold text-white">Công Cụ Cùng Nhóm {categoryName}</h2>
+              <a href="/kho-ai-ha-tang-mmo/" class="text-xs font-bold text-emerald-400 hover:underline">Kho 84+ Tools →</a>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+              {siblings.map((sib) => (
+                <a href={`/mua/${sib.id}/`} class="terminal-panel p-3.5 hover:border-emerald-500/40 transition-colors flex items-center justify-between gap-2 group">
+                  <div class="min-w-0">
+                    <p class="text-xs font-bold text-white group-hover:text-emerald-400 truncate">{sib.name}</p>
+                    <p class="text-[11px] font-mono text-emerald-400 mt-0.5">{REF_PRICE_SHORT_VI}</p>
+                  </div>
+                  <span class="text-xs text-slate-400 group-hover:text-emerald-400">→</span>
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
+
+      <AiStoreTerminalSidebar lang="vi" mode="home" />
+    </div>
+  </div>
+
+  <script is:inline>
+    document.addEventListener('DOMContentLoaded', () => {
+      const btn = document.getElementById('copyToolNameBtn');
+      if (!btn) return;
+      const origText = btn.textContent;
+      btn.addEventListener('click', async () => {
+        const val = btn.getAttribute('data-copy-text') || '';
+        try {
+          await navigator.clipboard.writeText(val);
+          btn.textContent = `✓ Đã copy: "${val}"`;
+          setTimeout(() => {
+            btn.textContent = origText;
+          }, 2200);
+        } catch {
+          btn.textContent = val;
+        }
+      });
+    });
+  </script>
+</Layout>

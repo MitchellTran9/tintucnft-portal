@@ -86,7 +86,7 @@ const homeJsonLd = [
             <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
               <div class="md:col-span-7 overflow-hidden rounded-2xl aspect-video bg-slate-950 border border-slate-800 shadow-inner">
                 <a href={`/en/p/${heroArticle.slug}/`} class="block w-full h-full relative group">
-                  <img src={heroArticle.featuredImage} alt={heroArticle.title} width="1200" height="675" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="eager" decoding="async" />
+                  <img src={heroArticle.featuredImage} alt={heroArticle.title} width="1200" height="675" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="eager" fetchpriority="high" decoding="async" />
                 </a>
               </div>
               <div class="md:col-span-5 flex flex-col justify-between h-full">
@@ -256,7 +256,7 @@ const homeJsonLd = [
                   src={item.image}
                   alt={item.title}
                   width="960"
-                  height="420"
+                  height="540"
                   loading="lazy"
                   decoding="async"
                   class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"

@@ -19,7 +19,7 @@ export const products = [
     category: "ai_chat",
     tag: "Bestseller",
     tagColor: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
-    desc: "Unlock GPT-4o, o1 reasoning, Canvas, advanced data analysis, and unlimited DALL-E 3 image generation.",
+    desc: "Unlock latest OpenAI flagship models, Deep Research, Canvas, advanced data analysis, and native image generation.",
     icon: "fa-robot",
     color: "#10b981",
     botCmd: "chatgpt"
@@ -30,14 +30,14 @@ export const products = [
     category: "ai_chat",
     tag: "Top Rated",
     tagColor: "bg-amber-500/10 text-amber-400 border-amber-500/20",
-    desc: "State-of-the-art coding and complex reasoning with Claude 3.5 Sonnet & Opus, 200k tokens context window.",
+    desc: "State-of-the-art coding and complex reasoning with latest Claude Sonnet & Opus models and 200k+ context window.",
     icon: "fa-brain",
     color: "#f59e0b",
     botCmd: "claude"
   },
   {
     id: "grok",
-    name: "xAI Grok 2 / Premium",
+    name: "xAI Grok / SuperGrok",
     category: "ai_chat",
     tag: "Hot Trend",
     tagColor: "bg-blue-500/10 text-blue-400 border-blue-500/20",
@@ -63,7 +63,7 @@ export const products = [
     category: "ai_chat",
     tag: "Reasoning AI",
     tagColor: "bg-indigo-500/10 text-indigo-400 border-indigo-500/20",
-    desc: "Ultra cost-effective mathematical and coding reasoning model for quantitative traders and engineers.",
+    desc: "Ultra cost-effective mathematical and coding reasoning model for software developers and data engineers.",
     icon: "fa-microchip",
     color: "#6366f1",
     botCmd: "deepseek"
@@ -74,7 +74,7 @@ export const products = [
     category: "ai_chat",
     tag: "Long Context",
     tagColor: "bg-purple-500/10 text-purple-400 border-purple-500/20",
-    desc: "Process millions of words in seconds, instant financial report extraction, books, and legal documents.",
+    desc: "Process millions of words in seconds, instant technical manual extraction, books, and legal documents.",
     icon: "fa-file-lines",
     color: "#a855f7",
     botCmd: "kimi"
@@ -131,7 +131,7 @@ export const products = [
     category: "ai_code",
     tag: "#1 AI IDE",
     tagColor: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
-    desc: "The world's leading AI-first code editor. Autocompletes multiple lines and edits entire repos with Claude 3.5 Sonnet.",
+    desc: "The world's leading AI-first code editor. Autocompletes multiple lines and edits entire repos across frontier models.",
     icon: "fa-terminal",
     color: "#10b981",
     botCmd: "cursor"
@@ -175,7 +175,7 @@ export const products = [
     category: "ai_code",
     tag: "High Uptime",
     tagColor: "bg-blue-500/10 text-blue-400 border-blue-500/20",
-    desc: "Fast PaaS cloud hosting for Telegram bots, trading EA backends, API webhooks, and databases.",
+    desc: "Fast PaaS cloud hosting for Telegram bots, automation workers, API webhooks, and databases.",
     icon: "fa-server",
     color: "#3b82f6",
     botCmd: "railway"
@@ -228,7 +228,7 @@ export const products = [
   },
   {
     id: "runway",
-    name: "Runway Gen-2 / Gen-3 Alpha",
+    name: "Runway Gen-3 / Gen-4",
     category: "ai_media",
     tag: "Cinematic",
     tagColor: "bg-violet-500/10 text-violet-400 border-violet-500/20",
@@ -786,7 +786,7 @@ export const products = [
     category: "digital_acc",
     tag: "Deep Focus",
     tagColor: "bg-purple-500/10 text-purple-400 border-purple-500/20",
-    desc: "Scientifically engineered neural phase-locking audio designed to achieve deep flow states during work & trading.",
+    desc: "Scientifically engineered neural phase-locking audio designed to achieve deep flow states during coding and deep work.",
     icon: "fa-headphones",
     color: "#a855f7",
     botCmd: "brainfm"
@@ -808,7 +808,7 @@ export const products = [
     category: "digital_acc",
     tag: "Metaverse",
     tagColor: "bg-blue-500/10 text-blue-400 border-blue-500/20",
-    desc: "Discounted genuine Robux packs and official monthly Premium stipend with in-game trading privileges.",
+    desc: "Discounted genuine Robux packs and official monthly Premium stipend with in-game item exchange privileges.",
     icon: "fa-shapes",
     color: "#3b82f6",
     botCmd: "roblox"
@@ -898,7 +898,7 @@ export const products = [
     category: "edu_office",
     tag: "Practical Skills",
     tagColor: "bg-purple-500/10 text-purple-400 border-purple-500/20",
-    desc: "Unlimited learning across 11,000+ top-rated courses spanning coding, algorithmic trading, and digital business.",
+    desc: "Unlimited learning across 11,000+ top-rated courses spanning coding, AI automation, and digital business.",
     icon: "fa-chalkboard-user",
     color: "#a855f7",
     botCmd: "udemy"
