@@ -28,11 +28,15 @@ function fixSitemapLastmod() {
       'astro:build:done': ({ dir }) => {
         const distDir = fileURLToPath(dir);
         const fallbackDate = `${new Date().toISOString().split('T')[0]}T00:00:00Z`;
-        const files = fs.readdirSync(distDir).filter((f) => /^sitemap-\d+\.xml$/.test(f));
+        const files = fs.readdirSync(distDir).filter((f) => /^sitemap-\d+\.xml$/.test(f)).sort();
+        /** @type {Record<string, string>} */
+        const fileMaxLastmod = {};
 
         for (const file of files) {
           const xmlPath = path.join(distDir, file);
           let xml = fs.readFileSync(xmlPath, 'utf8');
+          let maxTs = 0;
+          let maxIso = fallbackDate;
           xml = xml.replace(/<url><loc>([^<]+)<\/loc>(?:<lastmod>[^<]*<\/lastmod>)?<\/url>/g, (_, loc) => {
             let relPath = '/';
             try {
@@ -54,9 +58,35 @@ function fixSitemapLastmod() {
                 realLastmod = modMatch[1];
               }
             }
+            const parsedTs = Date.parse(realLastmod);
+            if (!Number.isNaN(parsedTs) && parsedTs >= maxTs) {
+              maxTs = parsedTs;
+              maxIso = realLastmod;
+            }
             return `<url><loc>${loc}</loc><lastmod>${realLastmod}</lastmod></url>`;
           });
           fs.writeFileSync(xmlPath, xml, 'utf8');
+          fileMaxLastmod[file] = maxIso;
+        }
+
+        const indexPath = path.join(distDir, 'sitemap-index.xml');
+        if (fs.existsSync(indexPath)) {
+          let indexXml = fs.readFileSync(indexPath, 'utf8');
+          indexXml = indexXml.replace(
+            /<sitemap>\s*<loc>([^<]+)<\/loc>(?:\s*<lastmod>[^<]*<\/lastmod>)?\s*<\/sitemap>/g,
+            (_, loc) => {
+              const name = path.basename(loc);
+              const lm = fileMaxLastmod[name] || fallbackDate;
+              return `<sitemap><loc>${loc}</loc><lastmod>${lm}</lastmod></sitemap>`;
+            }
+          );
+          fs.writeFileSync(indexPath, indexXml, 'utf8');
+        }
+
+        if (files.length === 1) {
+          fs.copyFileSync(path.join(distDir, files[0]), path.join(distDir, 'sitemap.xml'));
+        } else if (fs.existsSync(indexPath)) {
+          fs.copyFileSync(indexPath, path.join(distDir, 'sitemap.xml'));
         }
       },
     },
