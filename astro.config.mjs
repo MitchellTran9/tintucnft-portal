@@ -5,6 +5,7 @@ import sitemap from '@astrojs/sitemap';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { INDEXED_BOFU_SET } from './src/data/bofuSeoContent.js';
 
 const QUARANTINED_PATHS = new Set([
   '/p/chi/',
@@ -110,7 +111,12 @@ export default defineConfig({
         }
         try {
           const p = new URL(page).pathname;
-          return !QUARANTINED_PATHS.has(p);
+          if (QUARANTINED_PATHS.has(p)) return false;
+          const bofuMatch = p.match(/^\/(?:mua|en\/buy)\/([^/]+)\/$/);
+          if (bofuMatch && !INDEXED_BOFU_SET.has(bofuMatch[1])) {
+            return false;
+          }
+          return true;
         } catch {
           return true;
         }
