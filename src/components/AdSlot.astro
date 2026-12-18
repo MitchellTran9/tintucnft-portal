@@ -254,15 +254,16 @@ const mrecTopDeals = ad.tickerRows.slice(0, 5);
           </p>
         </div>
 
-        <!-- Zone 2: Balanced Wide Live Feed Stage -->
-        <div class="ed-motion-stage hidden lg:block w-[390px] h-[74px] shrink-0" aria-hidden="true">
+        <!-- Zone 2: Clean Topic Highlights Stage (Zero cryptic codes or double-tags) -->
+        <div class="ed-motion-stage hidden lg:block w-[420px] h-[74px] px-3.5 shrink-0" aria-hidden="true">
           <div class="ed-marquee-track ed-marquee-slow">
             {tickerDoubled.map((row) => (
               <div class="ed-ticker-row">
-                <span class={`ed-ticker-code ed-tone-${row.tone}`}>{row.code}</span>
+                <span
+                  class={`ed-live-dot ${row.tone === 'amber' || row.tone === 'gold' ? 'ed-dot-gold' : row.tone === 'cyan' ? 'ed-dot-cyan' : 'ed-dot-emerald'}`}
+                ></span>
                 <span class="ed-ticker-name">{row.name}</span>
                 <span class="ed-ticker-meta">
-                  <span class="ed-deal-head-sub">{row.old}</span>
                   <span class={`ed-ticker-tag ed-tone-${row.tone}`}>{row.tag}</span>
                 </span>
               </div>
@@ -317,8 +318,8 @@ const mrecTopDeals = ad.tickerRows.slice(0, 5);
         </div>
 
         <!-- Zone 2: Animated Live Market SVG Chart + Ticker Stage -->
-        <div class="ed-motion-stage ed-motion-stage-gold hidden lg:flex items-center gap-3 w-[380px] h-[78px] px-3.5 shrink-0" aria-hidden="true">
-          <svg viewBox="0 0 150 56" class="w-[144px] h-[52px] shrink-0 overflow-visible" fill="none">
+        <div class="ed-motion-stage ed-motion-stage-gold hidden lg:flex items-center gap-3 w-[410px] h-[78px] px-3.5 shrink-0" aria-hidden="true">
+          <svg viewBox="0 0 150 56" class="w-[118px] h-[48px] shrink-0 overflow-visible" fill="none">
             <defs>
               <linearGradient id="stGoldArea" x1="0" y1="0" x2="0" y2="56" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.32" />

@@ -1,5 +1,4 @@
 ---
-import AdSlot from './AdSlot.astro';
 import {
   BOT_BASE_URL,
   BINANCE_REF_URL,
@@ -41,10 +40,10 @@ const topTools = [
 <aside
   data-sidebar-kind="aimarket-terminal"
   data-sidebar-mode={mode}
-  aria-label={isEn ? '84+ AI Store & Editorial Picks' : 'Bảng giá Kho 84+ Tool AI & Quảng cáo'}
+  aria-label={isEn ? '84+ AI Store & Latest News' : 'Bảng giá Kho 84+ Tool AI'}
   class={isArticle
     ? 'lg:col-span-4 grid grid-cols-1 md:grid-cols-2 lg:flex lg:flex-col lg:self-stretch gap-5'
-    : 'lg:col-span-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-5 lg:sticky lg:top-24'}
+    : 'lg:col-span-4 flex flex-col gap-5 lg:sticky lg:top-24'}
 >
   <!-- WIDGET 1: LIVE PRICE-COMPARE HOUSE UTILITY (BITCOIN.COM RIGHT-RAIL STYLE) -->
   <section data-widget="ai-price-tape" class="terminal-widget p-5 sm:p-6 flex flex-col justify-between">
@@ -140,7 +139,7 @@ const topTools = [
   {isArticle && latestArticles.length > 0 && (
     <section
       data-widget="editorial-latest"
-      class="ed-latest-card p-5"
+      class="ed-latest-card p-5 lg:sticky lg:top-24"
       aria-label={isEn ? 'Latest briefings' : 'Tin mới nhất'}
     >
       <div class="flex items-center justify-between pb-3 mb-3 border-b terminal-divider">
@@ -189,14 +188,4 @@ const topTools = [
       </div>
     </section>
   )}
-
-  <!-- WIDGET 2 / STICKY EDITORIAL MREC AD (BLOOMBERG BUSINESSWEEK STYLE) -->
-  <div class={isArticle ? 'md:col-span-2 lg:col-span-1 lg:sticky lg:top-24' : ''}>
-    <AdSlot
-      placement="sidebar-mrec"
-      lang={lang}
-      campaignId="sidebar-mrec-store"
-      sticky={false}
-    />
-  </div>
 </aside>
