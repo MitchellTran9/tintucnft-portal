@@ -719,6 +719,34 @@ html:not(.dark) .ed-ad-binance-link {
   color: #b45309 !important;
 }
 
+.ed-ad-binance-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 9999px;
+  background-color: rgba(245, 158, 11, 0.16) !important;
+  border: 1px solid rgba(251, 191, 36, 0.42) !important;
+  color: #fbbf24 !important;
+  font-weight: 700;
+  font-size: 11px;
+  text-decoration: none !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.ed-ad-binance-pill:hover {
+  background-color: rgba(245, 158, 11, 0.26) !important;
+  border-color: rgba(251, 191, 36, 0.7) !important;
+}
+html:not(.dark) .ed-ad-binance-pill {
+  background-color: #fef3c7 !important;
+  border-color: #f59e0b !important;
+  color: #92400e !important;
+}
+html:not(.dark) .ed-ad-binance-pill:hover {
+  background-color: #fde68a !important;
+  color: #78350f !important;
+}
+
 .ed-ad-unit {
   background-color: #0d1117 !important;
   border: 1px solid rgba(255, 255, 255, 0.12) !important;
@@ -826,6 +854,56 @@ html:not(.dark) .ed-ad-unit:hover {
 .ed-ad-unit:hover .ed-ad-cta-gold {
   background-color: #fbbf24 !important;
   color: #090d16 !important;
+}
+
+.ed-ad-cta-emerald {
+  background: linear-gradient(135deg, #10b981 0%, #34d399 100%) !important;
+  color: #04130e !important;
+  border: 1px solid #6ee7b7 !important;
+  font-weight: 800 !important;
+  box-shadow: 0 6px 18px -4px rgba(16, 185, 129, 0.45);
+}
+.ed-ad-cta-emerald:hover {
+  background: linear-gradient(135deg, #34d399 0%, #6ee7b7 100%) !important;
+  color: #04130e !important;
+}
+
+.ed-ad-cta-binance {
+  background-color: rgba(245, 158, 11, 0.14) !important;
+  color: #fcd34d !important;
+  border: 1px solid rgba(251, 191, 36, 0.42) !important;
+  font-weight: 700 !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.ed-ad-cta-binance:hover {
+  background-color: rgba(245, 158, 11, 0.25) !important;
+  border-color: rgba(251, 191, 36, 0.75) !important;
+  color: #fef3c7 !important;
+}
+
+.ed-pay-chip-usdt {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  background-color: rgba(245, 158, 11, 0.15) !important;
+  border: 1px solid rgba(251, 191, 36, 0.35) !important;
+  color: #fbbf24 !important;
+}
+.ed-pay-chip-bot {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  background-color: rgba(16, 185, 129, 0.14) !important;
+  border: 1px solid rgba(52, 211, 153, 0.3) !important;
+  color: #6ee7b7 !important;
 }
 
 /* ========================================================
@@ -1032,6 +1110,142 @@ html:not(.dark) .ed-ad-unit:hover {
 .ed-tone-gold {
   color: #fbbf24 !important;
   background: rgba(245, 158, 11, 0.16);
+}
+
+/* ========================================================
+   ENLARGED POPULAR AI PRODUCT & USDT PRICE SHOWCASE BOARD
+   ======================================================== */
+.ed-deal-board {
+  background-color: #070a11 !important;
+  border: 1px solid rgba(52, 211, 153, 0.28) !important;
+  border-radius: 11px;
+  overflow: hidden;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 0 24px -10px rgba(16, 185, 129, 0.35);
+  transition: border-color 0.16s ease;
+}
+.ed-deal-board:hover {
+  border-color: rgba(52, 211, 153, 0.52) !important;
+}
+
+.ed-deal-board-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 11px;
+  background-color: rgba(16, 185, 129, 0.08) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+.ed-deal-head-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #34d399 !important;
+}
+.ed-deal-head-sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  color: #94a3b8 !important;
+}
+
+.ed-deal-marquee-track {
+  display: flex;
+  flex-direction: column;
+  animation: edMarqueeY 24s linear infinite;
+  will-change: transform;
+}
+.ed-deal-marquee-mobile {
+  animation-duration: 32s;
+}
+.ed-ad-unit:hover .ed-deal-marquee-track {
+  animation-play-state: paused;
+}
+
+.ed-deal-pair-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  height: 38px;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.ed-deal-cell,
+.ed-deal-mobile-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 34px;
+  padding: 0 9px;
+  border-radius: 7px;
+  background-color: rgba(255, 255, 255, 0.028) !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  font-variant-numeric: tabular-nums;
+}
+.ed-deal-mobile-row {
+  height: 35px;
+  margin-bottom: 3px;
+  flex-shrink: 0;
+}
+
+.ed-deal-name {
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #ffffff !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ed-deal-cycle {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  color: #94a3b8 !important;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ed-deal-pricing {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.ed-deal-old {
+  font-size: 10.5px;
+  color: #64748b !important;
+  text-decoration: line-through;
+}
+
+.ed-deal-price {
+  font-size: 13px;
+  font-weight: 800;
+  color: #34d399 !important;
+  letter-spacing: -0.02em;
+}
+.ed-deal-price small {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #6ee7b7 !important;
+  margin-left: 2px;
+}
+
+.ed-deal-save {
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 4px;
 }
 
 /* SmartTrader SVG Chart Animation */

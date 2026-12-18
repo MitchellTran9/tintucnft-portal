@@ -3,8 +3,6 @@ import AdSlot from './AdSlot.astro';
 import {
   BOT_BASE_URL,
   BINANCE_REF_URL,
-  REF_PRICE_SHORT_VI,
-  REF_PRICE_SHORT_EN,
   buildBotUrl,
 } from '../data/botLinks';
 
@@ -32,10 +30,11 @@ const binanceRefUrl = BINANCE_REF_URL;
 const articleHrefPrefix = isEn ? '/en/p/' : '/p/';
 
 const topTools = [
-  { name: 'ChatGPT Plus / Team', retail: '$20', cmd: 'chatgpt' },
-  { name: 'Claude Pro (Sonnet/Opus)', retail: '$20', cmd: 'claude' },
-  { name: 'Cursor Pro AI IDE', retail: '$20', cmd: 'cursor' },
-  { name: 'CapCut Pro + ElevenLabs', retail: '$32', cmd: 'capcut' },
+  { name: isEn ? 'ChatGPT Plus (1 mo)' : 'ChatGPT Plus (1 tháng)', retail: '$20', price: '$6.64 USDT', cmd: 'chatgpt' },
+  { name: isEn ? 'Cursor Pro AI (1 mo)' : 'Cursor Pro AI (1 tháng)', retail: '$20', price: '$10.82 USDT', cmd: 'cursor' },
+  { name: isEn ? 'Gemini AI Pro (3 mos)' : 'Gemini AI Pro (3 tháng)', retail: '$60', price: '$2.47 USDT', cmd: 'googleone' },
+  { name: isEn ? 'CapCut Pro VIP (3 mos)' : 'CapCut Pro VIP (3 tháng)', retail: '$30', price: '$7.62 USDT', cmd: 'capcut' },
+  { name: isEn ? 'Claude Pro (1 mo)' : 'Claude Pro (1 tháng)', retail: '$20', price: '$15.16 USDT', cmd: 'claude' },
 ];
 ---
 
@@ -84,8 +83,8 @@ const topTools = [
             </span>
             <span class="font-mono tabular-nums shrink-0 flex items-center gap-2">
               <span class="text-[11px] text-slate-500 line-through">{item.retail}</span>
-              <span class="text-[11px] font-bold text-emerald-400">
-                {isEn ? `${REF_PRICE_SHORT_EN} ↗` : `${REF_PRICE_SHORT_VI} ↗`}
+              <span class="text-[11.5px] font-extrabold text-emerald-400">
+                {item.price} ↗
               </span>
             </span>
           </a>
@@ -117,7 +116,7 @@ const topTools = [
         </a>
       </div>
       <div class="mt-2 pt-2 border-t terminal-divider flex items-center justify-between gap-2 text-[11px] text-slate-400">
-        <span>{isEn ? 'Pay via USDT / Binance Pay' : 'Hỗ trợ VietQR / Binance Pay'}</span>
+        <span>{isEn ? 'USDT & Binance Pay Only' : 'Chỉ nhận USDT / Binance Pay'}</span>
         <a
           href={binanceRefUrl}
           target="_blank"
@@ -126,13 +125,13 @@ const topTools = [
           data-bot-source="sidebar_helper"
           class="text-amber-400 hover:underline font-semibold whitespace-nowrap"
         >
-          {isEn ? 'Create Binance ↗' : 'Tạo ví Binance ↗'}
+          {isEn ? 'Create Binance Account ↗' : 'Tạo tài khoản Binance ↗'}
         </a>
       </div>
       <p class="text-[10.5px] text-slate-500 mt-1.5 leading-snug">
         {isEn
-          ? '*Reference savings vs solo monthly USD plans; see live prices in Bot.'
-          : '*Mức tiết kiệm tham chiếu so với mua lẻ USD; xem giá thực tế trong Bot.'}
+          ? '*Reference Bot USDT rates vs retail USD; check live stock inside @chatgpsplusbot.'
+          : '*Giá tham chiếu bằng USDT so với giá lẻ hãng; kiểm tra tồn kho trực tiếp trên Bot.'}
       </p>
     </div>
   </section>

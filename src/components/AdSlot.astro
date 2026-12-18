@@ -49,6 +49,16 @@ const unitVariantClass =
 
 const ctaVariantClass = ad.accent === 'gold' ? 'ed-ad-cta-gold' : '';
 const tickerDoubled = [...ad.tickerRows, ...ad.tickerRows];
+
+// Pair popular AI deals into 2-column rows for the enlarged Top Billboard showcase
+const dealPairs = [];
+for (let i = 0; i < ad.tickerRows.length; i += 2) {
+  const first = ad.tickerRows[i];
+  const second = ad.tickerRows[(i + 1) % ad.tickerRows.length];
+  dealPairs.push([first, second]);
+}
+const dealPairsDoubled = [...dealPairs, ...dealPairs];
+const mrecTopDeals = ad.tickerRows.slice(0, 5);
 ---
 
 {placement === 'top-billboard' ? (
@@ -56,82 +66,157 @@ const tickerDoubled = [...ad.tickerRows, ...ad.tickerRows];
     data-ad-slot="top-billboard"
     data-ad-campaign={ad.id}
     data-in-view="true"
-    aria-label={isEn ? 'Sponsored promotion' : 'Quảng cáo tài trợ'}
-    class="ed-ad-well hidden md:block"
+    aria-label={isEn ? 'Sponsored AI store price board' : 'Bảng giá quảng cáo Kho 84+ Tool AI'}
+    class="ed-ad-well"
   >
-    <div class="max-w-[970px] mx-auto px-3 sm:px-4">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6">
+      <!-- Top Utility Bar: Pure USDT & Binance Pay + Direct Registration Link -->
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
         <span class="ed-ad-well-label">
-          {isEn ? 'ADVERTISEMENT · AIMARKET.WIN' : 'QUẢNG CÁO · AIMARKET.WIN'}
+          {isEn ? 'ADVERTISEMENT · AIMARKET.WIN 84+ AI STORE' : 'QUẢNG CÁO · KHO 84+ TOOL AI AIMARKET.WIN'}
         </span>
         <span class="ed-ad-well-helper">
-          <span>{isEn ? 'Need USDT for Bot checkout?' : 'Hỗ trợ VietQR / MoMo · Hoặc USDT:'}</span>
+          <span class="hidden sm:inline">{isEn ? 'Checkout exclusively via USDT & Binance Pay:' : 'Chỉ thanh toán bằng USDT & Binance Pay:'}</span>
+          <span class="sm:hidden">{isEn ? 'USDT / Binance:' : 'Thanh toán USDT:'}</span>
           <a
             href={BINANCE_REF_URL}
             target="_blank"
             rel="noopener noreferrer sponsored"
             data-bot-track="binance_ref"
             data-bot-source="ad_top_helper"
-            class="ed-ad-binance-link"
+            class="ed-ad-binance-pill"
           >
-            {isEn ? 'Create Binance Account ↗' : 'Tạo tài khoản Binance ↗'}
+            <span>{isEn ? 'Create Binance Account ↗' : 'Tạo tài khoản Binance ↗'}</span>
           </a>
         </span>
       </div>
 
-      <a
-        href={ad.href}
-        {...linkProps}
-        data-bot-track={ad.href.includes('chatgpsplusbot') ? 'bot' : ad.href.includes('aihub2027') ? 'community' : 'partner'}
-        data-bot-source="ad_top_billboard"
-        data-bot-product={ad.id}
-        class={`ed-ad-unit ed-ad-billboard ${unitVariantClass} group block relative overflow-hidden`}
+      <!-- Enlarged 3-Zone Deal Billboard (Non-nested links for valid dual-CTA checkout) -->
+      <div
+        class={`ed-ad-unit ed-ad-billboard ${unitVariantClass} group relative overflow-hidden`}
       >
         <div class="ed-ambient-orb" aria-hidden="true"></div>
         <div class="ed-scanline-top" aria-hidden="true"></div>
         <span class="ed-ad-badge" aria-label={isEn ? 'Advertisement' : 'Quảng cáo'}>Ad</span>
 
-        <div class="relative z-10 flex items-center justify-between gap-3 sm:gap-5 px-4 sm:px-5 py-3 sm:py-0 sm:h-[96px]">
-          <!-- Zone 1: Crisp Copy -->
-          <div class="flex-1 min-w-0">
-            <p class={`ed-ad-eyebrow ${accentClass} flex items-center gap-1.5 pr-12 sm:pr-0`}>
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-3.5 lg:gap-4 px-3.5 sm:px-5 py-3.5 sm:py-4">
+          <!-- Zone 1: Compact Value Hook (~24% width on desktop, zero dead space) -->
+          <a
+            href={ad.href}
+            {...linkProps}
+            data-bot-track="bot"
+            data-bot-source="ad_top_billboard_copy"
+            data-bot-product={ad.id}
+            class="lg:col-span-3 min-w-0 block no-underline"
+          >
+            <p class={`ed-ad-eyebrow ${accentClass} flex items-center gap-1.5 pr-12 lg:pr-0`}>
               <span class={`ed-live-dot ${dotClass}`} aria-hidden="true"></span>
               <span class="truncate">{ad.eyebrow}</span>
             </p>
-            <p class="ed-ad-title text-[14px] sm:text-[16.5px] leading-snug truncate">
+            <p class="ed-ad-title text-[16px] sm:text-[18px] leading-tight tracking-tight mt-1">
               {ad.headline}
             </p>
-            <p class="ed-ad-sub text-[11px] sm:text-xs truncate mt-0.5">
-              {ad.subline}
+            <p class="ed-ad-sub text-[11.5px] leading-snug mt-1">
+              {isEn ? 'Instant 30s Telegram Bot · 1:1 Warranty' : 'Giao tự động 30s qua Bot · Bảo hành 1:1'}
             </p>
-          </div>
-
-          <!-- Zone 2: Live Animated HTML5 Ticker Stage (Zero Overlap) -->
-          <div class="ed-motion-stage hidden md:block w-[255px] lg:w-[285px] h-[74px] shrink-0" aria-hidden="true">
-            <div class="ed-marquee-track">
-              {tickerDoubled.map((row) => (
-                <div class="ed-ticker-row">
-                  <span class={`ed-ticker-code ed-tone-${row.tone}`}>{row.code}</span>
-                  <span class="ed-ticker-name">{row.name}</span>
-                  <span class="ed-ticker-meta">
-                    <span class="ed-ticker-old">{row.old}</span>
-                    <span class={`ed-ticker-tag ed-tone-${row.tone}`}>{row.tag}</span>
-                  </span>
-                </div>
-              ))}
+            <div class="mt-2 flex flex-wrap items-center gap-1.5">
+              <span class="ed-pay-chip-usdt">USDT · Binance Pay</span>
+              <span class="ed-pay-chip-bot">84+ Tools</span>
             </div>
-          </div>
+          </a>
 
-          <!-- Zone 3: Shimmer CTA Button -->
-          <div class="shrink-0 pr-8 sm:pr-10">
-            <span class={`ed-ad-cta ${ctaVariantClass} relative overflow-hidden inline-flex items-center gap-1.5 whitespace-nowrap text-xs sm:text-[13px] px-3.5 sm:px-4 py-2 rounded-lg`}>
+          <!-- Zone 2: ENLARGED HERO AI PRODUCT & PRICE BOARD (~58% width on desktop!) -->
+          <a
+            href={ad.href}
+            {...linkProps}
+            data-bot-track="bot"
+            data-bot-source="ad_top_billboard_prices"
+            data-bot-product={ad.id}
+            aria-label={isEn ? 'View popular AI tool USDT prices on Telegram Bot' : 'Xem bảng giá các công cụ AI phổ biến bằng USDT trên Bot'}
+            class="lg:col-span-7 min-w-0 ed-deal-board block no-underline"
+          >
+            <div class="ed-deal-board-head">
+              <span class="ed-deal-head-label">
+                <span class="ed-live-dot ed-dot-emerald" aria-hidden="true"></span>
+                <span>{isEn ? 'BESTSELLING AI TOOLS · LIVE BOT RATES' : 'SẢN PHẨM AI PHỔ BIẾN · GIÁ RẺ TRÊN BOT'}</span>
+              </span>
+              <span class="ed-deal-head-sub hidden sm:inline">
+                {isEn ? 'RETAIL → BOT (USDT)' : 'GIÁ GỐC → GIÁ BOT (USDT)'}
+              </span>
+            </div>
+
+            <!-- Desktop / Tablet 2-Column Price Grid (6 popular AI products visible simultaneously) -->
+            <div class="hidden md:block h-[114px] overflow-hidden px-2.5 py-0.5" aria-hidden="true">
+              <div class="ed-deal-marquee-track">
+                {dealPairsDoubled.map((pair) => (
+                  <div class="ed-deal-pair-row">
+                    {pair.map((item) => (
+                      <div class="ed-deal-cell">
+                        <div class="min-w-0 flex items-center gap-1.5">
+                          <span class={`ed-ticker-code ed-tone-${item.tone}`}>{item.code}</span>
+                          <span class="ed-deal-name">{item.name}</span>
+                          <span class="ed-deal-cycle">{item.cycle}</span>
+                        </div>
+                        <div class="ed-deal-pricing">
+                          <span class="ed-deal-old">{item.old}</span>
+                          <span class="ed-deal-price">{item.priceShort}<small>USDT</small></span>
+                          <span class={`ed-deal-save ed-tone-${item.tone}`}>{item.tag}</span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <!-- Mobile 1-Column Full-Width Price Viewport (3 popular AI deals crisp & legible) -->
+            <div class="md:hidden h-[114px] overflow-hidden px-2.5 py-0.5" aria-hidden="true">
+              <div class="ed-deal-marquee-track ed-deal-marquee-mobile">
+                {tickerDoubled.map((item) => (
+                  <div class="ed-deal-mobile-row">
+                    <div class="min-w-0 flex items-center gap-1.5">
+                      <span class={`ed-ticker-code ed-tone-${item.tone}`}>{item.code}</span>
+                      <span class="ed-deal-name">{item.name}</span>
+                      <span class="ed-deal-cycle">{item.cycle}</span>
+                    </div>
+                    <div class="ed-deal-pricing">
+                      <span class="ed-deal-old">{item.old}</span>
+                      <span class="ed-deal-price">{item.priceShort}<small>USDT</small></span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </a>
+
+          <!-- Zone 3: Dual Action Column (Primary Bot CTA + Direct Binance Registration CTA) -->
+          <div class="lg:col-span-2 shrink-0 flex flex-col sm:flex-row lg:flex-col items-stretch justify-center gap-2 lg:pt-3">
+            <a
+              href={ad.href}
+              {...linkProps}
+              data-bot-track="bot"
+              data-bot-source="ad_top_billboard_cta"
+              data-bot-product={ad.id}
+              class="ed-ad-cta ed-ad-cta-emerald relative overflow-hidden inline-flex items-center justify-center gap-1.5 whitespace-nowrap text-xs sm:text-[13px] px-3.5 py-2.5 rounded-lg flex-1 lg:w-full no-underline"
+            >
               <span class="ed-cta-sheen" aria-hidden="true"></span>
               <span class="relative z-10">{ad.cta}</span>
-              <span class="relative z-10 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">{ad.external ? '↗' : '→'}</span>
-            </span>
+              <span class="relative z-10 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">↗</span>
+            </a>
+
+            <a
+              href={BINANCE_REF_URL}
+              target="_blank"
+              rel="noopener noreferrer sponsored"
+              data-bot-track="binance_ref"
+              data-bot-source="ad_top_billboard_binance"
+              class="ed-ad-cta-binance inline-flex items-center justify-center gap-1 whitespace-nowrap text-[11.5px] px-3 py-2 rounded-lg flex-1 lg:w-full no-underline"
+            >
+              <span>{isEn ? 'Create Binance ↗' : 'Tạo ví Binance ↗'}</span>
+            </a>
           </div>
         </div>
-      </a>
+      </div>
     </div>
   </aside>
 ) : placement === 'home-mid-strip' ? (
@@ -154,7 +239,7 @@ const tickerDoubled = [...ad.tickerRows, ...ad.tickerRows];
       <div class="ed-scanline-top" aria-hidden="true"></div>
       <span class="ed-ad-badge" aria-label={isEn ? 'Advertisement' : 'Quảng cáo'}>Ad</span>
 
-      <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-5 px-4 sm:px-6 py-4 sm:py-0 sm:h-[94px]">
+      <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-5 px-4 sm:px-6 py-4 sm:py-0 sm:h-[96px]">
         <!-- Zone 1: Copy -->
         <div class="flex-1 min-w-0">
           <p class={`ed-ad-eyebrow ${accentClass} flex items-center gap-1.5 pr-12 sm:pr-0`}>
@@ -169,14 +254,15 @@ const tickerDoubled = [...ad.tickerRows, ...ad.tickerRows];
           </p>
         </div>
 
-        <!-- Zone 2: Animated Live Feed Chips -->
-        <div class="ed-motion-stage hidden lg:block w-[310px] h-[72px] shrink-0" aria-hidden="true">
+        <!-- Zone 2: Balanced Wide Live Feed Stage -->
+        <div class="ed-motion-stage hidden lg:block w-[390px] h-[74px] shrink-0" aria-hidden="true">
           <div class="ed-marquee-track ed-marquee-slow">
             {tickerDoubled.map((row) => (
               <div class="ed-ticker-row">
                 <span class={`ed-ticker-code ed-tone-${row.tone}`}>{row.code}</span>
                 <span class="ed-ticker-name">{row.name}</span>
                 <span class="ed-ticker-meta">
+                  <span class="ed-deal-head-sub">{row.old}</span>
                   <span class={`ed-ticker-tag ed-tone-${row.tone}`}>{row.tag}</span>
                 </span>
               </div>
@@ -231,7 +317,7 @@ const tickerDoubled = [...ad.tickerRows, ...ad.tickerRows];
         </div>
 
         <!-- Zone 2: Animated Live Market SVG Chart + Ticker Stage -->
-        <div class="ed-motion-stage ed-motion-stage-gold hidden lg:flex items-center gap-3 w-[320px] h-[76px] px-3 shrink-0" aria-hidden="true">
+        <div class="ed-motion-stage ed-motion-stage-gold hidden lg:flex items-center gap-3 w-[380px] h-[78px] px-3.5 shrink-0" aria-hidden="true">
           <svg viewBox="0 0 150 56" class="w-[144px] h-[52px] shrink-0 overflow-visible" fill="none">
             <defs>
               <linearGradient id="stGoldArea" x1="0" y1="0" x2="0" y2="56" gradientUnits="userSpaceOnUse">
@@ -253,7 +339,7 @@ const tickerDoubled = [...ad.tickerRows, ...ad.tickerRows];
             <circle class="ed-chart-beacon" cx="146" cy="7" r="3.5" fill="#fbbf24" />
           </svg>
 
-          <div class="flex-1 min-w-0 h-[58px] overflow-hidden relative">
+          <div class="flex-1 min-w-0 h-[60px] overflow-hidden relative">
             <div class="ed-marquee-track ed-marquee-slow">
               {tickerDoubled.map((row) => (
                 <div class="ed-ticker-row ed-ticker-compact">
@@ -281,58 +367,209 @@ const tickerDoubled = [...ad.tickerRows, ...ad.tickerRows];
     data-ad-slot="article-mid"
     data-ad-campaign={ad.id}
     data-in-view="true"
-    aria-label={isEn ? 'Sponsored promotion' : 'Quảng cáo tài trợ'}
-    class="max-w-[728px] mx-auto my-8"
+    aria-label={isEn ? 'Sponsored AI store price board' : 'Bảng giá quảng cáo Kho 84+ Tool AI'}
+    class="max-w-[780px] mx-auto my-8"
   >
-    <a
-      href={ad.href}
-      {...linkProps}
-      data-bot-track={ad.href.includes('chatgpsplusbot') ? 'bot' : 'internal'}
-      data-bot-source="ad_article_mid"
-      data-bot-product={ad.id}
-      class={`ed-ad-unit ed-ad-leaderboard ${unitVariantClass} group block relative overflow-hidden`}
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5 px-1">
+      <span class="ed-ad-well-label">
+        {isEn ? 'ADVERTISEMENT · 84+ AI STORE (USDT)' : 'QUẢNG CÁO · BẢNG GIÁ KHO 84+ TOOL AI'}
+      </span>
+      <span class="ed-ad-well-helper">
+        <span>{isEn ? 'USDT / Binance Pay Only:' : 'Chỉ nhận USDT / Binance Pay:'}</span>
+        <a
+          href={BINANCE_REF_URL}
+          target="_blank"
+          rel="noopener noreferrer sponsored"
+          data-bot-track="binance_ref"
+          data-bot-source="ad_article_mid_helper"
+          class="ed-ad-binance-link"
+        >
+          {isEn ? 'Create Binance Account ↗' : 'Tạo tài khoản Binance ↗'}
+        </a>
+      </span>
+    </div>
+
+    <div
+      class={`ed-ad-unit ed-ad-leaderboard ${unitVariantClass} group relative overflow-hidden`}
     >
       <div class="ed-ambient-orb" aria-hidden="true"></div>
       <div class="ed-scanline-top" aria-hidden="true"></div>
       <span class="ed-ad-badge" aria-label={isEn ? 'Advertisement' : 'Quảng cáo'}>Ad</span>
 
-      <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-4 sm:px-5 py-4 sm:py-0 sm:min-h-[96px]">
-        <!-- Zone 1: Copy -->
-        <div class="flex-1 min-w-0 py-1.5">
-          <p class={`ed-ad-eyebrow ${accentClass} flex items-center gap-1.5 pr-12 sm:pr-0`}>
-            <span class={`ed-live-dot ${dotClass}`} aria-hidden="true"></span>
-            <span class="truncate">{ad.eyebrow}</span>
-          </p>
-          <p class="ed-ad-title text-[14px] sm:text-[15.5px] leading-snug">
-            {ad.headline}
-          </p>
-          <p class="ed-ad-sub text-[11px] sm:text-xs leading-snug mt-0.5">
-            {ad.subline}
-          </p>
-        </div>
+      <div class="relative z-10 grid grid-cols-1 md:grid-cols-12 items-center gap-3.5 px-4 sm:px-5 py-4">
+        <!-- Zone 1: Copy + Dual Buttons -->
+        <div class="md:col-span-5 min-w-0 flex flex-col justify-between gap-2.5">
+          <a
+            href={ad.href}
+            {...linkProps}
+            data-bot-track="bot"
+            data-bot-source="ad_article_mid_copy"
+            data-bot-product={ad.id}
+            class="block no-underline"
+          >
+            <p class={`ed-ad-eyebrow ${accentClass} flex items-center gap-1.5 pr-10 md:pr-0`}>
+              <span class={`ed-live-dot ${dotClass}`} aria-hidden="true"></span>
+              <span class="truncate">{ad.eyebrow}</span>
+            </p>
+            <p class="ed-ad-title text-[15px] sm:text-[16px] leading-snug mt-0.5">
+              {ad.headline}
+            </p>
+            <p class="ed-ad-sub text-[11.5px] leading-snug mt-1">
+              {ad.subline}
+            </p>
+          </a>
 
-        <!-- Zone 2: Compact Animated Ticker -->
-        <div class="ed-motion-stage hidden md:block w-[205px] h-[72px] shrink-0" aria-hidden="true">
-          <div class="ed-marquee-track">
-            {tickerDoubled.map((row) => (
-              <div class="ed-ticker-row ed-ticker-compact">
-                <span class="ed-ticker-name">{row.name}</span>
-                <span class={`ed-ticker-tag ed-tone-${row.tone}`}>{row.tag}</span>
-              </div>
-            ))}
+          <div class="flex flex-wrap items-center gap-2 pt-0.5">
+            <a
+              href={ad.href}
+              {...linkProps}
+              data-bot-track="bot"
+              data-bot-source="ad_article_mid"
+              data-bot-product={ad.id}
+              class="ed-ad-cta ed-ad-cta-emerald relative overflow-hidden inline-flex items-center gap-1.5 whitespace-nowrap text-xs px-3.5 py-2 rounded-lg no-underline"
+            >
+              <span class="ed-cta-sheen" aria-hidden="true"></span>
+              <span class="relative z-10">{ad.cta}</span>
+              <span class="relative z-10" aria-hidden="true">↗</span>
+            </a>
+            <a
+              href={BINANCE_REF_URL}
+              target="_blank"
+              rel="noopener noreferrer sponsored"
+              data-bot-track="binance_ref"
+              data-bot-source="ad_article_mid_binance"
+              class="ed-ad-cta-binance inline-flex items-center gap-1 whitespace-nowrap text-[11.5px] px-3 py-2 rounded-lg no-underline"
+            >
+              <span>{isEn ? 'Create Binance ↗' : 'Tạo ví Binance ↗'}</span>
+            </a>
           </div>
         </div>
 
-        <!-- Zone 3: Shimmer CTA -->
-        <div class="shrink-0 sm:pr-9">
-          <span class={`ed-ad-cta ${ctaVariantClass} relative overflow-hidden inline-flex items-center gap-1.5 whitespace-nowrap text-xs px-3.5 py-2 rounded-lg`}>
+        <!-- Zone 2: Enlarged Live AI Product-Price Showcase (~58% width inside articles) -->
+        <a
+          href={ad.href}
+          {...linkProps}
+          data-bot-track="bot"
+          data-bot-source="ad_article_mid_prices"
+          data-bot-product={ad.id}
+          aria-label={isEn ? 'View live AI tool USDT prices' : 'Xem bảng giá các công cụ AI bằng USDT'}
+          class="md:col-span-7 min-w-0 ed-deal-board md:mr-5 block no-underline"
+        >
+          <div class="ed-deal-board-head">
+            <span class="ed-deal-head-label">
+              <span class="ed-live-dot ed-dot-emerald" aria-hidden="true"></span>
+              <span>{isEn ? 'POPULAR TOOLS · BOT USDT RATES' : 'SẢN PHẨM BÁN CHẠY · GIÁ BOT USDT'}</span>
+            </span>
+            <span class="ed-deal-head-sub">USDT</span>
+          </div>
+          <div class="h-[114px] overflow-hidden px-2.5 py-0.5" aria-hidden="true">
+            <div class="ed-deal-marquee-track ed-deal-marquee-mobile">
+              {tickerDoubled.map((item) => (
+                <div class="ed-deal-mobile-row">
+                  <div class="min-w-0 flex items-center gap-1.5">
+                    <span class={`ed-ticker-code ed-tone-${item.tone}`}>{item.code}</span>
+                    <span class="ed-deal-name">{item.name}</span>
+                    {item.cycle && <span class="ed-deal-cycle">{item.cycle}</span>}
+                  </div>
+                  <div class="ed-deal-pricing">
+                    <span class="ed-deal-old">{item.old}</span>
+                    <span class="ed-deal-price">{item.priceShort || item.tag}{item.priceShort && <small>USDT</small>}</span>
+                    {item.priceShort && <span class={`ed-deal-save ed-tone-${item.tone}`}>{item.tag}</span>}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </aside>
+) : ad.isPriceBoard ? (
+  <aside
+    data-ad-slot="sidebar-mrec"
+    data-ad-campaign={ad.id}
+    data-in-view="true"
+    aria-label={isEn ? 'Sponsored AI store price board' : 'Bảng giá quảng cáo Kho 84+ Tool AI'}
+    class={sticky ? 'lg:sticky lg:top-24' : ''}
+  >
+    <div
+      class={`ed-ad-unit ed-ad-mrec ${unitVariantClass} group p-4 sm:p-5 relative overflow-hidden`}
+    >
+      <div class="ed-ambient-orb" aria-hidden="true"></div>
+      <div class="ed-scanline-top" aria-hidden="true"></div>
+      <span class="ed-ad-badge" aria-label={isEn ? 'Advertisement' : 'Quảng cáo'}>Ad</span>
+
+      <div class="relative z-10 flex flex-col gap-3">
+        <a
+          href={ad.href}
+          {...linkProps}
+          data-bot-track="bot"
+          data-bot-source="ad_sidebar_mrec_head"
+          data-bot-product={ad.id}
+          class="block pr-10 no-underline"
+        >
+          <p class={`ed-ad-eyebrow ${accentClass} flex items-center gap-1.5`}>
+            <span class={`ed-live-dot ${dotClass}`} aria-hidden="true"></span>
+            <span>{ad.eyebrow}</span>
+          </p>
+          <p class="ed-ad-title text-[17px] sm:text-[18px] leading-tight tracking-tight mt-1">
+            {ad.headline}
+          </p>
+          <p class="ed-ad-sub text-[11.5px] leading-snug mt-1">
+            {ad.subline}
+          </p>
+        </a>
+
+        <!-- Crisp 5-Row Bestselling AI Price Board inside MREC -->
+        <a
+          href={ad.href}
+          {...linkProps}
+          data-bot-track="bot"
+          data-bot-source="ad_sidebar_mrec_prices"
+          data-bot-product={ad.id}
+          class="ed-deal-board block no-underline px-2.5 py-1.5"
+        >
+          {mrecTopDeals.map((item) => (
+            <div class="ed-deal-mobile-row">
+              <div class="min-w-0 flex items-center gap-1.5">
+                <span class={`ed-ticker-code ed-tone-${item.tone}`}>{item.code}</span>
+                <span class="ed-deal-name">{item.name}</span>
+              </div>
+              <div class="ed-deal-pricing">
+                <span class="ed-deal-old">{item.old}</span>
+                <span class="ed-deal-price">{item.priceShort}<small>USDT</small></span>
+              </div>
+            </div>
+          ))}
+        </a>
+
+        <div class="flex flex-col gap-2 pt-0.5">
+          <a
+            href={ad.href}
+            {...linkProps}
+            data-bot-track="bot"
+            data-bot-source="ad_sidebar_mrec"
+            data-bot-product={ad.id}
+            class="ed-ad-cta ed-ad-cta-emerald relative overflow-hidden w-full inline-flex items-center justify-center gap-1.5 text-xs px-3.5 py-2.5 rounded-lg whitespace-nowrap no-underline"
+          >
             <span class="ed-cta-sheen" aria-hidden="true"></span>
-            <span class="relative z-10">{ad.cta}</span>
-            <span class="relative z-10 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">{ad.external ? '↗' : '→'}</span>
-          </span>
+            <span class="relative z-10">{ad.cta} (@chatgpsplusbot)</span>
+            <span class="relative z-10 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">↗</span>
+          </a>
+
+          <a
+            href={BINANCE_REF_URL}
+            target="_blank"
+            rel="noopener noreferrer sponsored"
+            data-bot-track="binance_ref"
+            data-bot-source="ad_sidebar_mrec_binance"
+            class="ed-ad-cta-binance w-full inline-flex items-center justify-center gap-1 text-[11.5px] px-3 py-2 rounded-lg whitespace-nowrap no-underline"
+          >
+            <span>{isEn ? 'No USDT yet? Create Binance Account ↗' : 'Chưa có USDT? Tạo tài khoản Binance ↗'}</span>
+          </a>
         </div>
       </div>
-    </a>
+    </div>
   </aside>
 ) : (
   <aside
@@ -354,7 +591,6 @@ const tickerDoubled = [...ad.tickerRows, ...ad.tickerRows];
       <div class="ed-scanline-top" aria-hidden="true"></div>
       <span class="ed-ad-badge" aria-label={isEn ? 'Advertisement' : 'Quảng cáo'}>Ad</span>
 
-      <!-- Left Typographic Panel -->
       <div class="col-span-7 p-5 flex flex-col justify-between relative z-10">
         <div>
           <p class={`ed-ad-eyebrow ${accentClass} flex items-center gap-1.5`}>
@@ -378,7 +614,6 @@ const tickerDoubled = [...ad.tickerRows, ...ad.tickerRows];
         </div>
       </div>
 
-      <!-- Right 3D Floating Magazine Cover Artwork with Glass Glint -->
       <div class="col-span-5 relative overflow-hidden bg-[#090d16] min-h-[250px] h-full flex items-center justify-center p-2.5" aria-hidden="true">
         <div class="ed-cover-float relative w-full h-[216px] rounded-lg overflow-hidden border border-white/15 shadow-2xl">
           <img
