@@ -295,7 +295,7 @@ export const AD_CAMPAIGNS = {
     vi: {
       eyebrow: 'KÊNH TELEGRAM CHÍNH THỨC · @AIHUB2027',
       headline: 'Tham Gia Cộng Đồng AI HUB (@aihub2027)',
-      subline: 'Cập nhật tin nóng AI, bộ Prompt ứng dụng thực tế & thông báo ưu đãi kho công cụ mỗi ngày',
+      subline: 'Tin nóng AI 24/7 · Kho Prompt miễn phí & thông báo ưu đãi trên Bot',
       cta: 'Tham gia miễn phí',
     },
     en: {
@@ -316,7 +316,7 @@ export const AD_CAMPAIGNS = {
     vi: {
       eyebrow: 'ĐỐI TÁC HỆ SINH THÁI · SMARTTRADER.VIP',
       headline: 'SmartTrader.vip — Tin Tài Chính, Vĩ Mô & Dữ Liệu 24/7',
-      subline: 'Cổng tin thị trường tài chính, dữ liệu trực tiếp & công cụ phân tích chuyên sâu',
+      subline: 'Cổng tin tài chính, biểu đồ thị trường trực tiếp & công cụ phân tích',
       cta: 'Vào SmartTrader.vip',
     },
     en: {
