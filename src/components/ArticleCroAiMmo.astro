@@ -13,6 +13,7 @@ import {
 } from '../data/botLinks';
 import { products as viProducts } from '../data/mmoProducts';
 import { products as enProducts } from '../data/mmoProductsEn';
+import { INDEXED_BOFU_SET } from '../data/bofuSeoContent';
 
 interface Props {
   lang?: 'vi' | 'en';
@@ -45,7 +46,10 @@ const communityUrl = COMMUNITY_URL;
 const binanceRefUrl = BINANCE_REF_URL;
 
 const matchedProduct = matchProductFromText(textPool, isEn ? enProducts : viProducts, lang);
-const matchedDetailUrl = isEn ? `/en/buy/${matchedProduct.id}/` : `/mua/${matchedProduct.id}/`;
+const hasDedicatedBofuPage = INDEXED_BOFU_SET.has(matchedProduct.id);
+const matchedDetailUrl = hasDedicatedBofuPage
+  ? (isEn ? `/en/buy/${matchedProduct.id}/` : `/mua/${matchedProduct.id}/`)
+  : storeUrl;
 const matchedBotUrl = buildBotUrl(matchedProduct.botCmd);
 const refPriceShort = isEn ? REF_PRICE_SHORT_EN : REF_PRICE_SHORT_VI;
 const refPriceMonth = isEn ? REF_PRICE_MONTH_EN : REF_PRICE_MONTH_VI;

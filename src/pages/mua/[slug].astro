@@ -16,15 +16,15 @@ import {
 
 export async function getStaticPaths() {
   const allViArticles = await getPublishedArticles(null, 'VI');
+  const flagshipProducts = products.filter((p) => INDEXED_BOFU_SET.has(p.id));
 
-  return products.map((product) => {
+  return flagshipProducts.map((product) => {
     const categoryObj = categories.find((c) => c.id === product.category) || {
       id: product.category,
       name: 'Kho AI & Hạ Tầng MMO',
     };
-    const siblings = products
+    const siblings = flagshipProducts
       .filter((p) => p.category === product.category && p.id !== product.id)
-      .sort((a, b) => Number(INDEXED_BOFU_SET.has(b.id)) - Number(INDEXED_BOFU_SET.has(a.id)))
       .slice(0, 4);
 
     const kwTokens = `${product.id} ${product.name}`

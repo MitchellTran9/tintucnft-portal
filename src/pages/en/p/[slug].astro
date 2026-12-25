@@ -18,7 +18,7 @@ import { matchProductFromText } from '../../../data/botLinks';
 import { products as enProducts } from '../../../data/mmoProductsEn.js';
 
 export async function getStaticPaths() {
-  const articles = await getPublishedArticles(null, 'EN', { includeQuarantined: true });
+  const articles = await getPublishedArticles(null, 'EN');
   const seen = new Set();
   const stopWords = new Set(['and', 'for', 'with', 'the', 'how', 'mmo', '2026', 'ai', 'guide', 'scaling']);
   const tokensOf = (a) => {

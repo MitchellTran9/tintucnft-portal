@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { categories, products } from '../data/mmoProducts.js';
+import { INDEXED_BOFU_SET } from '../data/bofuSeoContent.js';
 import {
   BOT_BASE_URL,
   SUPPORT_URL,
@@ -217,6 +218,7 @@ const khoMmoJsonLd = [
       <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
         {products.map((p) => {
           const directBuyLink = buildBotUrl(p.botCmd);
+          const hasDetailPage = INDEXED_BOFU_SET.has(p.id);
           const detailUrl = `/mua/${p.id}/`;
           return (
             <div 
@@ -246,11 +248,15 @@ const khoMmoJsonLd = [
                   </div>
                 </div>
 
-                <!-- Product Name (Links to Dedicated BOFU Page) -->
+                <!-- Product Name (Links to Dedicated BOFU Page only for 28 Flagship Products) -->
                 <h3 class="text-base font-bold text-white group-hover:text-emerald-400 transition-colors mb-2 line-clamp-1">
-                  <a href={detailUrl} class="product-title-link hover:text-emerald-400 transition-colors">
-                    {p.name}
-                  </a>
+                  {hasDetailPage ? (
+                    <a href={detailUrl} class="product-title-link hover:text-emerald-400 transition-colors">
+                      {p.name}
+                    </a>
+                  ) : (
+                    <span>{p.name}</span>
+                  )}
                 </h3>
 
                 <!-- Product Description -->
@@ -283,12 +289,14 @@ const khoMmoJsonLd = [
                     <i class="fa-brands fa-telegram text-sm"></i>
                     <span>Mua Trên Bot</span>
                   </a>
-                  <a
-                    href={detailUrl}
-                    class="py-2.5 px-2.5 rounded-xl text-[11px] font-semibold text-slate-400 hover:text-emerald-400 border border-slate-800 hover:border-emerald-500/40 transition-colors whitespace-nowrap"
-                  >
-                    Chi tiết
-                  </a>
+                  {hasDetailPage && (
+                    <a
+                      href={detailUrl}
+                      class="py-2.5 px-2.5 rounded-xl text-[11px] font-semibold text-slate-400 hover:text-emerald-400 border border-slate-800 hover:border-emerald-500/40 transition-colors whitespace-nowrap"
+                    >
+                      Chi tiết
+                    </a>
+                  )}
                 </div>
               </div>
             </div>

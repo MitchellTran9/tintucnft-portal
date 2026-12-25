@@ -18,7 +18,7 @@ import { matchProductFromText } from '../../data/botLinks';
 import { products as viProducts } from '../../data/mmoProducts.js';
 
 export async function getStaticPaths() {
-  const articles = await getPublishedArticles(null, 'VI', { includeQuarantined: true });
+  const articles = await getPublishedArticles(null, 'VI');
   const seen = new Set();
   const stopWords = new Set(['va', 'cho', 'cua', 'voi', 'trong', 'la', 'khi', 'tu', 'huong', 'dan', 'bi', 'quyet', 'kip', 'toi', 'uu', 'khai', 'thac', 'ket', 'hop', 'mmo', '2026', 'ai']);
   const tokensOf = (a) => {
