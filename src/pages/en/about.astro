@@ -18,6 +18,13 @@ const aboutJsonLd = [
     name: 'Mitch Capital Global',
     alternateName: 'AI Market',
     url: 'https://aimarket.win/en/about/#author',
+    email: 'adm@aimarket.win',
+    contactPoint: {
+      '@type': 'ContactPoint',
+      email: 'adm@aimarket.win',
+      contactType: 'customer support',
+      availableLanguage: ['English', 'Vietnamese']
+    },
     sameAs: ['https://t.me/aihub2027', 'https://t.me/willrichus', 'https://t.me/chatgpsplusbot']
   },
   {
@@ -68,7 +75,9 @@ const aboutJsonLd = [
       <div class="p-8 rounded-2xl bg-slate-900/60 border border-slate-800 flex flex-wrap justify-between items-center gap-4">
         <div>
           <h2 class="text-xl font-bold text-white">Governance &amp; Contact Links</h2>
-          <p class="text-xs text-slate-400 mt-1">Need team bulk billing or 1-on-1 warranty help?</p>
+          <p class="text-xs text-slate-400 mt-1">
+            Official Email: <a href="mailto:adm@aimarket.win" class="text-emerald-400 hover:underline font-mono font-semibold">adm@aimarket.win</a>
+          </p>
         </div>
         <div class="flex flex-wrap gap-3 text-xs">
           <a href="/en/contact/" class="px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 font-bold">Contact Support</a>

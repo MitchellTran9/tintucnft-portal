@@ -9,7 +9,19 @@ const contactJsonLd = [
     url: 'https://aimarket.win/en/contact/',
     name: 'Contact Support — Mitch Capital Global | AI Market',
     inLanguage: 'en-US',
-    isPartOf: { '@id': 'https://aimarket.win/en/#website' }
+    isPartOf: { '@id': 'https://aimarket.win/en/#website' },
+    mainEntity: {
+      '@type': 'Organization',
+      '@id': 'https://aimarket.win/#organization',
+      name: 'Mitch Capital Global',
+      email: 'adm@aimarket.win',
+      contactPoint: {
+        '@type': 'ContactPoint',
+        email: 'adm@aimarket.win',
+        contactType: 'customer support',
+        availableLanguage: ['English', 'Vietnamese']
+      }
+    }
   },
   {
     '@context': 'https://schema.org',
@@ -39,10 +51,10 @@ const contactJsonLd = [
 
     <div class="text-center mb-12">
       <h1 class="text-3xl sm:text-4xl font-extrabold text-white mb-3">Contact Mitch Capital Global</h1>
-      <p class="text-sm sm:text-base text-slate-400 max-w-xl mx-auto">Verified Telegram channels for 24/7 software provisioning, agency billing, and 1-on-1 warranty desk.</p>
+      <p class="text-sm sm:text-base text-slate-400 max-w-xl mx-auto">Verified email and Telegram channels for 24/7 software provisioning, agency billing, partnerships, and 1-on-1 warranty desk.</p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
       <div class="p-6 rounded-2xl bg-slate-900/80 border border-emerald-500/30 flex flex-col justify-between">
         <div><h2 class="text-lg font-bold text-white mb-2">💬 1-on-1 Desk</h2><p class="text-xs text-slate-400 mb-5">Warranty replacements &amp; custom setups.</p></div>
         <a href="https://t.me/willrichus" target="_blank" rel="noopener noreferrer" class="py-3 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-xs text-center">Message @willrichus</a>
@@ -54,6 +66,10 @@ const contactJsonLd = [
       <div class="p-6 rounded-2xl bg-slate-900/80 border border-cyan-500/30 flex flex-col justify-between">
         <div><h2 class="text-lg font-bold text-white mb-2">✈️ AI HUB Channel</h2><p class="text-xs text-slate-400 mb-5">Daily AI releases and prompt blueprints.</p></div>
         <a href="https://t.me/aihub2027" target="_blank" rel="noopener noreferrer" class="py-3 rounded-xl bg-cyan-500 text-slate-950 font-extrabold text-xs text-center">Join @aihub2027</a>
+      </div>
+      <div class="p-6 rounded-2xl bg-slate-900/80 border border-slate-700/80 flex flex-col justify-between">
+        <div><h2 class="text-lg font-bold text-white mb-2">✉️ Official Email</h2><p class="text-xs text-slate-400 mb-5">Business partnerships, agency quotes, editorial feedback, and privacy inquiries.</p></div>
+        <a href="mailto:adm@aimarket.win" class="py-3 rounded-xl bg-slate-800 hover:bg-emerald-500 text-slate-100 hover:text-slate-950 border border-slate-700 font-extrabold text-xs font-mono text-center transition-all">adm@aimarket.win</a>
       </div>
     </div>
   </section>

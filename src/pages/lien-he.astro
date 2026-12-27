@@ -9,7 +9,19 @@ const contactJsonLd = [
     url: 'https://aimarket.win/lien-he/',
     name: 'Liên Hệ Mitch Capital Global | AI Market',
     inLanguage: 'vi-VN',
-    isPartOf: { '@id': 'https://aimarket.win/#website' }
+    isPartOf: { '@id': 'https://aimarket.win/#website' },
+    mainEntity: {
+      '@type': 'Organization',
+      '@id': 'https://aimarket.win/#organization',
+      name: 'Mitch Capital Global',
+      email: 'adm@aimarket.win',
+      contactPoint: {
+        '@type': 'ContactPoint',
+        email: 'adm@aimarket.win',
+        contactType: 'customer support',
+        availableLanguage: ['Vietnamese', 'English']
+      }
+    }
   },
   {
     '@context': 'https://schema.org',
@@ -49,7 +61,7 @@ const contactJsonLd = [
       </p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
       <div class="p-6 rounded-2xl bg-slate-900/80 border border-emerald-500/30 flex flex-col justify-between">
         <div>
           <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">Hỗ Trợ 1-1 Trực Tiếp</span>
@@ -88,10 +100,23 @@ const contactJsonLd = [
           ✈️ Kênh @aihub2027
         </a>
       </div>
+
+      <div class="p-6 rounded-2xl bg-slate-900/80 border border-slate-700/80 flex flex-col justify-between">
+        <div>
+          <span class="text-xs font-bold text-blue-400 uppercase tracking-wider">Email Chính Thức</span>
+          <h2 class="text-xl font-bold text-white mt-2 mb-2">Hợp Tác, Báo Chí &amp; Pháp Lý</h2>
+          <p class="text-xs sm:text-sm text-slate-400 mb-5 leading-relaxed">
+            Tiếp nhận yêu cầu hợp tác đối tác, báo giá doanh nghiệp/agency, phản hồi biên tập và quyền riêng tư.
+          </p>
+        </div>
+        <a href="mailto:adm@aimarket.win" class="w-full py-3 px-4 rounded-xl bg-slate-800 hover:bg-emerald-500 text-slate-100 hover:text-slate-950 border border-slate-700 font-extrabold text-xs font-mono text-center transition-all">
+          ✉️ adm@aimarket.win
+        </a>
+      </div>
     </div>
 
     <div class="p-6 rounded-2xl bg-amber-950/20 border border-amber-500/30 text-xs text-slate-300 leading-relaxed">
-      <strong class="text-amber-300">Lưu ý an toàn:</strong> Đội ngũ <strong>Mitch Capital Global</strong> chỉ hỗ trợ qua các kênh định danh phía trên và không bao giờ chủ động nhắn tin trước yêu cầu chuyển tiền ngoài hệ thống bot <a href="https://t.me/chatgpsplusbot" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:underline font-semibold">@chatgpsplusbot</a>.
+      <strong class="text-amber-300">Lưu ý an toàn:</strong> Đội ngũ <strong>Mitch Capital Global</strong> chỉ làm việc qua email chính thức <a href="mailto:adm@aimarket.win" class="text-emerald-400 hover:underline font-mono font-semibold">adm@aimarket.win</a> cùng các kênh Telegram định danh phía trên và không bao giờ chủ động nhắn tin trước yêu cầu chuyển tiền ngoài hệ thống bot <a href="https://t.me/chatgpsplusbot" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:underline font-semibold">@chatgpsplusbot</a>.
     </div>
   </section>
 </Layout>

@@ -2,6 +2,7 @@ export const BOT_BASE_URL = 'https://t.me/chatgpsplusbot';
 export const SUPPORT_URL = 'https://t.me/willrichus';
 export const COMMUNITY_URL = 'https://t.me/aihub2027';
 export const BINANCE_REF_URL = 'https://www.binance.com/register?ref=I2YXFQRI';
+export const CONTACT_EMAIL = 'adm@aimarket.win';
 
 /**
  * Global switch for Telegram deep-link ?start= params.

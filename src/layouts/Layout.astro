@@ -5,6 +5,7 @@ import {
   BOT_BASE_URL,
   SUPPORT_URL,
   COMMUNITY_URL,
+  CONTACT_EMAIL,
   REF_PRICE_SHORT_VI,
   REF_PRICE_SHORT_EN,
   buildBotUrl,
@@ -391,6 +392,7 @@ const navItems = isEn
               {isEn ? 'Operated by' : 'Biên tập & vận hành:'} <strong class="text-slate-200">Mitch Capital Global</strong>.
             </p>
             <div class="flex flex-col gap-1.5 text-xs">
+              <a href={`mailto:${CONTACT_EMAIL}`} class="inline-block py-0.5 text-slate-200 hover:text-emerald-400 transition-colors font-mono">✉️ {CONTACT_EMAIL}</a>
               <a href={COMMUNITY_URL} target="_blank" rel="noopener noreferrer" data-bot-track="community" data-bot-source="footer" class="inline-block py-0.5 text-cyan-400 hover:underline">✈️ {isEn ? 'AI HUB Channel' : 'Kênh Cộng Đồng'} (@aihub2027)</a>
               <a href={BOT_BASE_URL} target="_blank" rel="noopener noreferrer" data-bot-track="bot" data-bot-source="footer" data-bot-product="catalog" class="inline-block py-0.5 text-emerald-400 hover:underline">🤖 Auto-Bot 24/7 (@chatgpsplusbot)</a>
               <a href={SUPPORT_URL} target="_blank" rel="noopener noreferrer" data-bot-track="support" data-bot-source="footer" class="inline-block py-0.5 text-emerald-400 hover:underline">💬 {isEn ? '24/7 Support' : 'Hỗ Trợ 24/7'} (@willrichus)</a>
