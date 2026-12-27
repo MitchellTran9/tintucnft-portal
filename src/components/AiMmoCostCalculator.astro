@@ -140,6 +140,13 @@ const toolsList = [
         >
           {isEn ? 'Copy Stack & Order via 30s Bot (@chatgpsplusbot)' : 'Copy Danh Sách & Đặt Ngay Qua Bot 30s'}
         </button>
+        <button
+          id="shareSummaryBtn"
+          type="button"
+          class="w-full py-2.5 px-4 rounded-xl font-bold text-xs bg-slate-800/90 hover:bg-slate-700 text-cyan-300 border border-cyan-500/30 transition-colors cursor-pointer"
+        >
+          {isEn ? '📋 Copy Shareable Cost Summary (For Team / Friends)' : '📋 Copy Bảng Tóm Tắt Chi Phí (Chia Sẻ Nhóm / Bạn Bè)'}
+        </button>
         <div id="copyToast" class="hidden text-center text-xs font-bold text-emerald-300 bg-emerald-950/80 border border-emerald-500/35 py-2 px-3 rounded-xl"></div>
         <div class="grid grid-cols-2 gap-2.5 text-center">
           <a href={`${storeUrl}#catalog`} class="py-2.5 px-3 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors">
@@ -277,6 +284,7 @@ const toolsList = [
   const outSavedUsd = document.getElementById('outSavedYrUsd');
   const outSavedVnd = document.getElementById('outSavedYrVnd');
   const copyBtn = document.getElementById('copyOrderBtn');
+  const shareBtn = document.getElementById('shareSummaryBtn');
   const copyToast = document.getElementById('copyToast');
 
   const mmoPlatform = document.getElementById('mmoPlatform');
@@ -411,6 +419,26 @@ const toolsList = [
         : 'Đã copy danh sách! Đang mở Bot đặt hàng @chatgpsplusbot...';
       copyToast.classList.remove('hidden');
       window.open(botUrl, '_blank', 'noopener,noreferrer');
+      setTimeout(() => copyToast.classList.add('hidden'), 4000);
+    });
+  }
+
+  if (shareBtn) {
+    shareBtn.addEventListener('click', () => {
+      const { pickedNames, retailMo, savedYrUsd } = updateStackTotals();
+      const shareUrl = isEn
+        ? 'https://aimarket.win/en/ai-mmo-cost-calculator/'
+        : 'https://aimarket.win/cong-cu-tinh-chi-phi-ai-mmo/';
+      const summary = isEn
+        ? `My Monthly AI Stack (${pickedNames.length} tools, ${seats} seat(s)):\n• ${pickedNames.join('\n• ') || 'Custom stack'}\nRetail benchmark: ~$${retailMo}/mo (est. ~$${savedYrUsd}/yr savings benchmark).\nCalculate yours free: ${shareUrl} · @chatgpsplusbot`
+        : `Bộ công cụ AI tháng này (${pickedNames.length} app, ${seats} người):\n• ${pickedNames.join('\n• ') || 'Tùy chọn'}\nTổng niêm yết lẻ ước tính: ~$${retailMo}/tháng (tiết kiệm tham chiếu ~$${savedYrUsd}/năm).\nTự tính miễn phí tại: ${shareUrl} · @chatgpsplusbot`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(summary).catch(() => {});
+      }
+      copyToast.textContent = isEn
+        ? 'Shareable summary copied! Paste it into your team or community chat.'
+        : 'Đã copy bảng tóm tắt chi phí! Bạn có thể dán chia sẻ ngay vào nhóm làm việc.';
+      copyToast.classList.remove('hidden');
       setTimeout(() => copyToast.classList.add('hidden'), 4000);
     });
   }

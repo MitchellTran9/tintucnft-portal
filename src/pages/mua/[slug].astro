@@ -4,6 +4,7 @@ import AiStoreTerminalSidebar from '../../components/AiStoreTerminalSidebar.astr
 import { categories, products } from '../../data/mmoProducts.js';
 import { INDEXED_BOFU_SET, BOFU_SEO_CONTENT } from '../../data/bofuSeoContent.js';
 import { getPublishedArticles } from '../../lib/notion.js';
+import { CANONICAL_ORG_SCHEMA, getProductHref } from '../../lib/aiDiscovery.js';
 import {
   BOT_BASE_URL,
   SUPPORT_URL,
@@ -81,20 +82,33 @@ const pageDescription = seo
 
 const productJsonLd = seo
   ? [
+      CANONICAL_ORG_SCHEMA,
       {
         '@context': 'https://schema.org',
         '@type': 'Product',
         '@id': `${canonicalUrl}#product`,
+        url: canonicalUrl,
+        sku: product.id,
         name: product.name,
+        image: ['https://aimarket.win/banner.jpg'],
         description: `${product.desc} ${seo.audienceVi}`,
         category: categoryName,
         brand: {
           '@type': 'Brand',
           name: product.name.split(/[/(]/)[0].trim()
         },
-        seller: {
-          '@id': 'https://aimarket.win/#organization'
-        },
+        additionalProperty: [
+          {
+            '@type': 'PropertyValue',
+            name: 'Giá niêm yết hãng tham chiếu',
+            value: seo.retailPriceVi
+          },
+          ...seo.specsVi.slice(0, 3).map((sp, idx) => ({
+            '@type': 'PropertyValue',
+            name: `Tính năng trọng tâm 0${idx + 1}`,
+            value: sp
+          }))
+        ],
         offers: {
           '@type': 'AggregateOffer',
           url: canonicalUrl,
@@ -240,20 +254,36 @@ const productJsonLd = seo
 
         {seo && (
           <>
-            <!-- Tailored Retail vs Bot Strip -->
+            <!-- Tailored Retail vs Bot Structured Comparison Table (GEO / AI Overview Ready) -->
             <section class="terminal-widget p-5 sm:p-6">
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
-                <div class="terminal-panel p-3.5">
-                  <span class="block text-[10px] uppercase tracking-wider text-slate-400">Niêm yết hãng</span>
-                  <span class="text-sm font-bold text-slate-200 line-through decoration-rose-500/70">{seo.retailPriceVi}</span>
-                </div>
-                <div class="terminal-panel p-3.5 border-emerald-500/30">
-                  <span class="block text-[10px] uppercase tracking-wider text-emerald-400">Qua @chatgpsplusbot</span>
-                  <span class="text-sm font-extrabold text-emerald-400">Chỉ từ {REF_PRICE_MONTH_VI}</span>
-                </div>
-                <div class="text-xs text-slate-300 leading-relaxed">
-                  Mở <strong class="text-white">@chatgpsplusbot</strong> → chọn <strong class="text-white">{product.name}</strong> · Thanh toán USDT / Binance Pay · giao 30s · bảo hành 1-1.
-                </div>
+              <h2 class="text-sm sm:text-base font-extrabold text-white mb-3">
+                Bảng Tóm Tắt Thông Số &amp; Đối Chiếu Chi Phí {product.name}
+              </h2>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                  <tbody class="divide-y divide-slate-800/80">
+                    <tr>
+                      <th scope="row" class="py-2.5 pr-4 text-slate-400 font-semibold w-2/5">Phần mềm / Gói</th>
+                      <td class="py-2.5 text-white font-bold">{product.name} ({categoryName})</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" class="py-2.5 pr-4 text-slate-400 font-semibold">Giá niêm yết hãng (tham chiếu)</th>
+                      <td class="py-2.5 text-slate-300">{seo.retailPriceVi}</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" class="py-2.5 pr-4 text-slate-400 font-semibold">Chi phí tối ưu tại AI Market</th>
+                      <td class="py-2.5 text-emerald-400 font-extrabold">Chỉ từ {REF_PRICE_MONTH_VI} (xem giá theo ngày trên @chatgpsplusbot)</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" class="py-2.5 pr-4 text-slate-400 font-semibold">Tùy chọn triển khai</th>
+                      <td class="py-2.5 text-slate-200">Gói dùng chung tiết kiệm hoặc nâng cấp chính chủ / Workspace riêng</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" class="py-2.5 pr-4 text-slate-400 font-semibold">Kênh cấp &amp; Bảo hành</th>
+                      <td class="py-2.5 text-slate-200">Tự động ~30 giây qua Telegram <strong>@chatgpsplusbot</strong> · Bảo hành 1 đổi 1 (@willrichus)</td>
+                    </tr>
+                  </tbody>
+                </table>
               </div>
             </section>
 
@@ -333,7 +363,7 @@ const productJsonLd = seo
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {siblings.map((sib) => (
-                <a href={`/mua/${sib.id}/`} class="terminal-panel p-3.5 hover:border-emerald-500/40 transition-colors flex items-center justify-between gap-2 group">
+                <a href={getProductHref(sib.id, 'vi')} class="terminal-panel p-3.5 hover:border-emerald-500/40 transition-colors flex items-center justify-between gap-2 group">
                   <div class="min-w-0">
                     <p class="text-xs font-bold text-white group-hover:text-emerald-400 truncate">{sib.name}</p>
                     <p class="text-[11px] font-mono text-emerald-400 mt-0.5">{REF_PRICE_SHORT_VI}</p>

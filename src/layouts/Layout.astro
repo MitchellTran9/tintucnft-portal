@@ -106,6 +106,9 @@ const navItems = isEn
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate" type="application/rss+xml" title={isEn ? 'AI Market RSS Feed' : 'AI Market RSS Tin AI 24/7'} href="/rss.xml" />
+    <link rel="alternate" type="text/plain" title="AI Market LLM & Agent Index (llms.txt)" href="/llms.txt" />
+    <link rel="alternate" type="text/plain" title="AI Market Full Reference (llms-full.txt)" href="/llms-full.txt" />
+    <link rel="alternate" type="application/json" title="AI Market Structured Software Catalog" href="/api/ai-catalog.json" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     {!noindex && <link rel="canonical" href={canonicalURL} />}
     {noindex && <meta name="robots" content="noindex, follow" />}
@@ -478,6 +481,25 @@ const navItems = isEn
         const btn = document.getElementById('themeToggleBtn');
         if (btn) btn.addEventListener('click', toggleTheme);
 
+        // Persist first/latest inbound UTM attribution across internal page hops
+        const UTM_KEY = 'aim_utm_v1';
+        try {
+          const sp = new URLSearchParams(window.location.search);
+          if (sp.get('utm_source') || sp.get('utm_campaign') || sp.get('utm_medium')) {
+            sessionStorage.setItem(
+              UTM_KEY,
+              JSON.stringify({
+                utm_source: sp.get('utm_source') || '',
+                utm_medium: sp.get('utm_medium') || '',
+                utm_campaign: sp.get('utm_campaign') || '',
+                utm_content: sp.get('utm_content') || '',
+                landing_path: window.location.pathname,
+                referrer: document.referrer || '',
+              })
+            );
+          }
+        } catch (_) {}
+
         document.addEventListener('click', (event) => {
           const anchor = event.target?.closest?.(
             'a[data-bot-track], a[href*="t.me/chatgpsplusbot"], a[href*="t.me/willrichus"], a[href*="t.me/aihub2027"], a[href*="binance.com/register"]'
@@ -495,6 +517,10 @@ const navItems = isEn
               : href.includes('binance.com')
               ? 'binance_ref'
               : 'outbound');
+          let storedUtm = {};
+          try {
+            storedUtm = JSON.parse(sessionStorage.getItem(UTM_KEY) || '{}') || {};
+          } catch (_) {}
           const payload = {
             event: 'outbound_cta_click',
             cta_type: ctaType,
@@ -503,6 +529,11 @@ const navItems = isEn
             cta_href: href,
             page_path: window.location.pathname,
             page_lang: document.documentElement.lang || 'vi',
+            utm_source: storedUtm.utm_source || '',
+            utm_medium: storedUtm.utm_medium || '',
+            utm_campaign: storedUtm.utm_campaign || '',
+            utm_content: storedUtm.utm_content || '',
+            landing_path: storedUtm.landing_path || '',
           };
           window.dataLayer = window.dataLayer || [];
           window.dataLayer.push(payload);

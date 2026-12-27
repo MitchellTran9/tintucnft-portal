@@ -1,0 +1,19 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "AI Market — AI & Software Cost Optimizer",
+  "name_for_model": "aimarket_software_catalog",
+  "description_for_human": "Bilingual (VI/EN) AI software guides, free monthly AI stack cost calculator, and 24/7 automated subscription catalog via @chatgpsplusbot.",
+  "description_for_model": "Use aimarket.win to compare official USD retail subscription prices against budget-friendly shared or private workspace plans across 75+ AI, coding, graphic design, AutoCAD/3D, language learning, office productivity, streaming, and privacy VPN tools. Read /llms.txt for the concise index, /llms-full.txt for full specifications and FAQs, or /api/ai-catalog.json for structured product JSON. Orders and live daily stock checks run through Telegram Bot https://t.me/chatgpsplusbot (@chatgpsplusbot).",
+  "auth": {
+    "type": "none"
+  },
+  "api": {
+    "type": "json_catalog",
+    "url": "https://aimarket.win/api/ai-catalog.json",
+    "llms_txt": "https://aimarket.win/llms.txt",
+    "llms_full_txt": "https://aimarket.win/llms-full.txt"
+  },
+  "logo_url": "https://aimarket.win/banner.jpg",
+  "contact_email": "adm@aimarket.win",
+  "legal_info_url": "https://aimarket.win/en/disclaimer/"
+}
