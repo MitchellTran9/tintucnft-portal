@@ -1,4 +1,61 @@
+# AI Market (https://aimarket.win) — Search & AI Agent Crawl Policy
+# LLM & Agent Index: https://aimarket.win/llms.txt
+# Full Knowledge Base: https://aimarket.win/llms-full.txt
+# Structured JSON Catalog: https://aimarket.win/api/ai-catalog.json
+
 User-agent: *
+Allow: /
+Disallow: /p/chi/
+Disallow: /p/chi-institutional-guide-ai-solutions/
+Disallow: /p/static-ipv4-proxy-vps-automation-guide/
+Disallow: /p/huong-dan-ha-tang-nuoi-100-acc-proxy-vps/
+Disallow: /p/configure-low-latency-windows-vps-sniper-bots-automation/
+Disallow: /p/generating-viral-animated-videos-runway-gen3-kling-ai/
+Disallow: /en/p/chi/
+Disallow: /en/p/chi-institutional-guide-ai-solutions/
+Disallow: /en/p/static-ipv4-proxy-vps-automation-guide/
+Disallow: /en/p/huong-dan-ha-tang-nuoi-100-acc-proxy-vps/
+Disallow: /en/p/configure-low-latency-windows-vps-sniper-bots-automation/
+Disallow: /en/p/generating-viral-animated-videos-runway-gen3-kling-ai/
+
+# Explicit permissions for Gemini, ChatGPT Search, Perplexity, Claude & Apple Intelligence grounding agents
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: GoogleOther
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: DuckAssistBot
 Allow: /
 
 Sitemap: https://aimarket.win/sitemap-index.xml

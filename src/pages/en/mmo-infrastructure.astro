@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import { categories, products } from '../../data/mmoProductsEn.js';
 import { INDEXED_BOFU_SET } from '../../data/bofuSeoContent.js';
+import { CANONICAL_ORG_SCHEMA, buildStoreItemListSchema } from '../../lib/aiDiscovery.js';
 import {
   BOT_BASE_URL,
   SUPPORT_URL,
@@ -41,6 +42,7 @@ const storeFaqs = [
 ];
 
 const storeJsonLd = [
+  CANONICAL_ORG_SCHEMA,
   {
     '@context': 'https://schema.org',
     '@type': 'Service',
@@ -51,6 +53,7 @@ const storeJsonLd = [
     url: 'https://aimarket.win/en/mmo-infrastructure/',
     description: 'Wholesale storefront starting from 80,000₫/mo* for 84+ AI tools (ChatGPT Plus, Claude Pro, Cursor, Adobe, ElevenLabs), static IPv4 proxies, and GPM-Login software.'
   },
+  buildStoreItemListSchema('en'),
   {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -189,7 +192,9 @@ const storeJsonLd = [
           const detailUrl = `/en/buy/${p.id}/`;
           return (
             <div
-              class="product-card group relative bg-slate-900/70 hover:bg-slate-900 border border-slate-800 hover:border-emerald-500/50 rounded-2xl p-5 flex flex-col justify-between transition-all duration-300"
+              id={`product-${p.id}`}
+              class="product-card group relative bg-slate-900/70 hover:bg-slate-900 border border-slate-800 hover:border-emerald-500/50 rounded-2xl p-5 flex flex-col justify-between transition-all duration-300 scroll-mt-32"
+              data-id={p.id.toLowerCase()}
               data-category={p.category}
               data-name={p.name.toLowerCase()}
               data-desc={p.desc.toLowerCase()}
@@ -323,11 +328,12 @@ const storeJsonLd = [
       function filterProducts() {
         let visibleCount = 0;
         cards.forEach((card) => {
+          const pid = card.getAttribute('data-id') || '';
           const cat = card.getAttribute('data-category');
           const name = card.getAttribute('data-name') || '';
           const desc = card.getAttribute('data-desc') || '';
           const tag = card.getAttribute('data-tag') || '';
-          const ok = (currentCategory === 'all' || cat === currentCategory) && (!currentQuery || name.includes(currentQuery) || desc.includes(currentQuery) || tag.includes(currentQuery));
+          const ok = (currentCategory === 'all' || cat === currentCategory) && (!currentQuery || pid.includes(currentQuery) || name.includes(currentQuery) || desc.includes(currentQuery) || tag.includes(currentQuery));
           if (ok) { card.classList.remove('hidden'); visibleCount++; }
           else { card.classList.add('hidden'); }
         });
@@ -366,6 +372,21 @@ const storeJsonLd = [
           }
         });
       }
+
+      try {
+        const sp = new URLSearchParams(window.location.search);
+        const initQ = (sp.get('q') || sp.get('tool') || '').trim().toLowerCase();
+        if (initQ && searchInput) {
+          searchInput.value = initQ;
+          currentQuery = initQ;
+          if (clearBtn) clearBtn.classList.remove('hidden');
+          filterProducts();
+          const exactEl = document.getElementById(`product-${initQ}`);
+          if (exactEl) {
+            exactEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }
+      } catch (_) {}
     });
   </script>
 </Layout>

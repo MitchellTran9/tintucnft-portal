@@ -4,6 +4,7 @@ import AiStoreTerminalSidebar from '../../components/AiStoreTerminalSidebar.astr
 import AdSlot from '../../components/AdSlot.astro';
 import { getPublishedArticles, getCategoryUrl, getCategoryLabel } from '../../lib/notion.js';
 import { getSponsoredSpotlightItems } from '../../data/adInventory.js';
+import { CANONICAL_ORG_SCHEMA, buildWebsiteSchema } from '../../lib/aiDiscovery.js';
 
 const sponsoredItems = getSponsoredSpotlightItems('en');
 
@@ -20,32 +21,8 @@ const newsArticles = (freshNews.length >= 4 ? freshNews : [...freshNews, ...rawN
 const guideArticles = (freshGuides.length >= 4 ? freshGuides : [...freshGuides, ...rawGuides.filter((a) => featuredSlugs.has(a.slug))]).slice(0, 4);
 
 const homeJsonLd = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    '@id': 'https://aimarket.win/#organization',
-    name: 'AI Market - Mitch Capital Global',
-    alternateName: 'Mitch Capital Global',
-    url: 'https://aimarket.win/en/',
-    logo: {
-      '@type': 'ImageObject',
-      url: 'https://aimarket.win/banner.jpg'
-    },
-    sameAs: [
-      'https://t.me/aihub2027',
-      'https://t.me/willrichus',
-      'https://t.me/chatgpsplusbot'
-    ]
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    '@id': 'https://aimarket.win/en/#website',
-    url: 'https://aimarket.win/en/',
-    name: 'AI Market (English)',
-    inLanguage: 'en-US',
-    publisher: { '@id': 'https://aimarket.win/#organization' }
-  }
+  CANONICAL_ORG_SCHEMA,
+  buildWebsiteSchema('en')
 ];
 ---
 

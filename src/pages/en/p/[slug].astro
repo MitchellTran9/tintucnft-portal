@@ -14,8 +14,15 @@ import {
   extractTocHeadings,
   isQuarantinedSlug
 } from '../../../lib/notion.js';
-import { matchProductFromText } from '../../../data/botLinks';
+import { matchProductFromText, BOT_BASE_URL, REF_PRICE_MONTH_EN } from '../../../data/botLinks';
 import { products as enProducts } from '../../../data/mmoProductsEn.js';
+import {
+  CANONICAL_ORG_SCHEMA,
+  estimateBlocksWordCount,
+  getCanonicalProductUrl,
+  getProductHref,
+  isCleanAiDiscoveryProduct,
+} from '../../../lib/aiDiscovery.js';
 
 export async function getStaticPaths() {
   const articles = await getPublishedArticles(null, 'EN');
@@ -101,8 +108,12 @@ const datePublishedIso = article.date ? `${article.date}T08:00:00+00:00` : new D
 const dateModifiedIso = article.dateModified ? `${article.dateModified}T08:00:00+00:00` : datePublishedIso;
 
 const isComparisonOrReview = /\bvs\b|compare|comparison|review|top\b/i.test(article.title || '');
+const wordCount = estimateBlocksWordCount(article.blocks);
+const hasCleanMatchedTool = Boolean(stickyCtaProduct?.id && isCleanAiDiscoveryProduct(stickyCtaProduct.id) && !isQuarantined);
+const matchedToolHref = hasCleanMatchedTool ? getProductHref(stickyCtaProduct.id, 'en') : '/en/mmo-infrastructure/';
 
 const articleJsonLd = [
+  CANONICAL_ORG_SCHEMA,
   {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
@@ -111,28 +122,31 @@ const articleJsonLd = [
       '@type': 'WebPage',
       '@id': canonicalArticleUrl
     },
+    isPartOf: { '@id': 'https://aimarket.win/en/#website' },
     headline: article.title,
     description: article.summary || article.title,
+    articleSection: categoryLabel,
+    ...(wordCount ? { wordCount } : {}),
     image: [absoluteImage],
     datePublished: datePublishedIso,
     dateModified: dateModifiedIso,
     inLanguage: 'en-US',
-    author: {
-      '@type': 'Organization',
-      name: 'Mitch Capital Global',
-      alternateName: 'AI Market',
-      url: 'https://aimarket.win/en/about/#author',
-      sameAs: ['https://t.me/aihub2027', 'https://t.me/willrichus', 'https://t.me/chatgpsplusbot']
+    speakable: {
+      '@type': 'SpeakableSpecification',
+      cssSelector: ['h1', '#ai-tldr']
     },
-    publisher: {
-      '@type': 'Organization',
-      '@id': 'https://aimarket.win/#organization',
-      name: 'AI Market',
-      logo: {
-        '@type': 'ImageObject',
-        url: 'https://aimarket.win/banner.jpg'
-      }
-    }
+    ...(hasCleanMatchedTool
+      ? {
+          about: {
+            '@type': 'SoftwareApplication',
+            name: stickyCtaProduct.name,
+            applicationCategory: 'BusinessApplication',
+            url: getCanonicalProductUrl(stickyCtaProduct.id, 'en')
+          }
+        }
+      : {}),
+    author: { '@id': 'https://aimarket.win/#organization' },
+    publisher: { '@id': 'https://aimarket.win/#organization' }
   },
   {
     '@context': 'https://schema.org',
@@ -199,9 +213,26 @@ const articleJsonLd = [
           )}
 
           {article.summary && (
-            <div class="mt-6 p-5 rounded-2xl bg-slate-900/90 border-l-4 border-emerald-500 text-slate-200 text-sm sm:text-base leading-relaxed italic shadow-inner">
-              {article.summary}
-            </div>
+            <aside
+              id="ai-tldr"
+              aria-label="Key Takeaway"
+              class="mt-6 p-5 rounded-2xl bg-slate-900/90 border border-slate-800 border-l-4 border-l-emerald-500 text-slate-200 text-sm sm:text-base leading-relaxed shadow-inner space-y-2.5"
+            >
+              <div class="text-[11px] font-mono font-extrabold uppercase tracking-wider text-emerald-400">
+                ⚡ Key Takeaway (TL;DR)
+              </div>
+              <p>{article.summary}</p>
+              {hasCleanMatchedTool && (
+                <p class="text-xs text-slate-300 pt-2 border-t border-slate-800/80 not-italic">
+                  <strong class="text-white">Featured Tool Reference:</strong>{' '}
+                  <a href={matchedToolHref} class="text-emerald-400 hover:underline font-semibold">{stickyCtaProduct.name}</a>{' '}
+                  (plans from {REF_PRICE_MONTH_EN} · check live daily stock in 30s via Telegram{' '}
+                  <a href={BOT_BASE_URL} target="_blank" rel="noopener noreferrer" data-bot-track="bot" data-bot-source="article_tldr_en" data-bot-product={stickyCtaProduct.id} class="text-cyan-400 hover:underline font-semibold">@chatgpsplusbot</a>
+                  {' '}or compare total spend with the{' '}
+                  <a href="/en/ai-mmo-cost-calculator/" class="text-emerald-400 hover:underline">Free AI Cost Calculator</a>).
+                </p>
+              )}
+            </aside>
           )}
 
           {article.alternateSlug && (

@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { CANONICAL_ORG_SCHEMA } from '../lib/aiDiscovery.js';
 
 const aboutJsonLd = [
   {
@@ -9,21 +10,10 @@ const aboutJsonLd = [
     url: 'https://aimarket.win/about/',
     name: 'Giới Thiệu Mitch Capital Global — AI & MMO Infrastructure | AI Market',
     inLanguage: 'vi-VN',
-    isPartOf: { '@id': 'https://aimarket.win/#website' }
+    isPartOf: { '@id': 'https://aimarket.win/#website' },
+    mainEntity: { '@id': 'https://aimarket.win/#organization' }
   },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    '@id': 'https://aimarket.win/#organization',
-    name: 'Mitch Capital Global',
-    alternateName: 'AI Market',
-    url: 'https://aimarket.win/about/#tac-gia',
-    sameAs: [
-      'https://t.me/aihub2027',
-      'https://t.me/willrichus',
-      'https://t.me/chatgpsplusbot'
-    ]
-  },
+  CANONICAL_ORG_SCHEMA,
   {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',

@@ -4,6 +4,7 @@ import AiStoreTerminalSidebar from '../../../components/AiStoreTerminalSidebar.a
 import { categories, products } from '../../../data/mmoProductsEn.js';
 import { INDEXED_BOFU_SET, BOFU_SEO_CONTENT } from '../../../data/bofuSeoContent.js';
 import { getPublishedArticles } from '../../../lib/notion.js';
+import { CANONICAL_ORG_SCHEMA, getProductHref } from '../../../lib/aiDiscovery.js';
 import {
   BOT_BASE_URL,
   SUPPORT_URL,
@@ -81,20 +82,33 @@ const pageDescription = seo
 
 const productJsonLd = seo
   ? [
+      CANONICAL_ORG_SCHEMA,
       {
         '@context': 'https://schema.org',
         '@type': 'Product',
         '@id': `${canonicalUrl}#product`,
+        url: canonicalUrl,
+        sku: product.id,
         name: product.name,
+        image: ['https://aimarket.win/banner.jpg'],
         description: `${product.desc} ${seo.audienceEn}`,
         category: categoryName,
         brand: {
           '@type': 'Brand',
           name: product.name.split(/[/(]/)[0].trim()
         },
-        seller: {
-          '@id': 'https://aimarket.win/#organization'
-        },
+        additionalProperty: [
+          {
+            '@type': 'PropertyValue',
+            name: 'Official Retail Benchmark',
+            value: seo.retailPriceEn
+          },
+          ...seo.specsEn.slice(0, 3).map((sp, idx) => ({
+            '@type': 'PropertyValue',
+            name: `Core Capability 0${idx + 1}`,
+            value: sp
+          }))
+        ],
         offers: {
           '@type': 'AggregateOffer',
           url: canonicalUrl,
@@ -240,18 +254,34 @@ const productJsonLd = seo
         {seo && (
           <>
             <section class="terminal-widget p-5 sm:p-6">
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
-                <div class="terminal-panel p-3.5">
-                  <span class="block text-[10px] uppercase tracking-wider text-slate-400">Direct Vendor List</span>
-                  <span class="text-sm font-bold text-slate-200 line-through decoration-rose-500/70">{seo.retailPriceEn}</span>
-                </div>
-                <div class="terminal-panel p-3.5 border-emerald-500/30">
-                  <span class="block text-[10px] uppercase tracking-wider text-emerald-400">@chatgpsplusbot Desk</span>
-                  <span class="text-sm font-extrabold text-emerald-400">From {REF_PRICE_MONTH_EN}</span>
-                </div>
-                <div class="text-xs text-slate-300 leading-relaxed">
-                  Launch <strong class="text-white">@chatgpsplusbot</strong> → pick <strong class="text-white">{product.name}</strong> · USDT / Binance Pay · 30s delivery · 1-1 warranty.
-                </div>
+              <h2 class="text-sm sm:text-base font-extrabold text-white mb-3">
+                {product.name} — Plan &amp; Pricing Summary Table
+              </h2>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                  <tbody class="divide-y divide-slate-800/80">
+                    <tr>
+                      <th scope="row" class="py-2.5 pr-4 text-slate-400 font-semibold w-2/5">Software / Tier</th>
+                      <td class="py-2.5 text-white font-bold">{product.name} ({categoryName})</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" class="py-2.5 pr-4 text-slate-400 font-semibold">Official Vendor Benchmark</th>
+                      <td class="py-2.5 text-slate-300">{seo.retailPriceEn}</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" class="py-2.5 pr-4 text-slate-400 font-semibold">AI Market Reference</th>
+                      <td class="py-2.5 text-emerald-400 font-extrabold">From {REF_PRICE_MONTH_EN} (live daily rates inside @chatgpsplusbot)</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" class="py-2.5 pr-4 text-slate-400 font-semibold">Seat Options</th>
+                      <td class="py-2.5 text-slate-200">Shared budget seats or private email / Team Workspace upgrades</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" class="py-2.5 pr-4 text-slate-400 font-semibold">Fulfillment &amp; Warranty</th>
+                      <td class="py-2.5 text-slate-200">Automated ~30s delivery via Telegram <strong>@chatgpsplusbot</strong> · 1-to-1 warranty (@willrichus)</td>
+                    </tr>
+                  </tbody>
+                </table>
               </div>
             </section>
 
@@ -326,7 +356,7 @@ const productJsonLd = seo
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {siblings.map((sib) => (
-                <a href={`/en/buy/${sib.id}/`} class="terminal-panel p-3.5 hover:border-emerald-500/40 transition-colors flex items-center justify-between gap-2 group">
+                <a href={getProductHref(sib.id, 'en')} class="terminal-panel p-3.5 hover:border-emerald-500/40 transition-colors flex items-center justify-between gap-2 group">
                   <div class="min-w-0">
                     <p class="text-xs font-bold text-white group-hover:text-emerald-400 truncate">{sib.name}</p>
                     <p class="text-[11px] font-mono text-emerald-400 mt-0.5">{REF_PRICE_SHORT_EN}</p>
