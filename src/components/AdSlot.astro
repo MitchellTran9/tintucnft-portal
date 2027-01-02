@@ -48,16 +48,6 @@ const unitVariantClass =
     : 'ed-ad-unit-emerald';
 
 const ctaVariantClass = ad.accent === 'gold' ? 'ed-ad-cta-gold' : '';
-const tickerDoubled = [...ad.tickerRows, ...ad.tickerRows];
-
-// Pair popular AI deals into 2-column rows for the enlarged Top Billboard showcase
-const dealPairs = [];
-for (let i = 0; i < ad.tickerRows.length; i += 2) {
-  const first = ad.tickerRows[i];
-  const second = ad.tickerRows[(i + 1) % ad.tickerRows.length];
-  dealPairs.push([first, second]);
-}
-const dealPairsDoubled = [...dealPairs, ...dealPairs];
 const mrecTopDeals = ad.tickerRows.slice(0, 5);
 ---
 
@@ -145,48 +135,23 @@ const mrecTopDeals = ad.tickerRows.slice(0, 5);
               </span>
             </div>
 
-            <!-- Desktop / Tablet 2-Column Price Grid (6 popular AI products visible simultaneously) -->
-            <div class="hidden md:block h-[114px] overflow-hidden px-2.5 py-0.5" aria-hidden="true">
-              <div class="ed-deal-marquee-track">
-                {dealPairsDoubled.map((pair) => (
-                  <div class="ed-deal-pair-row">
-                    {pair.map((item) => (
-                      <div class="ed-deal-cell">
-                        <div class="min-w-0 flex items-center gap-1.5">
-                          <span class={`ed-ticker-code ed-tone-${item.tone}`}>{item.code}</span>
-                          <span class="ed-deal-name">{item.name}</span>
-                          <span class="ed-deal-cycle">{item.cycle}</span>
-                        </div>
-                        <div class="ed-deal-pricing">
-                          <span class="ed-deal-old">{item.old}</span>
-                          <span class="ed-deal-price">{item.priceShort}<small>USDT</small></span>
-                          <span class={`ed-deal-save ed-tone-${item.tone}`}>{item.tag}</span>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                ))}
-              </div>
-            </div>
+            <!-- Desktop / Tablet 2-Column Price Grid (Hydrated via cached ed-ad-board.js: zero HTML bloat, zero CLS) -->
+            <div
+              class="hidden md:block h-[114px] overflow-hidden px-2.5 py-0.5"
+              aria-hidden="true"
+              data-ed-board="top-desktop"
+              data-ed-preset={ad.motionPreset}
+              data-ed-lang={lang}
+            ></div>
 
-            <!-- Mobile 1-Column Full-Width Price Viewport (3 popular AI deals crisp & legible) -->
-            <div class="md:hidden h-[114px] overflow-hidden px-2.5 py-0.5" aria-hidden="true">
-              <div class="ed-deal-marquee-track ed-deal-marquee-mobile">
-                {tickerDoubled.map((item) => (
-                  <div class="ed-deal-mobile-row">
-                    <div class="min-w-0 flex items-center gap-1.5">
-                      <span class={`ed-ticker-code ed-tone-${item.tone}`}>{item.code}</span>
-                      <span class="ed-deal-name">{item.name}</span>
-                      <span class="ed-deal-cycle">{item.cycle}</span>
-                    </div>
-                    <div class="ed-deal-pricing">
-                      <span class="ed-deal-old">{item.old}</span>
-                      <span class="ed-deal-price">{item.priceShort}<small>USDT</small></span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
+            <!-- Mobile 1-Column Full-Width Price Viewport (Hydrated via cached ed-ad-board.js: zero HTML bloat, zero CLS) -->
+            <div
+              class="md:hidden h-[114px] overflow-hidden px-2.5 py-0.5"
+              aria-hidden="true"
+              data-ed-board="top-mobile"
+              data-ed-preset={ad.motionPreset}
+              data-ed-lang={lang}
+            ></div>
           </a>
 
           <!-- Zone 3: Dual Action Column (Primary Bot CTA + Direct Binance Registration CTA) -->
@@ -254,22 +219,14 @@ const mrecTopDeals = ad.tickerRows.slice(0, 5);
           </p>
         </div>
 
-        <!-- Zone 2: Clean Topic Highlights Stage (Zero cryptic codes or double-tags) -->
-        <div class="ed-motion-stage hidden lg:block w-[420px] h-[74px] px-3.5 shrink-0" aria-hidden="true">
-          <div class="ed-marquee-track ed-marquee-slow">
-            {tickerDoubled.map((row) => (
-              <div class="ed-ticker-row">
-                <span
-                  class={`ed-live-dot ${row.tone === 'amber' || row.tone === 'gold' ? 'ed-dot-gold' : row.tone === 'cyan' ? 'ed-dot-cyan' : 'ed-dot-emerald'}`}
-                ></span>
-                <span class="ed-ticker-name">{row.name}</span>
-                <span class="ed-ticker-meta">
-                  <span class={`ed-ticker-tag ed-tone-${row.tone}`}>{row.tag}</span>
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
+        <!-- Zone 2: Clean Topic Highlights Stage (Hydrated via cached ed-ad-board.js) -->
+        <div
+          class="ed-motion-stage hidden lg:block w-[420px] h-[74px] px-3.5 shrink-0"
+          aria-hidden="true"
+          data-ed-board="strip"
+          data-ed-preset={ad.motionPreset}
+          data-ed-lang={lang}
+        ></div>
 
         <!-- Zone 3: Shimmer CTA -->
         <div class="shrink-0 sm:pr-10">
@@ -340,16 +297,12 @@ const mrecTopDeals = ad.tickerRows.slice(0, 5);
             <circle class="ed-chart-beacon" cx="146" cy="7" r="3.5" fill="#fbbf24" />
           </svg>
 
-          <div class="flex-1 min-w-0 h-[60px] overflow-hidden relative">
-            <div class="ed-marquee-track ed-marquee-slow">
-              {tickerDoubled.map((row) => (
-                <div class="ed-ticker-row ed-ticker-compact">
-                  <span class="ed-ticker-name">{row.name}</span>
-                  <span class={`ed-ticker-tag ed-tone-${row.tone}`}>{row.tag}</span>
-                </div>
-              ))}
-            </div>
-          </div>
+          <div
+            class="flex-1 min-w-0 h-[60px] overflow-hidden relative"
+            data-ed-board="partner"
+            data-ed-preset={ad.motionPreset}
+            data-ed-lang={lang}
+          ></div>
         </div>
 
         <!-- Zone 3: Gold Shimmer CTA -->
@@ -463,24 +416,13 @@ const mrecTopDeals = ad.tickerRows.slice(0, 5);
             </span>
             <span class="ed-deal-head-sub">USDT</span>
           </div>
-          <div class="h-[114px] overflow-hidden px-2.5 py-0.5" aria-hidden="true">
-            <div class="ed-deal-marquee-track ed-deal-marquee-mobile">
-              {tickerDoubled.map((item) => (
-                <div class="ed-deal-mobile-row">
-                  <div class="min-w-0 flex items-center gap-1.5">
-                    <span class={`ed-ticker-code ed-tone-${item.tone}`}>{item.code}</span>
-                    <span class="ed-deal-name">{item.name}</span>
-                    {item.cycle && <span class="ed-deal-cycle">{item.cycle}</span>}
-                  </div>
-                  <div class="ed-deal-pricing">
-                    <span class="ed-deal-old">{item.old}</span>
-                    <span class="ed-deal-price">{item.priceShort || item.tag}{item.priceShort && <small>USDT</small>}</span>
-                    {item.priceShort && <span class={`ed-deal-save ed-tone-${item.tone}`}>{item.tag}</span>}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+          <div
+            class="h-[114px] overflow-hidden px-2.5 py-0.5"
+            aria-hidden="true"
+            data-ed-board="article-mid"
+            data-ed-preset={ad.motionPreset}
+            data-ed-lang={lang}
+          ></div>
         </a>
       </div>
     </div>
@@ -636,27 +578,3 @@ const mrecTopDeals = ad.tickerRows.slice(0, 5);
     </a>
   </aside>
 )}
-
-<script is:inline>
-  if (typeof window !== 'undefined' && !window.__edAdMotionInit) {
-    window.__edAdMotionInit = true;
-    if ('IntersectionObserver' in window) {
-      const obs = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            entry.target.setAttribute('data-in-view', entry.isIntersecting ? 'true' : 'false');
-          }
-        },
-        { rootMargin: '80px 0px' }
-      );
-      const bindAds = () => {
-        document.querySelectorAll('[data-ad-slot]').forEach((el) => obs.observe(el));
-      };
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', bindAds, { once: true });
-      } else {
-        bindAds();
-      }
-    }
-  }
-</script>
